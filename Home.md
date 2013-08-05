@@ -1,0 +1,1 @@
+Welcome to the lnst wiki!
