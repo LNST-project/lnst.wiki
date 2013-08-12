@@ -5,41 +5,41 @@ This module is a python wrapper for the multicast test tools that are distribute
 ## 2. Options
 
 This test module accepts these options:
- * __setup__ can be one of the following. Note that the behaviour of the setup can be very different. This option basically says which tool from the multicast tools set should be used. There are three groups:
-   * __Sender setups__: `send_simple`, `send_igmp_query`
-   * __Receiver setups__: `recv_simple`, `recv_membership`, `recv_block_source`, `recv_source_membership` 
-   * __Conformance tests__: `max_groups`, `sockopt_block_source`, `sockopt_if`, `sockopt_loop`, `sockopt_membership`, `sockopt_source_membership`, `sockopt_ttl` 
+ * **setup** can be one of the following. Note that the behaviour of the setup can be very different. This option basically says which tool from the multicast tools set should be used. There are three groups:
+   * **Sender setups**: `send_simple`, `send_igmp_query`
+   * **Receiver setups**: `recv_simple`, `recv_membership`, `recv_block_source`, `recv_source_membership` 
+   * **Conformance tests**: `max_groups`, `sockopt_block_source`, `sockopt_if`, `sockopt_loop`, `sockopt_membership`, `sockopt_source_membership`, `sockopt_ttl` 
 
 ### 2.1 Generic Options
 
-These can be used for all above mentioned setups.
- * __multicast_address__ in which group should the setup operate (i.e., where to listen or to send data).
-   * __Example__: `239.0.0.1`
- * __port__ the port number at which the communication will be. 
-   * __Example__: `1337`
- * __interface__ devname of the interface which should be used for listening/sending the data.
-   * __Example__: `eth45`
- * __duration__ For how long should the test run in seconds (0=unlimited). 
-   * __Example__: `10`
+These can be used for all above mentioned setups:
+ * **multicast_address** in which group should the setup operate (i.e., where to listen or to send data).
+   * **Example**: `239.0.0.1`
+ * **port** the port number at which the communication will be.
+   * **Example**: `1337`
+ * **interface** devname of the interface which should be used for listening/sending the data.
+   * **Example**: `eth45`
+ * **duration** For how long should the test run in seconds (0=unlimited).
+   * **Example**: `10`
 
 ### 2.2 Sender-specific Options
 
 These options are limited for the sender setups only.
- * __loop__ -- set the `IP_MULTICAST_LOOP` option to the socket (either 0 or 1).
- * __ttl__ -- set the TTL of the outgoing packets.
- * __delay__ -- the delay between sending individual packets in seconds (for instance 0.1, 5, 2)
+ * **loop** -- set the **`IP_MULTICAST_LOOP`** option to the socket (either 0 or 1).
+ * **ttl** -- set the TTL of the outgoing packets.
+ * **delay** -- the delay between sending individual packets in seconds (for instance 0.1, 5, 2)
 
 ### 2.3 Only for `send_igmp_query`
 
 The following options are only valid for the `send_igmp_query` setup.
- * __query_type__ -- IGMP version of the query (1, 2, 3)
- * __dest_address__ -- destination address of the query
- * __max_resp_time__ -- maximum response time of the query
+ * **query_type** -- IGMP version of the query (1, 2, 3)
+ * **dest_address** -- destination address of the query
+ * **max_resp_time** -- maximum response time of the query
 
 ### 2.4 Receiver-specific Options
 
 Receivers has one more specific option:
- * __source_address__ -- when source-specific multicast is used to allow or block a source
+ * **source_address** -- when source-specific multicast is used to allow or block a source
 
 ## 3. Usage Example
 
@@ -73,13 +73,11 @@ There is a whole library of command sequences and recipes for LNST using this ty
 </command_sequence>
 ```
 
-
-Each of the setups can return even multiple values. These can be checked using the condition option (as it is shown in the second command here). Evaluation must be done as a simple predicate (e.g. `a == b`, `a != b`, `a < b`, `a >= b`, and so on). For the names that are returned by each individual setup, please refer to the implementation of the tools.
+Each of the setups can return even multiple values. These can be checked using the condition option (as it is shown in the second command here). Evaluation must be done as a simple predicate (e.g. a == b, a != b, a < b, a >= b, and so on). For the names that are returned by each individual setup, please refer to the implementation of the tools.
 
 ## 4. Results
 
 A successful run of these commands will give you results similar to these:
-
 
 ```
 2013-07-02 15:36:51        (127.0.0.1)     INFO: Executing command: [type (test), machine_id (1), value (Multicast), timeout (30), bg_id (1)]
