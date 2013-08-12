@@ -15,8 +15,8 @@ The main advantage this tool gives to a developer is an ability to automatically
 
 ## Learn
 * **1. About LNST:**
-  * [[Documentation/LnstIntro|Introductory Guide]] - Detailed overview of how LNST works
-  * [[Documentation/QuickStart|Quick Start Guide]] - Practical walk-through to get you started
+  * [[Introductory Guide]] - Detailed overview of how LNST works
+  * [[Quick Start Guide]] - Practical walk-through to get you started
   * [[Documentation/FAQ|FAQ]] - Can LNST do this? Frequently asked questions
 * **2. Deploying LNST:**
   * [[Documentation/Install|Installation Guide]] - From the RPM package or installing from source
