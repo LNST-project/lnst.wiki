@@ -71,7 +71,7 @@ Inside it create two files **slave1.xml** and **slave2.xml** with these contents
 </slavemachine>
 ```
 
-In both files replace **HOSTNAME** with hostnames of the slave machines and **HWADDR** with MAC addresses of the network interfaces that are used for the connection between the slaves. The fact that both interfaces have the same network attribute indicates they are both connected to the same physical network segment (e.g. they are connected to the same switch, bridge, or possibly directly to each other).
+In both files replace **HOSTNAME** with hostnames or IP addresses of the slave machines and **HWADDR** with MAC addresses of the network interfaces that are used for the connection between the slaves. The fact that both interfaces have the same network attribute indicates they are both connected to the same physical network segment (e.g. they are connected to the same switch, bridge, or possibly directly to each other).
 
 At this point the machine pool is ready; further information on setting up machine pools can be found the [[MachinePool Setup Guide]].
 
@@ -120,7 +120,7 @@ Copy it and put it into a file named, for example, **recipe.xml**.
 
 The recipe consists of two parts:
 * **environment description** seen in the contents of the tag **machines** specifies two slave machines, each with one network interface connected to the same network **A**, we also configure these interfaces to have specific IP addresses.
-* the **description of actions** can be seen in the tag **command_sequence** which tells LNST to run the test **IcmpPing** on machine **slave1** with the target being the network interface of machine **slave2**.
+* the **description of actions** can be seen in the tag **task** which tells LNST to run the test **IcmpPing** on machine **slave1** with the target being the network interface of machine **slave2**.
 
 This is a basic recipe performing a Ping check between two machines, for more information on creating your own recipes you can visit the page [[Recipes]].
 
@@ -144,7 +144,7 @@ If you've done everything correctly you should see the test being executed and g
 As an example, the results from this test should look something like this:
 
 ```
-./lnst-ctl recipe.xml run
+$ lnst-ctl recipe.xml run
 16/01 14:41:35       (127.0.0.1) INFO: Provisioning initialized
 16/01 14:41:35       (127.0.0.1) INFO:   machine slave1 uses slave1
 16/01 14:41:35       (127.0.0.1) INFO:   machine slave2 uses slave2
