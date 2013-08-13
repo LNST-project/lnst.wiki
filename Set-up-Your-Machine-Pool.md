@@ -3,7 +3,7 @@ At first, you need to set up your own **machine pool**. This task is covered in 
 differences in the formatting of the test recipes when you want to use machines in the pool instead of putting your own
 machine configuration into the recipe file. This will be covered in the second part of this howto.
 
-== 1. Setting Up a Test Lab
+## 1. Setting Up a Test Lab
 I have the following lab configuration that I want to set up for LNST:
 
 
@@ -36,7 +36,7 @@ I have the following lab configuration that I want to set up for LNST:
 There are eight (1-8) machines, one non-managed switch and four (A-D) network segments.
 I will use this example to guide you through the whole process.
 
-=== 1.1 Creating Pool Directory
+### 1.1 Creating Pool Directory
 To set up a test lab for use in LNST, you need to create a **pool directory** for your lab. This directory will contain
 configuration of all the machines in your lab. One machine per-file.
 
@@ -65,7 +65,7 @@ machine8.xml
 Each of these files will contain a **slavemachine** of the respective machine. Here's an example configuration for machines
 **1** and **4**:
 
-==== Machine 1
+#### Machine 1
 
 ```xml
 <slavemachine>
@@ -85,7 +85,7 @@ Each of these files will contain a **slavemachine** of the respective machine. H
 
 
 
-==== Machine 4
+#### Machine 4
 
 ```xml
 <slavemachine>
@@ -133,7 +133,6 @@ Each of these files will contain a **slavemachine** of the respective machine. H
 </slavemachine>
 ```
 
-
 As you can see, there are two sections in a slavemachine config. The first section, -- `<params>`, contains
 information about the machine itself, e.g. IP address or hostname and root password. The other section
 contains information about physical devices that are available for testing. Each device must have a unique ID
@@ -141,7 +140,7 @@ string assigned (the **id** attribute). This is used by LNST for further referen
 Another important attribute is **network**. It gives the controller information about how the
 machines within the lab are connected to each other. It is then used to construct the lab topology.
 
-=== 1.2 Adding Directory to LNST
+### 1.2 Adding Directory to LNST
 When you have your pool directory set up and ready, you need to point LNST to its location. This is done
 in the configuration file in `~/.lnst/lnst-ctl.conf`. Here is an example of how it usually looks:
 
@@ -163,7 +162,6 @@ All you need to do is to append the path to your new lab directory to the **`mac
 machine_pool_dirs += ./pool.d ~/lab
 ```
 
-
 If the file doesn't exist you can create it with the following content:
 
 ```ini
@@ -171,14 +169,12 @@ If the file doesn't exist you can create it with the following content:
 machine_pool_dirs += ./pool.d ~/lab
 ```
 
-
-== 2. Using Machine Pool For Testing
+## 2. Using Machine Pool For Testing
 When you have a working lab already set up to work with LNST, you can proceed directly to testing. The recipe
 format for testing with a machine pool is slightly different. It will be covered in this section.
 
-=== 2.1 Recipe Format
+### 2.1 Recipe Format
 Let's start with an example of a recipe:
-
 
 ```xml
 
@@ -224,7 +220,6 @@ Let's start with an example of a recipe:
 </lnstrecipe>
 ```
 
-
 As you can see, instead of full machine configs, there are only requirements for machines under **params** and **interfaces** tags.
 When LNST finds them in a recipe, it will search available pools for machines suitable for
 this setup.
@@ -237,11 +232,10 @@ in the pool. It is even better to choose different descriptive names that will m
 test recipe more readable, e.g. test_interface1.
 
 
-=== 2.2 Additional Examples
+### 2.2 Additional Examples
 Here are a few examples of various machine requirement definitions with a short commentary.
 
-==== The Minimal Requirements
-
+#### The Minimal Requirements
 ```xml
 <interfaces>
     <eth network="line1" id="1"/>
@@ -249,11 +243,9 @@ Here are a few examples of various machine requirement definitions with a short 
 </interfaces>
 ```
 
-
 This is the minimal configuration necessary. Only required devices are specified here.
 
-==== Using Specific Machine
-
+#### Using Specific Machine
 ```xml
 <params>
     <param name="hostname" value="192.168.1.100">
@@ -264,13 +256,10 @@ This is the minimal configuration necessary. Only required devices are specified
 </interfaces>
 ```
 
-
 This example is a request for a specific machine from a pool. There is only one
 possible match to these requirements -- a machine with IP 192.168.1.100.
 
-==== Specific Device Driver
-
-
+#### Specific Device Driver
 ```xml
 <interfaces>
     <eth network="line1" id="1">
@@ -281,7 +270,6 @@ possible match to these requirements -- a machine with IP 192.168.1.100.
     <eth network="line2" id="2">
 </interfaces>
 ```
-
 
 This will use only machines that have one device that uses bnx2 network driver.
 Please note that the driver information must be present in slavemachine config
