@@ -1,3 +1,5 @@
+**Warning:** We've just migrated the wiki from the old location, so the formatting is quite broken.
+
 # Linux Network Stack Test
 The goal of this project is to provide a tool for network regression and performance testing focused mainly on bonding, bridging, VLAN and MAC-VLAN devices. But it can be used for ordinary network devices as well.
 
