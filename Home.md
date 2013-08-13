@@ -19,25 +19,25 @@ The main advantage this tool gives to a developer is an ability to automatically
 * **1. About LNST:**
   * [[Introductory Guide]] - Detailed overview of how LNST works
   * [[Quick Start Guide]] - Practical walk-through to get you started
-  * [[Documentation/FAQ|FAQ]] - Can LNST do this? Frequently asked questions
+  * [[FAQ]] - Can LNST do this? Frequently asked questions
 * **2. Deploying LNST:**
-  * [[Documentation/Install|Installation Guide]] - From the RPM package or installing from source
-  * [[Documentation/MachinePool|Set Up Your Machine Pool]] - How to set up your test machines
-  * [[Documentation/Configuration|Configure LNST]] - How to configure both lnst-ctl and lnst-slave
+  * [[Installation Guide]] - From the RPM package or installing from source
+  * [[Set Up Your Machine Pool]] - How to set up your test machines
+  * [[Configure LNST]] - How to configure both lnst-ctl and lnst-slave
 * **3. Using LNST To Test:**
-  * [[Documentation/Recipes|How To Structure LNST Recipes]] - Walk-through guide, best practices
-  * [[Documentation/Invocation|LNST Invocation]] - How to execute the recipes, where to collect test results
-  * [[QuickGuides|Quick Guides]] - Brief and practical demonstrations of various capabilities of LNST recipes for the impatient
-  * [[Tests|Test Modules]] - Test modules distributed with the LNST package
+  * [[How To Structure LNST Recipes]] - Walk-through guide, best practices
+  * [[LNST Invocation]] - How to execute the recipes, where to collect test results
+  * [[Quick Guides]] - Brief and practical demonstrations of various capabilities of LNST recipes for the impatient
+  * [[Test Modules]] - Test modules distributed with the LNST package
 * **4. Advanced Topics:**
-  * [[Documentation/RecipeXMLFormatReference|Recipe XML Format]] - Complete description of the syntax used in LNST recipes
-  * [[Documentation/MachineConfigXMLFormatReference|Machine Config XML Format]] - Complete description of the syntax used in Machine Configs
-  * [[Documentation/TestModules|Creating Your Own Test Modules]] - Complete guide on how to create your own Test Module
-  * [[Documentation/TestTools|Using Third-party Test Tools With LNST]] - How to use the test tools capability of LNST
-  * [[Documentation/Colouring|Terminal Output Colouring]] - How to use configure and use coloured terminal output in LNST
-  * [[Documentation/Virtualization|Virtualization With LNST]] - Incomplete
-  * [[Documentation/Beaker|Beaker Integration]] - Incomplete
-  * [[Documentation/DevelInfo|Developer information]] - Incomplete
+  * [[Recipe XML Format]] - Complete description of the syntax used in LNST recipes
+  * [[Slave Description XML Format]] - Complete description of the syntax used in Machine Configs
+  * [[Creating Your Own Test Modules]] - Complete guide on how to create your own Test Module
+  * [[Using Third-party Test Tools With LNST]] - How to use the test tools capability of LNST
+  * [[Terminal Output Colouring]] - How to use configure and use coloured terminal output in LNST
+  * [[Virtualization With LNST]] - Incomplete
+  * [[Beaker Integration]] - Incomplete
+  * [[Developer information]] - Incomplete
 
 ## Download
 * Current development snapshot
