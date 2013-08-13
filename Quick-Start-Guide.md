@@ -54,7 +54,6 @@ Now to create the pool itself, start by creating the pool directory, on the cont
 mkdir ~/.lnst/pool
 ```
 
-
 Inside it create two files **slave1.xml** and **slave2.xml** with these contents:
 
 ```xml
@@ -112,7 +111,7 @@ Now all that you need to run a test with LNST is a recipe. An LNST recipe is an 
         <option name="addr" value="{ip(slave2,testifc2)}"/>
         <option name="count" value="10"/>
       </options>
-    </command>
+    </run>
   </task>
 </lnstrecipe>
 ```
