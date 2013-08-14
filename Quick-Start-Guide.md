@@ -167,7 +167,7 @@ $ lnst-ctl recipe.xml run
 16/01 14:41:46       (127.0.0.1) INFO: ====================== SUMMARY ======================
 16/01 14:41:46       (127.0.0.1) INFO: *PASS* recipe.xml
 16/01 14:41:46       (127.0.0.1) INFO: =====================================================
-
+```
 
 If you see something similar to this then congratulations to you, you have just successfully finished your first LNST test. If you want to continue using LNST we suggest you read the rest of the documentation. You can also visit the page [[Quick Guides]] for more simple tests you can quickly try with LNST.
 
