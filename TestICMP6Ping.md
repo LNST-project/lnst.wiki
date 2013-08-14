@@ -19,13 +19,13 @@ This test module accepts these options:
 To use this test modify the option values, of the following command, to suit your test environment and add it to your command sequence.
 
 ```xml
-<command type="test" machine_id="testmachine1" value="Icmp6Ping">
+<run module="Icmp6Ping" machine="testmachine1">
   <options>
     <option name="addr" value="{ip(testmachine2,testifc2)}"/>
     <option name="count" value="40"/>
     <option name="interval" value="0"/>
    </options>
-</command>
+</run>
 ```
 
 ## 4. Results
