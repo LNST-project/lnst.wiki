@@ -35,9 +35,9 @@ The main advantage this tool gives to a developer is an ability to automatically
   * [[Creating Your Own Test Modules]] - Complete guide on how to create your own Test Module
   * [[Using Third-party Test Tools With LNST]] - How to use the test tools capability of LNST
   * [[Terminal Output Colouring]] - How to use configure and use coloured terminal output in LNST
-  * [[Virtualization With LNST]] - Incomplete
-  * [[Beaker Integration]] - Incomplete
-  * [[Developer information]] - Incomplete
+  * [[Virtualization With LNST]] - Not ready yet
+  * [[Beaker Integration]] - Not ready yet
+  * [[Developer information]] - Not ready yet
 
 ## Download
 * Current development snapshot
