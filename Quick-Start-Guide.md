@@ -1,4 +1,5 @@
-**Warning:** Parts of this document might be outdated!
+**Warning:** This page needs reviewing!
+***
 
 If this is your first visit to this Wiki and you are not sure what LNST is yet, we suggest you first take a look at the [[Introductory Guide]] where you will find the basic information about our project and what it can do.
 
