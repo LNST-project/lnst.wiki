@@ -90,42 +90,42 @@ Each of these files will contain a **slavemachine** of the respective machine. H
 ```xml
 <slavemachine>
     <params>
-        <param name="hostname" value="192.168.100.1">
+        <param name="hostname" value="192.168.100.1"/>
     </params>
     <interfaces>
         <eth id="1" network="A">
             <params>
-                <param name="hwaddr" value="52:54:00:e4:75:16">
+                <param name="hwaddr" value="52:54:00:e4:75:16"/>
             </params>
         </eth>
 
         <eth id="2" network="B">
             <params>
-                <param name="hwaddr" value="52:54:00:91:01:9c">
+                <param name="hwaddr" value="52:54:00:91:01:9c"/>
             </params>
         </eth>
 
         <eth id="3" network="C">
             <params>
-                <param name="hwaddr" value="52:54:00:94:b7:32">
+                <param name="hwaddr" value="52:54:00:94:b7:32"/>
             </params>
         </eth>
 
         <eth id="4" network="D">
             <params>
-                <param name="hwaddr" value="52:54:00:f3:a1:2a">
+                <param name="hwaddr" value="52:54:00:f3:a1:2a"/>
             </params>
         </eth>
 
         <eth id="5" network="D">
             <params>
-                <param name="hwaddr" value="52:54:00:12:eb:07">
+                <param name="hwaddr" value="52:54:00:12:eb:07"/>
             </params>
         </eth>
 
         <eth id="6" network="D">
             <params>
-                <param name="hwaddr" value="52:54:00:78:dd:42">
+                <param name="hwaddr" value="52:54:00:78:dd:42"/>
             </params>
         </eth>
 
@@ -133,11 +133,11 @@ Each of these files will contain a **slavemachine** of the respective machine. H
 </slavemachine>
 ```
 
-As you can see, there are two sections in a slavemachine config. The first section, -- `<params>`, contains
+As you can see, there are two sections in a slavemachine config. The first section, `<params>`, contains
 information about the machine itself, e.g. IP address or hostname and root password. The other section
 contains information about physical devices that are available for testing. Each device must have a unique ID
-string assigned (the **id** attribute). This is used by LNST for further reference to the device.
-Another important attribute is **network**. It gives the controller information about how the
+string assigned (the `id` attribute). This is used by LNST for further reference to the device.
+Another important attribute is `network`. It gives the controller information about how the
 machines within the lab are connected to each other. It is then used to construct the lab topology.
 
 ### 1.2 Adding Directory to LNST
@@ -207,16 +207,16 @@ Let's start with an example of a recipe:
         </machine>
     </machines>
 
-    <command_sequence>
-        <command machine_id="1" timeout="30" type="test" value="IcmpPing">
+    <task>
+        <run machine="1" timeout="30" module="IcmpPing">
             <options>
                 <option name="addr" value="{ip(2,1)}"/>
                 <option name="count" value="40"/>
                 <option name="interval" value="0.2"/>
                 <option name="limit_rate" value="95"/>
             </options>
-        </command>
-    </command_sequence>
+        </run>
+    </task>
 </lnstrecipe>
 ```
 
@@ -227,7 +227,7 @@ this setup.
 You can **constrain** the search by adding more specific requirements. The only mandatory
 information is that about the test **interfaces**. These are essential for the LNST controller,
 because all the configuration (e.g. setting IP addresses) done within `<eth>` will be bound to these definitions.
-You can choose the `id`'s as you like, they don't need to match the identificators
+You can choose the `id`'s as you like, they don't need to match the `id`'s
 in the pool. It is even better to choose different descriptive names that will make your
 test recipe more readable, e.g. test_interface1.
 
@@ -248,7 +248,7 @@ This is the minimal configuration necessary. Only required devices are specified
 #### Using Specific Machine
 ```xml
 <params>
-    <param name="hostname" value="192.168.1.100">
+    <param name="hostname" value="192.168.1.100"/>
 </params>
 <interfaces>
     <eth network="line1" id="1"/>
@@ -267,7 +267,7 @@ possible match to these requirements -- a machine with IP 192.168.1.100.
             <param name="driver" value="bnx2"/>
         </params>
     </eth>
-    <eth network="line2" id="2">
+    <eth network="line2" id="2"/>
 </interfaces>
 ```
 
