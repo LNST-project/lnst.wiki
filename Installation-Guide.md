@@ -21,7 +21,7 @@ LNST is available in Fedora repositories. There are two packages `lnst-ctl` and 
 Firstly it is necessary to install `lnst-ctl` to the _controller_ machine, i.e., your own computer (or possibly a dedicated machine), that will be used to command and control its slaves.
 
 
-```
+```shell
 # yum install lnst-ctl
 ```
 
@@ -30,7 +30,7 @@ Firstly it is necessary to install `lnst-ctl` to the _controller_ machine, i.e.,
 In the second step, you need to install `lnst-slave` package to all your _slave_ machines, i.e., virtual guests or physical machines dedicated for testing.
 
 
-```
+```shell
 # yum install lnst-slave
 ```
 
@@ -40,7 +40,7 @@ Both packages will require installation of `lnst-common`, which contains things 
 This is basically everything you need to do. To start up the `lnst-slave` daemon directly you can use the following command:
 
 
-```
+```shell
 # systemctl start lnst-slave.service
 ```
 
@@ -48,7 +48,7 @@ This is basically everything you need to do. To start up the `lnst-slave` daemon
 You can also set the daemon to launch automatically at start up by running the command:
 
 
-```
+```shell
 # systemctl enable lnst-slave.service
 ```
 
@@ -63,7 +63,7 @@ You can either get a snapshot directly from [git](http://git.fedorahosted.org/cg
 After extracting the sources you will find a file called `setup.py` in the root directory of LNST source tree. This is the installation script you can use to install LNST.
 
 
-```
+```shell
 $ su
 # cd lnst-0.1/
 # ./setup.py install
@@ -76,7 +76,7 @@ This will install code for both `lnst-ctl` and `lnst-slave`. Installing them sep
 A generic systemd service file (used for Fedora) is available in the source tree in `dist/` directory. The following series of commands will install the service file and start the service:
 
 
-```
+```shell
 # install -D -m 0644 dist/lnst-slave.service /lib/systemd/system/lnst-slave.service
 # systemctl daemon-reload
 # systemctl start lnst-ctl.service
@@ -92,7 +92,7 @@ Here are some tips for things you might be interested in after the installation.
 Both commands `lnst-ctl` and `lnst-slave` have a man page:
 
 
-```
+```shell
 $ man 2 lnst-ctl
 $ man 2 lnst-slave
 ```
