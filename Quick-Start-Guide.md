@@ -74,7 +74,7 @@ Inside it create two files **slave1.xml** and **slave2.xml** with these contents
 
 In both files replace **HOSTNAME** with hostnames or IP addresses of the slave machines and **HWADDR** with MAC addresses of the network interfaces that are used for the connection between the slaves. The fact that both interfaces have the same network attribute indicates they are both connected to the same physical network segment (e.g. they are connected to the same switch, bridge, or possibly directly to each other).
 
-At this point the machine pool is ready; further information on setting up machine pools can be found the [[MachinePool Setup Guide]].
+At this point the machine pool is ready. Detailed documentation on setting up machine pools can be found in the document [Setup your MachinePool](Set-up-Your-Machine-Pool).
 
 ## 3. Create a recipe
 
@@ -123,7 +123,7 @@ The recipe consists of two parts:
 * **environment description** seen in the contents of the tag **machines** specifies two slave machines, each with one network interface connected to the same network **A**, we also configure these interfaces to have specific IP addresses.
 * the **description of actions** can be seen in the tag **task** which tells LNST to run the test **IcmpPing** on machine **slave1** with the target being the network interface of machine **slave2**.
 
-This is a basic recipe performing a Ping check between two machines, for more information on creating your own recipes you can visit the page [[Recipes]].
+This is a basic recipe performing a Ping check between two machines, for more information on creating your own recipes you can visit the page [How to structure LNST recipes](How-to-Structure-LNST-Recipes).
 
 ## 4. Run the recipe and get the results
 
