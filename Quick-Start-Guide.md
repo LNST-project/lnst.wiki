@@ -28,7 +28,7 @@ yum install lnst-slave
 
 Alternatively, if you are not running Fedora 18+ or if you want any further information regarding the installation, please refer to the [[Installation Guide]].
 
-For the purposes of this introduction we can use the default configuration of both the slaves and the controller, therefore we will not be discussing configuration. However if you want to see how to configure LNST, take a look at the [[Configuration Guide]].
+For the purposes of this introduction we can use the default configuration of both the slaves and the controller, therefore we will not be discussing configuration. However if you want to see how to configure LNST, take a look at the document [Configure LNST](Configure-LNST).
 
 ## 2. Create a Machine Pool
 
