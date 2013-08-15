@@ -14,10 +14,10 @@ LNST **dependencies** are:
  * iptables
 These are either used by optional framework features or are required by tests modules distributed with LNST.
 
-= 1. RPM for Fedora
+## 1. RPM for Fedora
 LNST is available in Fedora repositories. There are two packages `lnst-ctl` and `lnst-slave`.
 
-== 1.1 lnst-ctl
+### 1.1 lnst-ctl
 Firstly it is necessary to install `lnst-ctl` to the _controller_ machine, i.e., your own computer (or possibly a dedicated machine), that will be used to command and control its slaves.
 
 
@@ -26,7 +26,7 @@ Firstly it is necessary to install `lnst-ctl` to the _controller_ machine, i.e.,
 ```
 
 
-== 1.2 lnst-slave
+### 1.2 lnst-slave
 In the second step, you need to install `lnst-slave` package to all your _slave_ machines, i.e., virtual guests or physical machines dedicated for testing.
 
 
@@ -53,13 +53,13 @@ You can also set the daemon to launch automatically at start up by running the c
 ```
 
 
-= 2. Python's distutils
+## 2. Python's distutils
 If you don't use Fedora you will need to install LNST directly from the sources. This method might seem a bit harder at first glance, but you will soon discover it is almost as easy as using the RPM.
 
-== 2.1 Obtaining the Source Package
+### 2.1 Obtaining the Source Package
 You can either get a snapshot directly from [git](http://git.fedorahosted.org/cgit/lnst.git/) (if you feel adventurous) or get a more stable release from the [Downloads Section](https://fedorahosted.org/lnst/wiki/WikiStart#Download) on LNST wiki.
 
-== 2.2 Installation Using setup.py
+### 2.2 Installation Using setup.py
 After extracting the sources you will find a file called `setup.py` in the root directory of LNST source tree. This is the installation script you can use to install LNST.
 
 
@@ -85,10 +85,10 @@ A generic systemd service file (used for Fedora) is available in the source tree
 
 If your distribution does not use systemd, please refer to the documentation of your respective build system.
 
-= 3. After Installation
+## 3. After Installation
 Here are some tips for things you might be interested in after the installation.
 
-== 3.1 Man pages
+### 3.1 Man pages
 Both commands `lnst-ctl` and `lnst-slave` have a man page:
 
 
@@ -98,8 +98,8 @@ $ man 2 lnst-slave
 ```
 
 
-== 3.2 Machine Pool Configuration
+### 3.2 Machine Pool Configuration
 Despite the fact you can reference your test machines (slaves) directly from lnst-recipes, it is recommended to setup a pool of test machines at the controller. This is a network of dedicated test machines (physical or virtual) that will be used for testing.
 We **STRONGLY** recommend setting up pool and reference machines by templates as much as possible. Only this will make your recipes **portable** to other sites with different pool setups (provided they match the requirements of your recipe)!
 
-More information about machine pools can be found in the following article: [[Documentation/MachinePool|How to setup your own machine pool]]
+More information about machine pools can be found in the following article: [Setup your machine pool](Set-up-Your-Machine-Pool)
