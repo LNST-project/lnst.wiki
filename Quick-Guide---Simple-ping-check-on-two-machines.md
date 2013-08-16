@@ -1,4 +1,5 @@
 ## Test setup
+
 ```
   test machine 1           test machine 2
   --------------           --------------
@@ -36,7 +37,6 @@ Modify:
 
 <lnstrecipe>
   <machines>
-
     <machine id="testmachine1">
       <params>
         <param name="hostname" value="192.168.1.2"/>
@@ -85,15 +85,19 @@ Modify:
 ## Running the test
 
 First you need to make sure that the lnst-slave daemon is running on the specified slave machines. To do this you run:
+
 ```shell
 $ systemctl start lnst-slave.service
 ```
+
 on all the slave machines. You can learn more about the LNST invocation in [LNST Invocation](LNST-Invocation).
 
 After you've made sure that lnst is running on all the slave machines you just need to run the controller. To do this you run: 
+
 ```shell
 $ lnst-ctl -c recipe.xml run
 ```
+
 on the controller machine.
 
 ## References
