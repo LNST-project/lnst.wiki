@@ -77,7 +77,7 @@ The first element, the `<params>` tag, is the place to specify any requirements 
 
 The second part of the requirements is focused on network interfaces. The `<interfaces>` tag enumerates the network interfaces with their required properties and configuration. In this case we need only one ethernet interface - tag `<eth>`. It is possible to setup soft devices like bonding and vlans here but we will keep it simple in this guide and you can learn about it more in [Quick Guides](Quick-guides). 
 
-The most important property of the ethernet interface type is the **network** attribute, which specifies the network segment this interface must be connected to. In our test, we will need to specify the same network segment to both sides of the ping test to make sure the interfaces can reach one another. Every interface in the list must have an **id** attribute (unique within the machine's scope) that will be used later on in the command sequence to retrieve various information about the interface. In addition, if a unique interface is required for the test, you can add a **hwaddr** parameter to identify an interface by its MAC address.
+The most important property of the ethernet interface type is the **network** attribute, which specifies the network segment this interface must be connected to. In our test, we will need to specify the same network segment to both sides of the ping test to make sure the interfaces can reach one another. Every interface in the list must have an **id** attribute (unique within the machine's scope) that will be used later on in the task to retrieve various information about the interface. In addition, if a unique interface is required for the test, you can add a **hwaddr** parameter to identify an interface by its MAC address.
 
 All network configuration is done within the respective interface tag, in our case within the `<eth>` tag. In this specific case, the configuration will be simple as it is simple IP address assignment, but LNST offers a wide range of configuration options for other types of devices. For the full list of supported configuration options, please refer to the advanced [Recipe XML Reference](Recipe-XML-Format).
 
@@ -140,7 +140,7 @@ For our example we will not be needing all of these; complete documentation on w
 
 Since we are writing a simple ping test we will be using the test module Test**IcmpPing**.py. You can pass arguments to a test using the <option>` tags. Test module commands usually accept a number of options as can be seen in the following example. All the test modules distributed with LNST are documented on pages under [Test Modules](Test-Modules). For further information on this test module visit the page [TestIcmpPing](TestICMPPing). You can also create your own test module, visit the page [Creating Your Own Test Modules](Creating-Your-Own-Test-Modules).
 
-Command sequence for our ping test:
+Task for our ping test:
 ```xml
 <task>
   <run command="sleep 4" machine="receiver"/>
@@ -163,7 +163,7 @@ The second command would start the **IcmpPing** test from the LNST test library 
 
 ## 3. Completing the recipe
 
-The complete recipe contains both the environment specification and the command sequence wrapped inside a `<lnstrecipe>` tag. Additionally you can use several tasks in a recipe if they all require the same environment specification. All of these tasks will be then performed independently with LNST doing a clean-up of the machines to the original state after each task. A complete recipe that performs our ping test would therefore look something like this:
+The complete recipe contains both the environment specification and the task wrapped inside a `<lnstrecipe>` tag. Additionally you can use several tasks in a recipe if they all require the same environment specification. All of these tasks will be then performed independently with LNST doing a clean-up of the machines to the original state after each task. A complete recipe that performs our ping test would therefore look something like this:
 
 ```xml
 <lnstrecipe>
