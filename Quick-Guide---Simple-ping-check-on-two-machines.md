@@ -84,7 +84,11 @@ Modify:
 
 ## Running the test
 
-First you need to make sure that the lnst-slave daemon is running on the specified slave machines. To do this you run: $ systemctl start lnst-slave.service on all the slave machines. You can learn more about the LNST invocation in [LNST Invocation](LNST-Invocation).
+First you need to make sure that the lnst-slave daemon is running on the specified slave machines. To do this you run:
+```shell
+$ systemctl start lnst-slave.service
+```
+on all the slave machines. You can learn more about the LNST invocation in [LNST Invocation](LNST-Invocation).
 
 After you've made sure that lnst is running on all the slave machines you just need to run the controller. To do this you run: 
 ```shell
@@ -94,5 +98,5 @@ on the controller machine.
 
 ## References
 
-* [IcmpPing] test description and options
-* [Function {ip()}]
+* [IcmpPing](TestICMPPing) test description and options
+* [Function {ip()}](Recipe-XML-Format#ip)
