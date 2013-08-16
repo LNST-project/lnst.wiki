@@ -126,45 +126,44 @@ As mentioned above, a test case in LNST is represented by the `<task>` tag and c
 These are:
 * `<run>`
 * `<config>`
-* `<ctl_wait>` a special command for the controller to wait before running the next command, it is always run on the controller so you cannot use the **machine** attribute with it
+* `<ctl_wait>` a special command for the controller to wait before running the rest of the task, it is always run on the controller so you cannot use the **machine** attribute with it
 * `<wait>` to wait for completion of a command running in background
 * `<intr>` to interrupt (SIGINT) commands running in background
 * `<kill>` to kill (SIGKILL) commands running in back
 
-For our example we will not be needing all of these; complete documentation on what these commands do and how to use them is available in [Recipe XML Reference](Recipe-XML-Format).
+For our example we will not be needing all of these; complete documentation on what these task parts do and how to use them is available in [Recipe XML Reference](Recipe-XML-Format). From the set above we will use only the **run** tag that can be used for:
 
-The **exec** command is anything that you can enter on a
-command line. E.g.:
-
+* executing anything that you can enter on a command line. E.g.:
   * yum install tcpdump
   * echo 1 > /proc/net/ipv4/ip_forwarding
+* executing existing test module from the LNST test library
 
-The **test** command is an implemented test module. Since we are writing a simple ping test we will be using the test module Test**IcmpPing**.py. You can pass arguments to a test using the <option>` tags. Test module commands usually accept a number of options as can be seen in the following example. All the test modules distributed with LNST are documented on pages under [Test Modules](Test-Modules). For further information on this test module visit the page [TestIcmpPing](TestICMPPing). You can also create your own test module, visit the page [Creating Your Own Test Modules](Creating-Your-Own-Test-Modules).
+Since we are writing a simple ping test we will be using the test module Test**IcmpPing**.py. You can pass arguments to a test using the <option>` tags. Test module commands usually accept a number of options as can be seen in the following example. All the test modules distributed with LNST are documented on pages under [Test Modules](Test-Modules). For further information on this test module visit the page [TestIcmpPing](TestICMPPing). You can also create your own test module, visit the page [Creating Your Own Test Modules](Creating-Your-Own-Test-Modules).
 
 Command sequence for our ping test:
 ```xml
-<command_sequence>
-  <command type="exec" machine_id="receiver" value="sleep 4"/>
-  <command type="test" machine_id="sender" value="IcmpPing" timeout="30">
+<task>
+  <run command="sleep 4" machine="receiver"/>
+  <run module="IcmpPing" machine="sender" timeout="30">
     <options>
       <option name="addr" value="{ip(receiver, nic-1)}"/>
       <option name="count" value="40"/>
       <option name="interval" value="0.2"/>
       <option name="limit_rate" value="95"/>
     </options>
-  </command>
-</command_sequence>
+  </run>
+</task>
 ```
 
 There are two commands in this example:
 
-The **machine_id** attribute defines on which of the test machines the command should be run. It's value matches one of the machine IDs defined in `<machine>` tag in the recipe. So the first one would execute the command "sleep" on test machine **reciever**.
+The **machine** attribute defines on which of the test machines the command should be run. It's value matches one of the machine `id`'s defined in `<machine>` tag in the recipe. So the first one would execute the command "sleep" on test machine **reciever**.
 
 The second command would start the **IcmpPing** test from the LNST test library on the test machine **sender**. In this command we can also see the use of a template function [ip(receiver, nic-1)](Recipe-XML-Format#ip) which will return the IP address associated with the network interface **nic-1** on the machine **receiver**.
 
 ## 3. Completing the recipe
 
-The complete recipe contains both the environment specification and the command sequence wrapped inside a `<lnstrecipe>` tag. Additionally you can use several command sequences in a recipe if they all require the same environment specification. All of these command sequences will be then performed independently with LNST doing a clean-up of the machines to the original state after each sequence. A complete recipe that performs our ping test would therefore look something like this:
+The complete recipe contains both the environment specification and the command sequence wrapped inside a `<lnstrecipe>` tag. Additionally you can use several tasks in a recipe if they all require the same environment specification. All of these tasks will be then performed independently with LNST doing a clean-up of the machines to the original state after each task. A complete recipe that performs our ping test would therefore look something like this:
 
 ```xml
 <lnstrecipe>
@@ -196,17 +195,18 @@ The complete recipe contains both the environment specification and the command 
         </machine>
     </machines>
 
-    <command_sequence>
-        <command type="exec" machine_id="receiver" value="sleep 4"/>
-        <command type="test" machine_id="sender" value="IcmpPing" timeout="30">
+    <task>
+        <run command="sleep 4" machine="receiver"/>
+        <run module="IcmpPing" machine="sender" timeout="30">
+
             <options>
                 <option name="addr" value="{ip(receiver, nic-1)}"/>
                 <option name="count" value="40"/>
                 <option name="interval" value="0.2"/>
                 <option name="limit_rate" value="95"/>
             </options>
-        </command>
-    </command_sequence>
+        </run>
+    </task>
 
 </lnstrecipe>
 ```
