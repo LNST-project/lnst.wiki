@@ -1,4 +1,4 @@
-If you have set up your topology and configured all the slave machines, you can finally proceed to running tests. This document will describe the process of designing a test recipe. It is a practically oriented text with a lot of examples; however it will not provide you with a full manual to the recipe XML format employed by LNST. If you seek the complete format specs, please refer to the [Recipe XML Reference](/wiki:Documentation/RecipeXMLFormatReference/).
+If you have set up your topology and configured all the slave machines, you can finally proceed to running tests. This document will describe the process of designing a test recipe. It is a practically oriented text with a lot of examples; however it will not provide you with a full manual to the recipe XML format employed by LNST. If you seek the complete format specs, please refer to the [Recipe XML Reference](Recipe-XML-Format).
 
 The process of recipe design in LNST breaks down into two parts: deciding what **environment** will the test require and what **actions** will be necessary in order to perform it. In fact, LNST recipes reflect this directly in their structure. Each recipe has two sections represented by two tags. The `<machines>` tag contains configuration of the machines (i.e. the test environment) and one or more `<task>` tags that contains the test cases (i.e. the actions performed during the test). Both of them are discussed in the following sections:
 
@@ -75,11 +75,11 @@ Now when we are clear on the requirements, we can proceed to write them down in 
 
 The first element, the `<params>` tag, is the place to specify any requirements that are tied to the machine. This might include **operating system** properties, any **hardware** requirements, or even a specific **hostname** --- in case the test requires only a unique machine to run. 
 
-The second part of the requirements is focused on network interfaces. The `<interfaces>` tag enumerates the network interfaces with their required properties and configuration. In this case we need only one ethernet interface - tag `<eth>`. It is possible to setup soft devices like bonding and vlans here but we will keep it simple in this guide and you can learn about it more in QuickGuides. 
+The second part of the requirements is focused on network interfaces. The `<interfaces>` tag enumerates the network interfaces with their required properties and configuration. In this case we need only one ethernet interface - tag `<eth>`. It is possible to setup soft devices like bonding and vlans here but we will keep it simple in this guide and you can learn about it more in [Quick Guides](Quick-guides). 
 
 The most important property of the ethernet interface type is the **network** attribute, which specifies the network segment this interface must be connected to. In our test, we will need to specify the same network segment to both sides of the ping test to make sure the interfaces can reach one another. Every interface in the list must have an **id** attribute (unique within the machine's scope) that will be used later on in the command sequence to retrieve various information about the interface. In addition, if a unique interface is required for the test, you can add a **hwaddr** parameter to identify an interface by its MAC address.
 
-All network configuration is done within the respective interface tag, in our case within the `<eth>` tag. In this specific case, the configuration will be simple as it is simple IP address assignment, but LNST offers a wide range of configuration options for other types of devices. For the full list of supported configuration options, please refer to the advanced [Recipe XML Reference](/wiki:RecipeXMLFormatReference/).
+All network configuration is done within the respective interface tag, in our case within the `<eth>` tag. In this specific case, the configuration will be simple as it is simple IP address assignment, but LNST offers a wide range of configuration options for other types of devices. For the full list of supported configuration options, please refer to the advanced [Recipe XML Reference](Recipe-XML-Format).
 
 The requirements for the second machine will be exactly the same, because we want two machines with Fedora 18, each with a single interface that is connected to the same network segment. We will therefore not discuss them any further.
 
@@ -131,7 +131,7 @@ These are:
 * `<intr>` to interrupt (SIGINT) commands running in background
 * `<kill>` to kill (SIGKILL) commands running in back
 
-For our example we will not be needing all of these; complete documentation on what these commands do and how to use them is available [[Documentation/RecipeXMLFormatReference#element:command|here]].
+For our example we will not be needing all of these; complete documentation on what these commands do and how to use them is available in [Recipe XML Reference](Recipe-XML-Format).
 
 The **exec** command is anything that you can enter on a
 command line. E.g.:
@@ -139,7 +139,7 @@ command line. E.g.:
   * yum install tcpdump
   * echo 1 > /proc/net/ipv4/ip_forwarding
 
-The **test** command is an implemented test module. Since we are writing a simple ping test we will be using the test module Test**IcmpPing**.py. You can pass arguments to a test using the <option>` tags. Test module commands usually accept a number of options as can be seen in the following example. All the test modules distributed with LNST are documented on pages under [[Tests|Tests]]. For further information on this test module visit the page [[Tests/TestIcmpPing|TestIcmpPing]]. You can also create your own test module, visit the page [[Documentation/TestModules|TestModules]].
+The **test** command is an implemented test module. Since we are writing a simple ping test we will be using the test module Test**IcmpPing**.py. You can pass arguments to a test using the <option>` tags. Test module commands usually accept a number of options as can be seen in the following example. All the test modules distributed with LNST are documented on pages under [Test Modules](Test-Modules). For further information on this test module visit the page [TestIcmpPing](TestICMPPing). You can also create your own test module, visit the page [Creating Your Own Test Modules](Creating-Your-Own-Test-Modules).
 
 Command sequence for our ping test:
 ```xml
@@ -160,7 +160,7 @@ There are two commands in this example:
 
 The **machine_id** attribute defines on which of the test machines the command should be run. It's value matches one of the machine IDs defined in `<machine>` tag in the recipe. So the first one would execute the command "sleep" on test machine **reciever**.
 
-The second command would start the **IcmpPing** test from the LNST test library on the test machine **sender**. In this command we can also see the use of a template function [[Documentation/RecipeXMLFormatReference#ip | ip(receiver, nic-1)]] which will return the IP address associated with the network interface **nic-1** on the machine **receiver**.
+The second command would start the **IcmpPing** test from the LNST test library on the test machine **sender**. In this command we can also see the use of a template function [ip(receiver, nic-1)](Recipe-XML-Format#ip) which will return the IP address associated with the network interface **nic-1** on the machine **receiver**.
 
 ## 3. Completing the recipe
 
