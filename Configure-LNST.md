@@ -45,11 +45,13 @@ cache_dir = ./cache
 expiration_period = 7days
 [environment]
 log_dir = ./Logs
+use_nm = yes
 ```
 
 The slave application sometimes needs to receive files from the controller. These are mostly test modules and test tools that can often change versions. Transferring them manually would be tedious. For this reason the transfer is done automatically and the files are stored in the slaves cache. You can configure the cache with options in the **[cache]** section:
 * **cache_dir** specifies the directory where the cache should be located, the directory is created if it doesn't exist.
 * **expiration_period** defines how long after the last use of a specific file we keep it. After that period it is deleted on the next test run. Accepted format is: `[Xday[s]] [Xhour[s]] [Xminute[s]] [Xsecond[s]]` where `X` is any integer.
 
-The section **[environment]** at the moment contains only one option and that is:
+The section **[environment]** at the moment contains only two options and these are:
 * **log_dir** accepts a directory path where the logs will be stored. If the directory doesn't exist it will be created.
+* **use_nm** if set to `yes` or `true` the slave will use `NetworkManager` for configuration and management of test network interfaces otherwise if the value is `no` or `false` then `lnst` will fallback to command line tools like `ip`, `brctl` etc.; if Network Manager is not detected on the slave this option is ignored and behaves as it has been set to `no` 
