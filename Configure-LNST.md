@@ -31,7 +31,7 @@ log_dir = ./Logs
 At the moment we are only using the **[environment]** section but we might be adding more options and sections later. It contains these options:
 * **mac_pool_range** accepts values in the format:`"<start_address> <end_address>"`, both addresses have to be specified and be in a valid MAC address format; they are separated using a space but you can use any white-space character you like.
 * **rpcport** accepts a single integer. It is used as the default port on which we assume the slaves are accepting RPC connections. This can always be overridden by specifying a different port directly in the recipe file.
-* **machine_pool_dirs** accepts a list of directories that are to be searched during the Machine Pool initialization. The directories need to be separated by white-spaces.
+* **machine_pool_dirs** accepts a list of directories that are to be searched during the [Machine Pool](Set-up-Your-Machine-Pool) initialization. The directories need to be separated by white-spaces.
 * **test_tool_dirs** accepts a list of directories separated by white-spaces as well. These directories will be searched for test tools that you can use in your recipes.
 * **test_module_dirs** again accepts a list of directories separated by white-spaces. These directories will be searched when looking up test modules.
 * **log_dir** option can be used to redirect where the logs should be written. The accepted value is a directory path, the directory will be created if it doesn't exist yet. 
