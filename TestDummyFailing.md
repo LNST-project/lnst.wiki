@@ -11,7 +11,7 @@ The module doesn't parse any options.
 Add the following command to your command sequence.
 
 ```xml
-        <command type="test" machine_id="testmachine1" value="DummyFailing"/>
+        <run module="DummyFailing" machine="testmachine1"/>
 ```
 
 ## 4. Results
