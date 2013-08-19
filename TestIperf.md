@@ -22,24 +22,24 @@ This test module accepts these options:
 As was mentioned earlier, you will need two machines and run two Iperf tests at the same time in order to use this module correctly. To clarify see the following command sequence:
 
 ```xml
-    <command_sequence>
-        <command type="test" machine_id="testmachine2" value="Iperf" bg_id="server">
-            <options>
-                <option name="role" value="server"/>
-                <option name="bind" value="{ip(testmachine2, testifc2)}"/>
-            </options>
-        </command>
-        <command type="test" machine_id="testmachine1" value="Iperf">
-            <options>
-                <option name="role" value="client"/>
+    <task>                                                                      
+        <run module="Iperf" machine="testmachine2" bg_id="server">              
+            <options>                                                           
+                <option name="role" value="server"/>                            
+                <option name="bind" value="{ip(testmachine2, testifc2)}"/>      
+            </options>                                                          
+        </run>                                                                  
+        <run module="Iperf" machine="testmachine1">                             
+            <options>                                                           
+                <option name="role" value="client"/>                            
                 <option name="iperf_server" value="{ip(testmachine2, testifc2)}"/>
-            </options>
-        </command>
-        <command type="kill" machine_id="testmachine2" value="server"/>
-    </command_sequence>
+            </options>                                                          
+        </run>                                                                  
+        <kill machine_id="testmachine2" bg_id="server"/>                        
+    </task>
 ```
 
-The first command will run the iperf utility in the role of the **server**, we also need to specify that it should bind to our testing interface. Since we want to run two commands at a time this command must be run as a background command.
+The first command will run the iperf utility in the role of the **server**, we also need to specify that it should bind to our testing interface. Since we want to run two commands at a time this command must be run as a background command (attribute **bg_id**).
 
 Next we run the second command this time on a different machine, in the role of the **client**, and we direct him to where our server is listening.
 
