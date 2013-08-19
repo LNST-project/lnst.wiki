@@ -47,8 +47,8 @@ There is a whole library of command sequences and recipes for LNST using this ty
 
 
 ```xml
-<command_sequence>
-    <command bg_id="1" machine_id="1" timeout="30" type="test" value="Multicast">
+<task>
+    <run bg_id="1" machine="1" timeout="30" module="Multicast">
         <options>
             <option name="setup" value="send_simple"/>
             <option name="address" value="{$multicast_group}"/>
@@ -57,9 +57,9 @@ There is a whole library of command sequences and recipes for LNST using this ty
             <option name="delay" value="{$send_delay}"/>
             <option name="interface" value="{ip(1,testiface)}"/>
         </options>
-    </command>
+    </run>
 
-    <command machine_id="2" timeout="30" type="test" value="Multicast">
+    <run machine="2" timeout="30" module="Multicast">
         <options>
             <option name="setup" value="recv_simple"/>
             <option name="address" value="{$multicast_group}"/>
@@ -69,8 +69,9 @@ There is a whole library of command sequences and recipes for LNST using this ty
 
             <option name="condition" value="packets_received > 0"/>
         </options>
-    </command>
-</command_sequence>
+    </run>
+    <wait machine="1" bg_id="1"/>
+</task>
 ```
 
 Each of the setups can return even multiple values. These can be checked using the condition option (as it is shown in the second command here). Evaluation must be done as a simple predicate (e.g. a == b, a != b, a < b, a >= b, and so on). For the names that are returned by each individual setup, please refer to the implementation of the tools.
