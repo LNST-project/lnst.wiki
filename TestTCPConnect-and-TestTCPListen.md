@@ -31,7 +31,7 @@ The options accepted by **TestTCPListen** are:
 
 ## 3. Usage Example
 
-Since these modules nicely complement each other, the easiest way to use them is in one command sequence. In the following recipe snippet we first run the server part and then follow it with the client part of the test. Both of these commands are being run in the background, this is because the modules are designed to test TCP connections while you manipulate other parts of the network at the same time.
+Since these modules nicely complement each other, the easiest way to use them is in one task. In the following recipe snippet we first run the server part and then follow it with the client part of the test. Both of these commands are being run in the background, this is because the modules are designed to test TCP connections while you manipulate other parts of the network at the same time.
 
 ```xml
 <run module="TCPListen" machine="testmachine1" bg_id="test">
