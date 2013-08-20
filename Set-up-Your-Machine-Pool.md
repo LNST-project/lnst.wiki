@@ -134,11 +134,7 @@ Each of these files will contain a **slavemachine** of the respective machine. H
 ```
 
 As you can see, there are two sections in a slavemachine config. The first section, `<params>`, contains
-information about the machine itself, e.g. IP address or hostname and root password. The other section
-contains information about physical devices that are available for testing. Each device must have a unique ID
-string assigned (the `id` attribute). This is used by LNST for further reference to the device.
-Another important attribute is `network`. It gives the controller information about how the
-machines within the lab are connected to each other. It is then used to construct the lab topology.
+information about the machine itself, e.g. IP address or hostname, and any additonal information that can describe the machine. The other section contains information about physical devices that are available for testing. Each device must have a unique ID string assigned (the `id` attribute). This is used by LNST for further reference to the device. Another important attribute is `network`. It gives the controller information about how the machines within the lab are connected to each other. It is then used to  construct the lab topology.
 
 ### 1.2 Adding Directory to LNST
 When you have your pool directory set up and ready, you need to point LNST to its location. This is done
