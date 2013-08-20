@@ -72,7 +72,7 @@ $ su
 
 This will install code for both `lnst-ctl` and `lnst-slave`. Installing them separately using distutils is currently unsupported. You need to do this for all the machines involved, i.e., both the controller and the slaves.
 
-`lnst-slave` will not be installed automatically. Init systems vary through distributions which led to the decision to exclude installation of service files or init scripts from distutils to maintain greater portability.
+`lnst-slave` service file will not be installed automatically. Init systems vary through distributions which led to the decision to exclude installation of service files or init scripts from distutils to maintain greater portability.
 A generic systemd service file (used for Fedora) is available in the source tree in `dist/` directory. The following series of commands will install the service file and start the service:
 
 
