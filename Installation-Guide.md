@@ -79,7 +79,7 @@ A generic systemd service file (used for Fedora) is available in the source tree
 ```shell
 # install -D -m 0644 dist/lnst-slave.service /lib/systemd/system/lnst-slave.service
 # systemctl daemon-reload
-# systemctl start lnst-ctl.service
+# systemctl start lnst-slave.service
 ```
 
 
