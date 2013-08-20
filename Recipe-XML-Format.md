@@ -6,210 +6,190 @@ This document describes the format of recipe XML files accepted by **lnst-ctl**.
 ## 0. Index
 Here is a map of the XML format. To get a description of a tag, click on its name.
 
-<table bgcolor="#0095FF;">
+<table>
     <tr>
-        <td style="width: 300px;">
-            <a style="color: black; font-weight: bold;" href="#element:lnstrecipe">
-                <div style="margin: 10px">
+        <td>
+            <a href="#lnstrecipe">
+                <div style='border: 3px'>
                     &lt;lnstrecipe&gt;
                 </div>
             </a>
         </td>
         <td>
-            <div style="margin: 10px">
-                <table style="width: 100%; background-color: #3BADFF;">
+            <div>
+                <table>
                     <tr>
-                        <td style="width: 125px;">
-                            <a style="color: black; font-weight: bold;" href="#element:machines">
-                                <div style="margin: 10px">
+                        <td>
+                            <a href="#machines">
+                                <div>
                                     &lt;machines&gt;
                                 </div>
                             </a>
                         </td>
                         <td>
-                            <div style="margin: 10px">
-                                <table style="width: 100%; background-color: #6BBCFF;">
+                            <div>
+                                <table>
                                     <tr>
-                                        <td style="width: 125px;">
-                                            <a style="color: black; font-weight: bold;" href="#element:machine">
-                                                <div style="margin: 10px">
+                                        <td>
+                                            <a href="#machine">
+                                                <div>
                                                     &lt;machine&gt;
                                                 </div>
                                             </a>
                                         </td>
                                         <td>
-                                            <div style="margin: 10px">
-                                                <table style="width: 100%; background-color: #3DBF55;">
+                                            <div>
+                                                <table>
                                                     <tr>
-                                                        <td style="width: 125px;">
-                                                            <a style="color: black; font-weight: bold;" href="#element:params_machine">
-                                                                <div style="margin: 10px">
+                                                        <td>
+                                                            <a href="#params_machine">
+                                                                <div>
                                                                     &lt;params&gt;
                                                                 </div>
                                                             </a>
                                                         </td>
                                                         <td>
-                                                            <div style="margin: 10px">
-                                                                <table style="width: 100%; background-color: #7ACF89;">
+                                                            <div>
+                                                                <table>
                                                                     <tr>
-                                                                        <td style="width: 125px;">
-                                                                            <a style="color: black; font-weight: bold;" href="#element:param_machine">
-                                                                                <div style="margin: 10px">
+                                                                        <td>
+                                                                            <a href="#param_machine">
+                                                                                <div>
                                                                                     &lt;param&gt;
                                                                                 </div>
                                                                             </a>
                                                                         </td>
-                                                                        <td>
-                                                                            <div style="margin: 10px">
-                                                                            </div>
-                                                                        </td>
-                                                                    </tr>
+                                                                   </tr>
                                                                 </table>
                                                             </div>
                                                         </td>
                                                     </tr>
                                                 </table>
-                                                <div style="height: 10px;"></div>
-                                                <table style="width: 100%; background-color: #3DBF55;">
+                                                <div></div>
+                                                <table>
                                                     <tr>
-                                                        <td style="width: 125px;">
-                                                            <a style="color: black; font-weight: bold;" href="#element:interfaces">
-                                                                <div style="margin: 10px">
+                                                        <td>
+                                                            <a href="#interfaces">
+                                                                <div>
                                                                     &lt;interfaces&gt;
                                                                 </div>
                                                             </a>
                                                         </td>
                                                         <td>
-                                                            <div style="margin: 10px">
-                                                                <table style="width: 100%; background-color: #7ACF89;">
+                                                            <div>
+                                                                <table>
                                                                     <tr>
-                                                                        <td style="width: 125px;">
-                                                                            <a style="color: black; font-weight: bold;" href="#element:interface">
-                                                                                <div style="margin: 10px">
+                                                                        <td>
+                                                                            <a href="#interface">
+                                                                                <div>
                                                                                     &lt;eth&gt;<br>&lt;bond&gt;<br>&lt;vlan&gt;<br>&lt;team&gt;<br>&lt;bridge&gt;<br>&lt;macvlan&gt;
                                                                                 </div>
                                                                             </a>
                                                                         </td>
                                                                         <td>
-                                                                            <div style="margin: 10px">
-                                                                                <table style="width: 100%; background-color: #A7E8B3;">
+                                                                            <div>
+                                                                                <table>
                                                                                     <tr>
-                                                                                        <td style="width: 125px;">
-                                                                                            <a style="color: black; font-weight: bold;" href="#element:addresses">
-                                                                                                <div style="margin: 10px">
+                                                                                        <td>
+                                                                                            <a href="#addresses">
+                                                                                                <div>
                                                                                                     &lt;addresses&gt;
                                                                                                 </div>
                                                                                             </a>
                                                                                         </td>
                                                                                         <td>
-                                                                                            <div style="margin: 10px">
-                                                                                                <table style="width: 100%; background-color: #FFFFFF;">
+                                                                                            <div>
+                                                                                                <table>
                                                                                                     <tr>
-                                                                                                        <td style="width: 125px;">
-                                                                                                            <a style="color: black; font-weight: bold;" href="#element:address">
-                                                                                                                <div style="margin: 10px">
+                                                                                                        <td>
+                                                                                                            <a href="#address">
+                                                                                                                <div>
                                                                                                                     &lt;address&gt;
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                        <td>
-                                                                                                            <div style="margin: 10px">
-                                                                                                            </div>
-                                                                                                        </td>
-                                                                                                    </tr>
+                                                                                                   </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </table>
-                                                                                <div style="height: 10px;"></div>
-                                                                                <table style="width: 100%; background-color: #A7E8B3;">
+                                                                                <div></div>
+                                                                                <table>
                                                                                     <tr>
-                                                                                        <td style="width: 125px;">
-                                                                                            <a style="color: black; font-weight: bold;" href="#element:options">
-                                                                                                <div style="margin: 10px">
+                                                                                        <td>
+                                                                                            <a href="#options">
+                                                                                                <div>
                                                                                                     &lt;options&gt;
                                                                                                 </div>
                                                                                             </a>
                                                                                         </td>
                                                                                         <td>
-                                                                                            <div style="margin: 10px">
-                                                                                                <table style="width: 100%; background-color: #FFFFFF;">
+                                                                                            <div>
+                                                                                                <table>
                                                                                                     <tr>
-                                                                                                        <td style="width: 125px;">
-                                                                                                            <a style="color: black; font-weight: bold;" href="#element:option">
-                                                                                                                <div style="margin: 10px">
+                                                                                                        <td>
+                                                                                                            <a href="#option">
+                                                                                                                <div>
                                                                                                                     &lt;option&gt;
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                        <td>
-                                                                                                            <div style="margin: 10px">
-                                                                                                            </div>
-                                                                                                        </td>
-                                                                                                    </tr>
+                                                                                                   </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </table>
-                                                                                <div style="height: 10px;"></div>
-                                                                                <table style="width: 100%; background-color: #A7E8B3;">
+                                                                                <div></div>
+                                                                                <table>
                                                                                     <tr>
-                                                                                        <td style="width: 125px;">
-                                                                                            <a style="color: black; font-weight: bold;" href="#element:params_iface">
-                                                                                                <div style="margin: 10px">
+                                                                                        <td>
+                                                                                            <a href="#params_iface">
+                                                                                                <div>
                                                                                                     &lt;params&gt;
                                                                                                 </div>
                                                                                             </a>
                                                                                         </td>
                                                                                         <td>
-                                                                                            <div style="margin: 10px">
-                                                                                                <table style="width: 100%; background-color: #FFFFFF;">
+                                                                                            <div>
+                                                                                                <table>
                                                                                                     <tr>
-                                                                                                        <td style="width: 125px;">
-                                                                                                            <a style="color: black; font-weight: bold;" href="#element:param_iface">
-                                                                                                                <div style="margin: 10px">
+                                                                                                        <td>
+                                                                                                            <a href="#param_iface">
+                                                                                                                <div>
                                                                                                                     &lt;param&gt;
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                        <td>
-                                                                                                            <div style="margin: 10px">
-                                                                                                            </div>
-                                                                                                        </td>
-                                                                                                    </tr>
+                                                                                                   </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </table>
-                                                                                <div style="height: 10px;"></div>
-                                                                                <table style="width: 100%; background-color: #A7E8B3;">
+                                                                                <div></div>
+                                                                                <table>
                                                                                     <tr>
-                                                                                        <td style="width: 125px;">
-                                                                                            <a style="color: black; font-weight: bold;" href="#element:slaves">
-                                                                                                <div style="margin: 10px">
+                                                                                        <td>
+                                                                                            <a href="#slaves">
+                                                                                                <div>
                                                                                                     &lt;slaves&gt;
                                                                                                 </div>
                                                                                             </a>
                                                                                         </td>
                                                                                         <td>
-                                                                                            <div style="margin: 10px">
-                                                                                                <table style="width: 100%; background-color: #FFFFFF;">
+                                                                                            <div>
+                                                                                                <table>
                                                                                                     <tr>
-                                                                                                        <td style="width: 125px;">
-                                                                                                            <a style="color: black; font-weight: bold;" href="#element:slave">
-                                                                                                                <div style="margin: 10px">
+                                                                                                        <td>
+                                                                                                            <a href="#slave">
+                                                                                                                <div>
                                                                                                                     &lt;slave&gt;
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                        <td>
-                                                                                                            <div style="margin: 10px">
-                                                                                                            </div>
-                                                                                                        </td>
-                                                                                                    </tr>
+                                                                                                   </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
@@ -231,54 +211,50 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                         </td>
                     </tr>
                 </table>
-                <div style="height: 10px;"></div>
-                <table style="width: 100%; background-color: #3BADFF;">
+                <div></div>
+                <table>
                     <tr>
-                        <td style="width: 125px;">
-                            <a style="color: black; font-weight: bold;" href="#element:command_sequence">
-                                <div style="margin: 10px">
-                                    &lt;command_sequence&gt;
+                        <td>
+                            <a href="#task">
+                                <div>
+                                    &lt;task&gt;
                                 </div>
                             </a>
                         </td>
                         <td>
-                            <div style="margin: 10px">
-                                <table style="width: 100%; background-color: #6BBCFF;">
+                            <div>
+                                <table>
                                     <tr>
-                                        <td style="width: 125px;">
-                                            <a style="color: black; font-weight: bold;" href="#element:command">
-                                                <div style="margin: 10px">
-                                                    &lt;command&gt;
+                                        <td>
+                                            <a href="#command">
+                                                <div>
+                                                    &lt;run&gt;<br>&lt;ctl_wait&gt;<br>&lt;wait&gt;<br>&lt;kill&gt;<br>&lt;intr&gt;<br>&lt;config&gt;<br>
                                                 </div>
                                             </a>
                                         </td>
                                         <td>
-                                            <div style="margin: 10px">
-                                                <table style="width: 100%; background-color: #3DBF55;">
+                                            <div>
+                                                <table>
                                                     <tr>
-                                                        <td style="width: 125px;">
-                                                            <a style="color: black; font-weight: bold;" href="#element:options_cmd">
-                                                                <div style="margin: 10px">
+                                                        <td>
+                                                            <a href="#options_cmd">
+                                                                <div>
                                                                     &lt;options&gt;
                                                                 </div>
                                                             </a>
                                                         </td>
                                                         <td>
-                                                            <div style="margin: 10px">
-                                                                <table style="width: 100%; background-color: #7ACF89;">
+                                                            <div>
+                                                                <table>
                                                                     <tr>
-                                                                        <td style="width: 125px;">
-                                                                            <a style="color: black; font-weight: bold;" href="#element:option_cmd">
-                                                                                <div style="margin: 10px">
+                                                                        <td>
+                                                                            <a href="#option_cmd">
+                                                                                <div>
                                                                                     &lt;option&gt;
                                                                                 </div>
                                                                             </a>
                                                                         </td>
-                                                                        <td>
-                                                                            <div style="margin: 10px">
-                                                                            </div>
-                                                                        </td>
-                                                                    </tr>
+                                                                   </tr>
                                                                 </table>
                                                             </div>
                                                         </td>
@@ -307,14 +283,14 @@ LNST recipes have the following structure:
         ...
     </machines>
 
-    <command_sequence>
-    <command_sequence>
+    <task>
+    <task>
     ...
 </lnstrecipe>
 ```
 
-You need to provide information about the _machines_ required for the test. All these information are listed under the `<machines>` tag. After that you can specify one or more _command sequences_ to be executed.
-Each command sequence is enclosed in a `<command_sequence>` tag. Think of command sequences as **test cases**.
+You need to provide information about the _machines_ required for the test. All these information are listed under the `<machines>` tag. After that you can specify one or more _tasks_ to be executed.
+Each task is enclosed in a `<task>` tag. Think of tasks as **test cases**.
 
 ||||||=**ELEMENT:** `<lnstrecipe>` [=#element:lnstrecipe] =||
 ||||||Root element required in every valid LNST recipe. ||
@@ -323,7 +299,7 @@ Each command sequence is enclosed in a `<command_sequence>` tag. Think of comman
 || **Optional:**||||_None_ ||
 ||||||= **Children** =||
 || **Required:**||||[#element:machines <machines>] ||
-|| || [#element:command_sequence <command_sequence>] ||
+|| || [#element:task <task>] ||
 || **Optional:**||||_None_ ||
 
 ## 2. Machines
@@ -390,7 +366,7 @@ Each machine tag can contains two sections, parameters within the `<params>` tag
 ```
 
 ### 2.3 Interfaces
-The second (and far more complicated) part of machine specification is the **network configuration**. In this section of the recipe, you need to specify what interfaces you would like for the machine to have and how they should be configured. You will be able to refer to the herein configured devices from the command sequences.
+The second (and far more complicated) part of machine specification is the **network configuration**. In this section of the recipe, you need to specify what interfaces you would like for the machine to have and how they should be configured. You will be able to refer to the herein configured devices from the tasks.
 
 ||||||=**ELEMENT:** `<interfaces>` [=#element:interfaces] =||
 ||||||List of interfaces of a machine with their configuration||
@@ -745,9 +721,9 @@ In case of the bridge the addresses are configured directly on the interfaces.
 ```
 
 ## 3. Command Sequence
-Command sequences can be thought of as test cases. There should be one sequence for one case. There may be one or more command sequences in each recipe.
+Command sequences can be thought of as test cases. There should be one sequence for one case. There may be one or more tasks in each recipe.
 
-||||||=**ELEMENT:** `<command_sequence>` [=#element:command_sequence] =||
+||||||=**ELEMENT:** `<task>` [=#element:task] =||
 ||||||A sequence of commands forming a single test case ||
 ||||||= **Attributes** =||
 || **Required:**||||_None_ ||
@@ -759,7 +735,7 @@ Command sequences can be thought of as test cases. There should be one sequence 
 ===== Command Sequence Example =====
 ```xml
 
-<command_sequence>
+<task>
     <command machine_id="1" timeout="30" type="exec" value="sleep 5" />
     <command machine_id="1" timeout="30" type="test" value="IcmpPing">
         <options>
@@ -779,7 +755,7 @@ Command sequences can be thought of as test cases. There should be one sequence 
     </command>
     <command type="ctl_wait" value="5"/>
     <command machine_id="1" timeout="30" type="intr" value="1"/>
-</command_sequence>
+</task>
 ```
 
 ## 4. Commands
@@ -892,7 +868,7 @@ System config is the native way for making changes in system configuration throu
     </options>
 </command>
 ```
-The **persistent** attribute to the first tag denotes, that that option should not be cleaned up at the end of the command sequence. Use this if you need to set the options persistently through multiple command sequences or in case the option cannot be reverted back easily (some files in **/proc/** return different values than they expect, so LNST will fail to reset them to the previous state. You will need to revert the value back to the original by yourself.
+The **persistent** attribute to the first tag denotes, that that option should not be cleaned up at the end of the task. Use this if you need to set the options persistently through multiple tasks or in case the option cannot be reverted back easily (some files in **/proc/** return different values than they expect, so LNST will fail to reset them to the previous state. You will need to revert the value back to the original by yourself.
 
 ### 4.5 Test
 This class is used for executing test modules of LNST. Some modules, such as [[Tests/TestIcmpPing|IcmpPing]], [[Tests/TestIperf|Iperf]], or [[Tests/TestMulticast|Multicast]] are direclty a part of LNST distribution, but you can [add more of your custom or any other third-party modules](/wiki:Documentation/TestModules/) as well. Each module can accept a different set of options through the [#element:cmd_options <options>] tag. Please refer to the documentation of the respective module for more information. It is also a good idea to provide a **timeout**, because there could be a bug in the module. See the example of **IcmpPing** below, other test modules are documented [[Tests|here]]:
@@ -961,7 +937,7 @@ Returns hardware address of specified interface.
 
 Returns the device name of a specified interface.
 
-All three above mentioned functions can be used for retrieving information from machine configs, therefore calling them is only valid within a command sequence. See the following example on how this template can be used:
+All three above mentioned functions can be used for retrieving information from machine configs, therefore calling them is only valid within a task. See the following example on how this template can be used:
 
 {{{#!div style="background: #ffffff; border: 1px ridge; border-color: #d7d7d7; margin: 23px"
 
