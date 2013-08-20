@@ -10,7 +10,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
     <tr>
         <td>
             <a href="#lnstrecipe">
-                <div style='border: 3px'>
+                <div>
                     &lt;lnstrecipe&gt;
                 </div>
             </a>
@@ -277,7 +277,6 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
 LNST recipes have the following structure:
 
 ```xml
-<?xml version="1.0"?>
 <lnstrecipe>
     <machines>
         ...
@@ -292,27 +291,36 @@ LNST recipes have the following structure:
 You need to provide information about the _machines_ required for the test. All these information are listed under the `<machines>` tag. After that you can specify one or more _tasks_ to be executed.
 Each task is enclosed in a `<task>` tag. Think of tasks as **test cases**.
 
-||||||=**ELEMENT:** `<lnstrecipe>` [=#element:lnstrecipe] =||
-||||||Root element required in every valid LNST recipe. ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||[#element:machines <machines>] ||
-|| || [#element:task <task>] ||
-|| **Optional:**||||_None_ ||
+**ELEMENT:** `<lnstrecipe>` <a id="lnstrecipe"></a>
+
+
+Root element required in every valid LNST recipe. 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<machines>`](#machines)
+   * [`<task>`](#task)
+ * **Optional:** _None_
 
 ## 2. Machines
 There must be exactly one `<machines>` tag provided in every valid LNST recipe. The tag contains an enumeration of machine details (in the form of `<machine>` tags) required to perform the test.
 
-||||||=**ELEMENT:** `<machines>` [=#element:machines] =||
-||||||Contains a list of machines required to perform the test. ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| [#element:machine <machine>] ||
-|| **Optional:**|||| _None_ ||
+**ELEMENT:** `<machines>` <a id="machines"></a>
+
+Contains a list of machines required to perform the test. 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<machine>`](#machine)
+ * **Optional:** _None_
 
 ===== Example =====
 ```xml
@@ -324,37 +332,53 @@ There must be exactly one `<machines>` tag provided in every valid LNST recipe. 
 ```
 
 ### 2.2 Machine tag
+
 Each machine tag can contains two sections, parameters within the `<params>` tag and enumeration of the its interfaces (`<interfaces>` tag). The former is optional, the latter mandatory. You can request a number of parameters for the machine to have, such as a type and version of the operating system, even some hardware details.
 
-||||||=**ELEMENT:** `<machine>` [=#element:machine] =||
-||||||Specification of a machine that is required to perform the test. ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **id**: ||An unique identifier of the machine ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||[#element:interfaces <interfaces>] ||
-|| **Optional:**||||[#element:params_machine <params>] ||
+**ELEMENT:** `<machine>` <a id="machine"></a>
+
+Specification of a machine that is required to perform the test. 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **id**: An unique identifier of the machine 
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<interfaces>`](#interfaces)
+ * **Optional:**
+   * [`<params>`](#params_machine)
  
-||||||=**ELEMENT:** `<params>` [=#element:params_machine] =||
-||||||The parameters of a machine. ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||[#element:param_machine <param>] ||
-|| **Optional:**||||_None_ ||
+**ELEMENT:** `<params>` <a id="params_machine"></a>
+
+The parameters of a machine. 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<param>`](#param_machine)
+ * **Optional:** _None_
  
-||||||=**ELEMENT:** `<param>` [=#element:param_machine] =||
-||||||A single parameter of a machine. ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **name**: ||The name of the parameter ||
-||||[_string_] **value**: ||The required value ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
+**ELEMENT:** `<param>` <a id="param_machine"></a>
+
+A single parameter of a machine. 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **name**: The name of the parameter 
+   * [_string_] **value**: The required value 
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:** _None_
 
 ===== Example =====
+
 ```xml
 <machine id="peanut">
     <params>
@@ -366,119 +390,178 @@ Each machine tag can contains two sections, parameters within the `<params>` tag
 ```
 
 ### 2.3 Interfaces
+
 The second (and far more complicated) part of machine specification is the **network configuration**. In this section of the recipe, you need to specify what interfaces you would like for the machine to have and how they should be configured. You will be able to refer to the herein configured devices from the tasks.
 
-||||||=**ELEMENT:** `<interfaces>` [=#element:interfaces] =||
-||||||List of interfaces of a machine with their configuration||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| one of following [[BR]] [#element:interface <eth>] [[BR]] [#element:interface <bond>] [[BR]] [#element:interface <team>] [[BR]] [#element:interface <vlan>] [[BR]] [#element:interface <bridge>] [[BR]] [#element:interface <macvlan>] ||
-|| **Optional:**|||| _None_ ||
- 
-||||||=**ELEMENT:** `<eth>`, `<bond>`, `<team>`, `<vlan>`, `<bridge>`, `<macvlan>` [=#element:interface] =||
-||||||Test interface configuration ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **id** ||unique identifier of the interface ||
-|| **Required:** ||[_string_] **network** || **Note**: required for _<eth>_ only; the network segment this network device is connected to ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| [#element:addresses <addresses>] ||
-|| |||| [#element:options <options>] **Note**: applicable to all except _<eth>_ ||
-|| |||| [#element:params_iface <params>] **Note**: applicable to _<eth>_ only ||
-|| |||| [#element:slaves <slaves>] **Note**: applicable to all except _<eth>_ ||
+**ELEMENT:** `<interfaces>` <a id="interfaces"></a>
+
+List of interfaces of a machine with their configuration
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** one of following
+   * [<eth>](#interface)
+   * [<bond>](#interface)
+   * [<team>](#interface)
+   * [<vlan>](#interface)
+   * [<bridge>](#interface)
+   * [<macvlan>](#interface)
+ * **Optional:** _None_
+
+**ELEMENT:** `<eth>`, `<bond>`, `<team>`, `<vlan>`, `<bridge>`, `<macvlan>` <a id="interface"></a>
+
+Test interface configuration 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **id** unique identifier of the interface 
+ * **Required:**
+   * [_string_] **network**  **Note**: required for _<eth>_ only; the network segment this network device is connected to 
+
+**Children**
+ * **Required:** _None_
+ * **Optional:**
+   * [`<addresses>`](#addresses)
+   * [`<options>`](#options) **Note**: applicable to all except _<eth>_ 
+   * [`<params>`](#params_iface) **Note**: applicable to _<eth>_ only 
+   * [`<slaves>`](#slaves) **Note**: applicable to all except _<eth>_ 
 
 #### 2.3.1 Addresses
+
 Address can be assigned to all interface types.
-||||||=**ELEMENT:** `<addresses>` [=#element:addresses] =||
-||||||A list of addresses to be assigned to this interface ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| [#element:address <address>] ||
-|| **Optional:**|||| _None_ ||
+
+**ELEMENT:** `<addresses>` <a id="addresses"></a>
+
+A list of addresses to be assigned to this interface 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<address>`](#address)
+ * **Optional:** _None_
  
-||||||=**ELEMENT:** `<address>` [=#element:address] =||
-||||||An address ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **value** ||inet address (most commonly IP or hostname) ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| _None_ ||
+**ELEMENT:** `<address>` <a id="address"></a>
+
+An address 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **value** inet address (most commonly IP or hostname) 
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:** _None_
 
 
 #### 2.3.2 Options
+
 Some interface types have configurable options. Use the option child tag to set them.
-||||||=**ELEMENT:** `<options>` [=#element:options] =||
-||||||A list of configuration options ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| [#element:option <option>] ||
-|| **Optional:**|||| _None_ ||
+
+**ELEMENT:** `<options>` <a id="options"></a>
+
+A list of configuration options 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<option>`](#option)
+ * **Optional:** _None_
  
-||||||=**ELEMENT:** `<option>` [=#element:option] =||
-||||||An option ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **name** ||option name ||
-|| ||[_string_] **value** ||option value [[BR]] **Note:** Value can also be passed as tag content||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| _None_ ||
+**ELEMENT:** `<option>` <a id="option"></a>
+
+An option 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **name** option name 
+   * [_string_] **value** option value; **Note:** Value can also be passed as tag content||
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:** _None_
 
 #### 2.3.3 Params
+
 The parameters tag allows you to request specific details about the interface, such as the driver, NIC model, etc.
-||||||=**ELEMENT:** `<params>` [=#element:params_iface] =||
-||||||The parameters of an interface. ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||[#element:param_iface <param>] ||
-|| **Optional:**||||_None_ ||
+
+**ELEMENT:** `<params>` <a id="params_iface"></a>
+
+The parameters of an interface. 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<param>`](#param_iface)
+ * **Optional:** _None_
  
-||||||=**ELEMENT:** `<param>` [=#element:param_iface] =||
-||||||A single parameter of an interface. ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **name**: ||The name of the parameter ||
-||||[_string_] **value**: ||The required value ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
+**ELEMENT:** `<param>` <a id="param_iface"></a>
+
+A single parameter of an interface. 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **name**: The name of the parameter 
+   * [_string_] **value**: The required value 
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:** _None_
  
 #### 2.3.4 Slaves
+
 Interfaces that are not associated with any physical device (don't have a **phys_id** assigned) usually have slave interfaces assigned.
-||||||=**ELEMENT:** `<slaves>` [=#element:slaves] =||
-||||||A list of slave interfaces ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| [#element:slave <slave>] ||
-|| **Optional:**|||| _None_ ||
+
+**ELEMENT:** `<slaves>` <a id="slaves"></a>
+
+A list of slave interfaces 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:**
+   * [`<slave>`](#slave)
+ * **Optional:** _None_
  
-||||||=**ELEMENT:** `<slave>` [=#element:slave] =||
-||||||Slave interface ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **id** ||slave identifier ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| _None_ ||
+**ELEMENT:** `<slave>` <a id="slave"></a>
+
+Slave interface 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **id** slave identifier 
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:** _None_
 
 LNST is even able to configure multiple network devices into **bonds** and **teams**. It can also perform **VLAN** and **bridging** configuration for you.
 
 ### 2.4 Interface types
+
 We will have a closer look at the configuration of different interface types in the following sections.
 
 #### 2.4.1 Simple Ethernet Interface
+
 When setting up a plain Ethernet interface you need to specify an **id**, **type**, and a **network**. The network attribute tells LNST to which network segment is this interface connected to. You also need to configure an address using the **addresses** tag. See the example below:
+
 ===== Example =====
 ```xml
 <interfaces>
@@ -496,8 +579,10 @@ When setting up a plain Ethernet interface you need to specify an **id**, **type
 ```
 
 #### 2.4.2 Bonding
+
 ===== Slaves =====
 The configuration of a bond is a little more tricky. Firstly, you need to have two ethernet interfaces which will be part of the bond.
+
 ```xml
 <eth id="test_if1" network="net1"/>
 <eth id="test_if2" network="net2"/>
@@ -512,7 +597,9 @@ After that, it is necessary to create a new interface of type **bond**. Then you
 ```
 
 ===== Options =====
+
 The bonding driver also has a lot of configurable parameters. You can specify any of them using the **option** tag. For the full list of available parameters, please refer to the original [bonding driver documentation](http://www.kernel.org/doc/Documentation/networking/bonding.txt).
+
 ```xml
 <options>
     <option name="mode" value="0"/>
@@ -521,6 +608,7 @@ The bonding driver also has a lot of configurable parameters. You can specify an
 ```
 
 ===== Bond Example =====
+
 ```xml
 <machine id="testmachine1">
     <interfaces>
@@ -544,8 +632,11 @@ The bonding driver also has a lot of configurable parameters. You can specify an
 ```
 
 #### 2.4.3 vlan
+
 ===== Slaves =====
+
 First you need to initialize the interface which will be used to configure the VLAN:
+
 ```xml
 <eth id="test_if1" network="net1"/>
 ```
@@ -558,7 +649,9 @@ The interface is "enslaved" under the newly created VLAN interface using the [#e
 ```
 
 ===== Options =====
+
 The only supported option for VLANs is **vlan_tci**. It can be configured as follows:
+
 ```xml
 <options>
     <option name="vlan_tci" value="10"/>
@@ -566,6 +659,7 @@ The only supported option for VLANs is **vlan_tci**. It can be configured as fol
 ```
 
 ===== VLAN Example =====
+
 ```xml
 <machine id="testmachine1">
     <interfaces>
@@ -586,13 +680,17 @@ The only supported option for VLANs is **vlan_tci**. It can be configured as fol
 ```
 
 #### 2.4.4 MAC-VLAN
+
 ===== Slave =====
+
 First you need to initialize the underlying interface which will be used to configure the MAC-VLAN:
+
 ```xml
 <eth id="test_if1" network="net1"/>
 ```
 
 The interface is "enslaved" under the newly created MAC-VLAN interface using the [#element:slaves <slaves>] tag:
+
 ```xml
 <slaves>
     <slave id="test_if1"/>
@@ -600,6 +698,7 @@ The interface is "enslaved" under the newly created MAC-VLAN interface using the
 ```
 
 ===== MAC-VLAN Example =====
+
 ```xml
 <machine id="testmachine1">
     <interfaces>
@@ -620,8 +719,11 @@ The interface is "enslaved" under the newly created MAC-VLAN interface using the
 ```
 
 #### 2.4.5 Team
+
 ===== Slaves =====
+
 First you need to initialize the interfaces which will be used to configure the team:
+
 ```xml
 <eth id="1" phys_id="1"/>
 <eth id="2" phys_id="2"/>
@@ -629,6 +731,7 @@ First you need to initialize the interfaces which will be used to configure the 
 ```
 
 The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
+
 ```xml
 <slaves>
     <slave id="1"/>
@@ -638,7 +741,9 @@ The interfaces are "enslaved" under the newly created team interface using the [
 ```
 
 ===== Options =====
+
 You can put a JSON (JavaScript Object Notation) configuration for the team device directly in the LNST recipe:
+
 ```xml
 <options>
     <option name="teamd_config">
@@ -651,6 +756,7 @@ You can put a JSON (JavaScript Object Notation) configuration for the team devic
 ```
 
 ===== Team Example =====
+
 ```xml
 <interfaces>
     <eth id="1" network="net1"/>
@@ -679,8 +785,11 @@ You can put a JSON (JavaScript Object Notation) configuration for the team devic
 ```
 
 #### 2.4.6 Bridge
+
 ===== Slaves =====
+
 First you need to initialize the interfaces which will be used to configure the bridge:
+
 ```xml
 <eth id="1" network="net1"/>
 <eth id="2" network="net1"/>
@@ -688,6 +797,7 @@ First you need to initialize the interfaces which will be used to configure the 
 ```
 
 The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
+
 ```xml
 <slaves>
     <slave id="1"/>
@@ -695,10 +805,13 @@ The interfaces are "enslaved" under the newly created team interface using the [
     <slave id="3"/>
 </slaves>
 ```
+
 ===== Address =====
+
 In case of the bridge the addresses are configured directly on the interfaces.
 
 ===== Bridge Example =====
+
 ```xml
 <interfaces>
     <eth id="1" network="net1">
@@ -720,19 +833,25 @@ In case of the bridge the addresses are configured directly on the interfaces.
 </interfaces>
 ```
 
-## 3. Command Sequence
-Command sequences can be thought of as test cases. There should be one sequence for one case. There may be one or more tasks in each recipe.
+## 3. Task
 
-||||||=**ELEMENT:** `<task>` [=#element:task] =||
-||||||A sequence of commands forming a single test case ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**|||| _None_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| [#element:command <command>] ||
+Tasks can be thought of as test cases. There should be one task for one case. There may be one or more tasks in each recipe.
 
-===== Command Sequence Example =====
+**ELEMENT:** `<task>` <a id="task"></a>
+
+A sequence of commands forming a single test case 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:**
+   * [`<command>`](#command)
+
+===== Task Example =====
+
 ```xml
 
 <task>
@@ -759,39 +878,54 @@ Command sequences can be thought of as test cases. There should be one sequence 
 ```
 
 ## 4. Commands
+
 There are several basic command types. Specifics of each one of them are described further bellow.
-||||||=**ELEMENT:** `<command>` [=#element:command] =||
-||||||Test interface configuration ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **machine_id** ||machine to run this command on ||
+
+**ELEMENT:** `<command>` <a id="command"></a>
+
+Test interface configuration 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **machine_id** machine to run this command on 
 || ||[_enum_] **type** ||command type [[BR]] **Values**: _exec_, _ctl_wait_, _intr_, _kill_, _system_config_, _test_, _wait_ ||
 || **Optional:**||[_string_] **bg_id** ||execute command in background with a specific **bg_id** (it will be used later to interrupt or kill it) ||
 || ||[_int_] **timeout** ||failsafe timeout to terminate command execution in case it hangs ||
 || ||[_string_] **option** ||some command types may accept an option [[BR]] **Valid for:**  _system_config_ ||
 || ||[_string_] **value** ||some command types can accept a value [[BR]] **Valid for:** _exec_, _ctl_wait_, _intr_, _kill_, _system_config_, _test_, _wait_ ||
 || ||[_string_] **option** ||some command types may accept an option [[BR]] **Valid for:**  _system_config_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| [#element:cmd_options <options>] ||
+
+**Children**
+ * **Required:** _None_
+ * **Optional:**
+   * [`<options>`](#cmd_options)
  
-||||||=**ELEMENT:** `<options>` [=#element:cmd_options] =||
-||||||Set of command options ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**|||| _None_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| [#element:cmd_options <options>] ||
+**ELEMENT:** `<options>` <a id="cmd_options"></a>
+
+Set of command options 
+
+**Attributes**
+ * **Required:** _None_
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:**
+   * [`<options>`](#cmd_options)
  
-||||||=**ELEMENT:** `<option>` [=#element:cmd_option] =||
-||||||Option assignment ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **name** ||option name (this is test-specific) ||
+**ELEMENT:** `<option>` <a id="cmd_option"></a>
+
+Option assignment 
+
+**Attributes**
+ * **Required:**
+   * [_string_] **name** option name (this is test-specific) 
 || ||[_string_] **value** ||option value [[BR]] **Note**: If the value is longer, you can omit this attribute and put it in the contents of the tag. ||
-|| **Optional:**|||| _None_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| _None_ ||
+ * **Optional:** _None_
+
+**Children**
+ * **Required:** _None_
+ * **Optional:** _None_
 
 ===== Command Example =====
 ```xml
@@ -985,3 +1119,4 @@ Example (**peanut.xml**):
 }}}
 
 Note that parts of the included machine config are again external.
+
