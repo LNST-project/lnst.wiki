@@ -291,38 +291,32 @@ LNST recipes have the following structure:
 You need to provide information about the _machines_ required for the test. All these information are listed under the `<machines>` tag. After that you can specify one or more _tasks_ to be executed.
 Each task is enclosed in a `<task>` tag. Think of tasks as **test cases**.
 
-**ELEMENT:** `<lnstrecipe>` <a id="lnstrecipe"></a>
-
-
-Root element required in every valid LNST recipe. 
-
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
-
-**Children**
- * **Required:**
-   * [`<machines>`](#machines)
-   * [`<task>`](#task)
- * **Optional:** _None_
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;lnstrecipe&gt;</code><a id="lnstrecipe"></a></div></tr>
+  <tr><td colspan=3>Root element required in every valid LNST recipe.</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td><td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td><td>Required:<td><a href="#machines"><code>&lt;machines&gt;</code></a><br><a href="#task"><code>&lt;task&gt;</code></a></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
 ## 2. Machines
 There must be exactly one `<machines>` tag provided in every valid LNST recipe. The tag contains an enumeration of machine details (in the form of `<machine>` tags) required to perform the test.
 
-**ELEMENT:** `<machines>` <a id="machines"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;machines&gt;</code><a id="machines"></a></div></tr>
+  <tr><td colspan=3>Contains a list of machines required to perform the test. 
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
 
-Contains a list of machines required to perform the test. 
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><a href='#machine'><code>&lt;machine&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
-
-**Children**
- * **Required:**
-   * [`<machine>`](#machine)
- * **Optional:** _None_
-
-===== Example =====
+##### Example 
 ```xml
 <machines>
     <machine id="1">...</machine>
@@ -335,49 +329,51 @@ Contains a list of machines required to perform the test.
 
 Each machine tag can contains two sections, parameters within the `<params>` tag and enumeration of the its interfaces (`<interfaces>` tag). The former is optional, the latter mandatory. You can request a number of parameters for the machine to have, such as a type and version of the operating system, even some hardware details.
 
-**ELEMENT:** `<machine>` <a id="machine"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;machine&gt;</code><a id="machine"></a></div></tr>
+  <tr><td colspan=3>Specification of a machine that is required to perform the test. 
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td> [<u>string</u>] <strong>id</strong>: An unique identifier of the machine
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#interfaces'><code>&lt;interfaces&gt;</code></a>
+  </tr>
+  <tr><td>Optional:
+      <td><a href='#params_machine'><code>&lt;params&gt;</code></a>
+  </tr>
+</table>
 
-Specification of a machine that is required to perform the test. 
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_machine"></a></div></tr>
+  <tr><td colspan=3>The parameters of a machine.
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#param_machine'><code>&lt;param&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-**Attributes**
- * **Required:**
-   * [_string_] **id**: An unique identifier of the machine 
- * **Optional:** _None_
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_machine"></a></div></tr>
+  <tr><td colspan=3>A single parameter of a machine. 
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>
+        [<u>string</u>] <strong>name</strong>: The name of the parameter <br>
+        [<u>string</u>] <strong>value</strong>: The required value
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-**Children**
- * **Required:**
-   * [`<interfaces>`](#interfaces)
- * **Optional:**
-   * [`<params>`](#params_machine)
- 
-**ELEMENT:** `<params>` <a id="params_machine"></a>
-
-The parameters of a machine. 
-
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
-
-**Children**
- * **Required:**
-   * [`<param>`](#param_machine)
- * **Optional:** _None_
- 
-**ELEMENT:** `<param>` <a id="param_machine"></a>
-
-A single parameter of a machine. 
-
-**Attributes**
- * **Required:**
-   * [_string_] **name**: The name of the parameter 
-   * [_string_] **value**: The required value 
- * **Optional:** _None_
-
-**Children**
- * **Required:** _None_
- * **Optional:** _None_
-
-===== Example =====
+##### Example 
 
 ```xml
 <machine id="peanut">
@@ -393,164 +389,173 @@ A single parameter of a machine.
 
 The second (and far more complicated) part of machine specification is the **network configuration**. In this section of the recipe, you need to specify what interfaces you would like for the machine to have and how they should be configured. You will be able to refer to the herein configured devices from the tasks.
 
-**ELEMENT:** `<interfaces>` <a id="interfaces"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;interfaces&gt;</code><a id="interfaces"></a></div></tr>
+  <tr><td colspan=3>List of interfaces of a machine with their configuration
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td> one of following:<br>
+           <a href="#interface"><code>&lt;eth&gt;</code></a><br>
+           <a href="#interface"><code>&lt;bond&gt;</code></a><br>
+           <a href="#interface"><code>&lt;team&gt;</code></a><br>
+           <a href="#interface"><code>&lt;vlan&gt;</code></a><br>
+           <a href="#interface"><code>&lt;bridge&gt;</code></a><br>
+           <a href="#interface"><code>&lt;macvlan&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-List of interfaces of a machine with their configuration
-
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
-
-**Children**
- * **Required:** one of following
-   * [<eth>](#interface)
-   * [<bond>](#interface)
-   * [<team>](#interface)
-   * [<vlan>](#interface)
-   * [<bridge>](#interface)
-   * [<macvlan>](#interface)
- * **Optional:** _None_
-
-**ELEMENT:** `<eth>`, `<bond>`, `<team>`, `<vlan>`, `<bridge>`, `<macvlan>` <a id="interface"></a>
-
-Test interface configuration 
-
-**Attributes**
- * **Required:**
-   * [_string_] **id** unique identifier of the interface 
- * **Required:**
-   * [_string_] **network**  **Note**: required for _<eth>_ only; the network segment this network device is connected to 
-
-**Children**
- * **Required:** _None_
- * **Optional:**
-   * [`<addresses>`](#addresses)
-   * [`<options>`](#options) **Note**: applicable to all except _<eth>_ 
-   * [`<params>`](#params_iface) **Note**: applicable to _<eth>_ only 
-   * [`<slaves>`](#slaves) **Note**: applicable to all except _<eth>_ 
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code> <a id="interface"></a></div></tr>
+  <tr><td colspan=3>Test interface configuration
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>string</u>] <strong>id</strong>: unique identifier of the interface <br>
+      [<u>string</u>] <strong>network</strong>: the network segment this network device is connected to; <strong>Note</strong>: required for <code>&lt;eth&gt;</code> only
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:
+      <td>
+        <a href='#addresses'><code>&lt;addresses&gt;</code></a><br>
+        <a href='#options'><code>&lt;options&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code><br>
+        <a href='#params_iface'><code>&lt;params&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;eth&gt;</code> only <br>
+        <a href='#slaves'><code>&lt;slaves&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code>
+  </tr>
+</table>
 
 #### 2.3.1 Addresses
 
 Address can be assigned to all interface types.
 
-**ELEMENT:** `<addresses>` <a id="addresses"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;addresses&gt;</code><a id="addresses"></a></div></tr>
 
-A list of addresses to be assigned to this interface 
+  <tr><td colspan=3>A list of addresses to be assigned to this interface</tr>
 
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#address'><code>&lt;address&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-**Children**
- * **Required:**
-   * [`<address>`](#address)
- * **Optional:** _None_
- 
-**ELEMENT:** `<address>` <a id="address"></a>
-
-An address 
-
-**Attributes**
- * **Required:**
-   * [_string_] **value** inet address (most commonly IP or hostname) 
- * **Optional:** _None_
-
-**Children**
- * **Required:** _None_
- * **Optional:** _None_
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;address&gt;</code><a id="address"></a></div></tr>
+  <tr><td colspan=3>An address</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>string</u>] <strong>value</strong>: IP or IP6 address
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
 
 #### 2.3.2 Options
 
 Some interface types have configurable options. Use the option child tag to set them.
 
-**ELEMENT:** `<options>` <a id="options"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="options"></a></div></tr>
 
-A list of configuration options 
+  <tr><td colspan=3>A list of configuration options</tr>
 
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#option'><code>&lt;option&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-**Children**
- * **Required:**
-   * [`<option>`](#option)
- * **Optional:** _None_
- 
-**ELEMENT:** `<option>` <a id="option"></a>
-
-An option 
-
-**Attributes**
- * **Required:**
-   * [_string_] **name** option name 
-   * [_string_] **value** option value; **Note:** Value can also be passed as tag content||
- * **Optional:** _None_
-
-**Children**
- * **Required:** _None_
- * **Optional:** _None_
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="option"></a></div></tr>
+  <tr><td colspan=3>An option</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>
+        [<u>string</u>] <strong>name</strong>: option name <br>
+        [<u>string</u>] <strong>value</strong>: option value; <strong>Note:</strong> Value can also be passed as tag content
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
 #### 2.3.3 Params
 
 The parameters tag allows you to request specific details about the interface, such as the driver, NIC model, etc.
 
-**ELEMENT:** `<params>` <a id="params_iface"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_iface"></a></div></tr>
+  <tr><td colspan=3>The parameters of an interface.</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#param_iface'><code>&lt;param&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-The parameters of an interface. 
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_iface"></a></div></tr>
+  <tr><td colspan=3>A single parameter of an interface.</tr>
 
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>
+        [<u>string</u>] <strong>name</strong>: The name of the parameter <br>
+        [<u>string</u>] <strong>value</strong>: The required value
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-**Children**
- * **Required:**
-   * [`<param>`](#param_iface)
- * **Optional:** _None_
- 
-**ELEMENT:** `<param>` <a id="param_iface"></a>
-
-A single parameter of an interface. 
-
-**Attributes**
- * **Required:**
-   * [_string_] **name**: The name of the parameter 
-   * [_string_] **value**: The required value 
- * **Optional:** _None_
-
-**Children**
- * **Required:** _None_
- * **Optional:** _None_
- 
 #### 2.3.4 Slaves
 
 Interfaces that are not associated with any physical device (don't have a **phys_id** assigned) usually have slave interfaces assigned.
 
-**ELEMENT:** `<slaves>` <a id="slaves"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;slaves&gt;</code><a id="slaves"></a></div></tr>
+  <tr><td colspan=3>A list of slave interfaces</tr>
 
-A list of slave interfaces 
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#slave'><code>&lt;slave&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
-
-**Children**
- * **Required:**
-   * [`<slave>`](#slave)
- * **Optional:** _None_
- 
-**ELEMENT:** `<slave>` <a id="slave"></a>
-
-Slave interface 
-
-**Attributes**
- * **Required:**
-   * [_string_] **id** slave identifier 
- * **Optional:** _None_
-
-**Children**
- * **Required:** _None_
- * **Optional:** _None_
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;slave&gt;</code><a id="slave"></a></div></tr>
+  <tr><td colspan=3>Slave interface</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>string</u>] <strong>id</strong>: slave identifier
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
 LNST is even able to configure multiple network devices into **bonds** and **teams**. It can also perform **VLAN** and **bridging** configuration for you.
 
@@ -562,7 +567,8 @@ We will have a closer look at the configuration of different interface types in 
 
 When setting up a plain Ethernet interface you need to specify an **id**, **type**, and a **network**. The network attribute tells LNST to which network segment is this interface connected to. You also need to configure an address using the **addresses** tag. See the example below:
 
-===== Example =====
+##### Example 
+
 ```xml
 <interfaces>
     <eth id="testiface" network="net1">
@@ -580,7 +586,8 @@ When setting up a plain Ethernet interface you need to specify an **id**, **type
 
 #### 2.4.2 Bonding
 
-===== Slaves =====
+##### Slaves 
+
 The configuration of a bond is a little more tricky. Firstly, you need to have two ethernet interfaces which will be part of the bond.
 
 ```xml
@@ -589,6 +596,7 @@ The configuration of a bond is a little more tricky. Firstly, you need to have t
 ```
 
 After that, it is necessary to create a new interface of type **bond**. Then you will need to specify the slave interfaces that will be part of the bond:
+
 ```xml
 <slaves>
     <slave id="test_if1"/>
@@ -596,7 +604,7 @@ After that, it is necessary to create a new interface of type **bond**. Then you
 </slaves>
 ```
 
-===== Options =====
+##### Options 
 
 The bonding driver also has a lot of configurable parameters. You can specify any of them using the **option** tag. For the full list of available parameters, please refer to the original [bonding driver documentation](http://www.kernel.org/doc/Documentation/networking/bonding.txt).
 
@@ -607,7 +615,7 @@ The bonding driver also has a lot of configurable parameters. You can specify an
 </options>
 ```
 
-===== Bond Example =====
+##### Bond Example 
 
 ```xml
 <machine id="testmachine1">
@@ -633,7 +641,7 @@ The bonding driver also has a lot of configurable parameters. You can specify an
 
 #### 2.4.3 vlan
 
-===== Slaves =====
+##### Slaves 
 
 First you need to initialize the interface which will be used to configure the VLAN:
 
@@ -648,7 +656,7 @@ The interface is "enslaved" under the newly created VLAN interface using the [#e
 </slaves>
 ```
 
-===== Options =====
+##### Options 
 
 The only supported option for VLANs is **vlan_tci**. It can be configured as follows:
 
@@ -658,7 +666,7 @@ The only supported option for VLANs is **vlan_tci**. It can be configured as fol
 </options>
 ```
 
-===== VLAN Example =====
+##### VLAN Example 
 
 ```xml
 <machine id="testmachine1">
@@ -681,7 +689,7 @@ The only supported option for VLANs is **vlan_tci**. It can be configured as fol
 
 #### 2.4.4 MAC-VLAN
 
-===== Slave =====
+##### Slave 
 
 First you need to initialize the underlying interface which will be used to configure the MAC-VLAN:
 
@@ -697,7 +705,7 @@ The interface is "enslaved" under the newly created MAC-VLAN interface using the
 </slaves>
 ```
 
-===== MAC-VLAN Example =====
+##### MAC-VLAN Example
 
 ```xml
 <machine id="testmachine1">
@@ -720,7 +728,7 @@ The interface is "enslaved" under the newly created MAC-VLAN interface using the
 
 #### 2.4.5 Team
 
-===== Slaves =====
+##### Slaves 
 
 First you need to initialize the interfaces which will be used to configure the team:
 
@@ -740,7 +748,7 @@ The interfaces are "enslaved" under the newly created team interface using the [
 </slaves>
 ```
 
-===== Options =====
+##### Options 
 
 You can put a JSON (JavaScript Object Notation) configuration for the team device directly in the LNST recipe:
 
@@ -755,7 +763,7 @@ You can put a JSON (JavaScript Object Notation) configuration for the team devic
 </options>
 ```
 
-===== Team Example =====
+##### Team Example 
 
 ```xml
 <interfaces>
@@ -786,7 +794,7 @@ You can put a JSON (JavaScript Object Notation) configuration for the team devic
 
 #### 2.4.6 Bridge
 
-===== Slaves =====
+##### Slaves 
 
 First you need to initialize the interfaces which will be used to configure the bridge:
 
@@ -806,11 +814,11 @@ The interfaces are "enslaved" under the newly created team interface using the [
 </slaves>
 ```
 
-===== Address =====
+##### Address 
 
 In case of the bridge the addresses are configured directly on the interfaces.
 
-===== Bridge Example =====
+##### Bridge Example 
 
 ```xml
 <interfaces>
@@ -837,20 +845,28 @@ In case of the bridge the addresses are configured directly on the interfaces.
 
 Tasks can be thought of as test cases. There should be one task for one case. There may be one or more tasks in each recipe.
 
-**ELEMENT:** `<task>` <a id="task"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;task&gt;</code><a id="task"></a></div></tr>
 
-A sequence of commands forming a single test case 
+  <tr><td colspan=3>A sequence of commands forming a single test case 
 
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
 
-**Children**
- * **Required:** _None_
- * **Optional:**
-   * [`<command>`](#command)
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td>one of following:
+      <a href='#command'><code>&lt;run&gt;</code></a><br>
+      <a href='#command'><code>&lt;ctl_wait&gt;</code></a><br>
+      <a href='#command'><code>&lt;config&gt;</code></a><br>
+      <a href='#command'><code>&lt;wait&gt;</code></a><br>
+      <a href='#command'><code>&lt;intr&gt;</code></a><br>
+      <a href='#command'><code>&lt;kill&gt;</code></a>
+  </tr>
+</table>
 
-===== Task Example =====
+##### Task Example 
 
 ```xml
 
@@ -881,12 +897,13 @@ A sequence of commands forming a single test case
 
 There are several basic command types. Specifics of each one of them are described further bellow.
 
-**ELEMENT:** `<command>` <a id="command"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;command&gt;</code><a id="command"></a></div></tr>
 
-Test interface configuration 
+  <tr><td colspan=3>Test interface configuration 
 
-**Attributes**
- * **Required:**
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
    * [_string_] **machine_id** machine to run this command on 
 || ||[_enum_] **type** ||command type [[BR]] **Values**: _exec_, _ctl_wait_, _intr_, _kill_, _system_config_, _test_, _wait_ ||
 || **Optional:**||[_string_] **bg_id** ||execute command in background with a specific **bg_id** (it will be used later to interrupt or kill it) ||
@@ -895,39 +912,46 @@ Test interface configuration
 || ||[_string_] **value** ||some command types can accept a value [[BR]] **Valid for:** _exec_, _ctl_wait_, _intr_, _kill_, _system_config_, _test_, _wait_ ||
 || ||[_string_] **option** ||some command types may accept an option [[BR]] **Valid for:**  _system_config_ ||
 
-**Children**
- * **Required:** _None_
- * **Optional:**
-   * [`<options>`](#cmd_options)
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td>
+      <a href='#cmd_options'><code>&lt;options&gt;</code></a><br>
+  </tr>
+</table>
  
-**ELEMENT:** `<options>` <a id="cmd_options"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="cmd_options"></a></div></tr>
 
-Set of command options 
+  <tr><td colspan=3>Set of command options 
 
-**Attributes**
- * **Required:** _None_
- * **Optional:** _None_
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
 
-**Children**
- * **Required:** _None_
- * **Optional:**
-   * [`<options>`](#cmd_options)
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td>
+      <a href='#cmd_options'><code>&lt;options&gt;</code></a><br>
+  </tr>
+</table>
  
-**ELEMENT:** `<option>` <a id="cmd_option"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="cmd_option"></a></div></tr>
 
-Option assignment 
+  <tr><td colspan=3>Option assignment 
 
-**Attributes**
- * **Required:**
-   * [_string_] **name** option name (this is test-specific) 
-|| ||[_string_] **value** ||option value [[BR]] **Note**: If the value is longer, you can omit this attribute and put it in the contents of the tag. ||
- * **Optional:** _None_
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      [<u>string</u>] <strong>name</strong> option name (this is test-specific) <br>
+|| ||[_string_] <strong>value</strong> ||option value [[BR]] <strong>Note</strong>: If the value is longer, you can omit this attribute and put it in the contents of the tag. ||
+  <tr><td>Optional:<td><i>None</i></td></tr>
 
-**Children**
- * **Required:** _None_
- * **Optional:** _None_
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
-===== Command Example =====
+##### Command Example 
 ```xml
 
 <command machine_id="1" timeout="30" type="exec" value="sleep 5" />
@@ -1119,4 +1143,5 @@ Example (**peanut.xml**):
 }}}
 
 Note that parts of the included machine config are again external.
+
 
