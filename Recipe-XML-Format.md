@@ -237,7 +237,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                 <table>
                                                     <tr>
                                                         <td>
-                                                            <a href="#options_cmd">
+                                                            <a href="#test_options">
                                                                 <div>
                                                                     &lt;options&gt;
                                                                 </div>
@@ -248,7 +248,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                 <table>
                                                                     <tr>
                                                                         <td>
-                                                                            <a href="#option_cmd">
+                                                                            <a href="#test_option">
                                                                                 <div>
                                                                                     &lt;option&gt;
                                                                                 </div>
@@ -528,7 +528,7 @@ The parameters tag allows you to request specific details about the interface, s
 
 #### 2.3.4 Slaves
 
-Interfaces that are not associated with any physical device (don't have a **phys_id** assigned) usually have slave interfaces assigned.
+Interfaces that are not associated with any physical device (all except `<eth>`) usually have slave interfaces assigned.
 
 <table>
   <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;slaves&gt;</code><a id="slaves"></a></div></tr>
@@ -565,7 +565,7 @@ We will have a closer look at the configuration of different interface types in 
 
 #### 2.4.1 Simple Ethernet Interface
 
-When setting up a plain Ethernet interface you need to specify an **id**, **type**, and a **network**. The network attribute tells LNST to which network segment is this interface connected to. You also need to configure an address using the **addresses** tag. See the example below:
+When setting up a plain Ethernet interface you need to specify it with the `<eth>` tag and set it's attributes **id** and **network**. The **network** attribute tells LNST to which network segment is this interface connected to. You also need to configure an address using the **addresses** tag. See the example below:
 
 ##### Example 
 
@@ -588,7 +588,7 @@ When setting up a plain Ethernet interface you need to specify an **id**, **type
 
 ##### Slaves 
 
-The configuration of a bond is a little more tricky. Firstly, you need to have two ethernet interfaces which will be part of the bond.
+The configuration of a bond is a little more tricky. Firstly, you need to have at least two ethernet interfaces which will be part of the bond.
 
 ```xml
 <eth id="test_if1" network="net1"/>
@@ -608,6 +608,8 @@ After that, it is necessary to create a new interface of type **bond**. Then you
 
 The bonding driver also has a lot of configurable parameters. You can specify any of them using the **option** tag. For the full list of available parameters, please refer to the original [bonding driver documentation](http://www.kernel.org/doc/Documentation/networking/bonding.txt).
 
+In our example we will set only the bonding mode (0 or round-robin) and miimon link check interval to 100ms
+
 ```xml
 <options>
     <option name="mode" value="0"/>
@@ -616,6 +618,8 @@ The bonding driver also has a lot of configurable parameters. You can specify an
 ```
 
 ##### Bond Example 
+
+Let's summarize all snippets sketched above into one bond interface configuration:
 
 ```xml
 <machine id="testmachine1">
@@ -639,7 +643,7 @@ The bonding driver also has a lot of configurable parameters. You can specify an
 </machine>
 ```
 
-#### 2.4.3 vlan
+#### 2.4.3 Vlan
 
 ##### Slaves 
 
@@ -649,7 +653,7 @@ First you need to initialize the interface which will be used to configure the V
 <eth id="test_if1" network="net1"/>
 ```
 
-The interface is "enslaved" under the newly created VLAN interface using the [#element:slaves <slaves>] tag:
+The interface is "enslaved" under the newly created VLAN interface using the [`<slaves>`](#slaves) tag:
 ```xml
 <slaves>
     <slave id="test_if1"/>
@@ -667,6 +671,8 @@ The only supported option for VLANs is **vlan_tci**. It can be configured as fol
 ```
 
 ##### VLAN Example 
+
+Let's summarize all snippets sketched above into one VLAN interface configuration:
 
 ```xml
 <machine id="testmachine1">
@@ -697,7 +703,7 @@ First you need to initialize the underlying interface which will be used to conf
 <eth id="test_if1" network="net1"/>
 ```
 
-The interface is "enslaved" under the newly created MAC-VLAN interface using the [#element:slaves <slaves>] tag:
+The interface is "enslaved" under the newly created MAC-VLAN interface using the [`<slaves>`](slaves) tag:
 
 ```xml
 <slaves>
@@ -705,23 +711,36 @@ The interface is "enslaved" under the newly created MAC-VLAN interface using the
 </slaves>
 ```
 
+##### Options
+
+If you want to have custom MAC address assigned to the macvlan device you need to provide it under `<options>` tag.
+
+```xml
+<options>
+    <option name="hwaddr" value="56:61:4f:7c:77:db"/>
+</options>
+```
+
 ##### MAC-VLAN Example
+
+Let's summarize all snippets sketched above into one macvlan interface configuration:
 
 ```xml
 <machine id="testmachine1">
     <interfaces>
         <eth id="1" network="net1"/>
-        <vlan id="testifc1"/>
-            <options>
-                <option name="vlan_tci" value="10"/>
-            </options>
+        <macvlan id="testifc1"/>
             <slaves>
-                <slave id="1"/>
+                <slave id="1">
+                    <options>
+                        <option name="hwaddr" value="56:61:4f:7c:77:db">
+                    </options>
+                </slave>
             </slaves>
             <addresses>
                 <address value="192.168.200.2/24"/>
             </addresses>
-        </vlan>
+        </macvlan>
     </interfaces>
 </machine>
 ```
@@ -733,9 +752,9 @@ The interface is "enslaved" under the newly created MAC-VLAN interface using the
 First you need to initialize the interfaces which will be used to configure the team:
 
 ```xml
-<eth id="1" phys_id="1"/>
-<eth id="2" phys_id="2"/>
-<eth id="3" phys_id="3"/>
+<eth id="1" network="net1"/>
+<eth id="2" network="net1"/>
+<eth id="3" network="net1"/>
 ```
 
 The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
@@ -764,6 +783,8 @@ You can put a JSON (JavaScript Object Notation) configuration for the team devic
 ```
 
 ##### Team Example 
+
+Let's summarize all snippets sketched above into one team interface configuration:
 
 ```xml
 <interfaces>
@@ -800,8 +821,7 @@ First you need to initialize the interfaces which will be used to configure the 
 
 ```xml
 <eth id="1" network="net1"/>
-<eth id="2" network="net1"/>
-<eth id="3" network="net1"/>
+<eth id="2" network="net2"/>
 ```
 
 The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
@@ -856,7 +876,7 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
-  <tr><td>Optional:<td>one of following:
+  <tr><td>Optional:<td>one of following:<br>
       <a href='#command'><code>&lt;run&gt;</code></a><br>
       <a href='#command'><code>&lt;ctl_wait&gt;</code></a><br>
       <a href='#command'><code>&lt;config&gt;</code></a><br>
@@ -871,85 +891,29 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 ```xml
 
 <task>
-    <command machine_id="1" timeout="30" type="exec" value="sleep 5" />
-    <command machine_id="1" timeout="30" type="test" value="IcmpPing">
+    <run command="sleep 5" machine="1"/>
+    <run module="IcmpPing" machine="1" timeout="30">
         <options>
             <option name="addr" value="{ip(2,1)}"/>
             <option name="count" value="40"/>
             <option name="interval" value="0.2"/>
             <option name="limit_rate" value="95"/>
         </options>
-    </command>
-    <command machine_id="1" timeout="30" type="test" value="IcmpPing" bg_id="1">
+    </run>
+    <run module="IcmpPing" machine="1" bg_id="1">
         <options>
             <option name="addr" value="{ip(2,1)}"/>
             <option name="count" value="40"/>
             <option name="interval" value="0.2"/>
             <option name="limit_rate" value="95"/>
         </options>
-    </command>
-    <command type="ctl_wait" value="5"/>
-    <command machine_id="1" timeout="30" type="intr" value="1"/>
+    </run>
+    <ctl_wait seconds="5"/>
+    <intr machine="1" bg_id="1"/>
 </task>
 ```
 
-## 4. Commands
-
-There are several basic command types. Specifics of each one of them are described further bellow.
-
-<table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;command&gt;</code><a id="command"></a></div></tr>
-
-  <tr><td colspan=3>Test interface configuration 
-
-  <tr><td rowspan=2><strong>Attributes:</strong></td>
-      <td>Required:
-   * [_string_] **machine_id** machine to run this command on 
-|| ||[_enum_] **type** ||command type [[BR]] **Values**: _exec_, _ctl_wait_, _intr_, _kill_, _system_config_, _test_, _wait_ ||
-|| **Optional:**||[_string_] **bg_id** ||execute command in background with a specific **bg_id** (it will be used later to interrupt or kill it) ||
-|| ||[_int_] **timeout** ||failsafe timeout to terminate command execution in case it hangs ||
-|| ||[_string_] **option** ||some command types may accept an option [[BR]] **Valid for:**  _system_config_ ||
-|| ||[_string_] **value** ||some command types can accept a value [[BR]] **Valid for:** _exec_, _ctl_wait_, _intr_, _kill_, _system_config_, _test_, _wait_ ||
-|| ||[_string_] **option** ||some command types may accept an option [[BR]] **Valid for:**  _system_config_ ||
-
-  <tr><td rowspan=2><strong>Children:</strong></td>
-      <td>Required:<td><i>None</i></td></tr>
-  <tr><td>Optional:<td>
-      <a href='#cmd_options'><code>&lt;options&gt;</code></a><br>
-  </tr>
-</table>
- 
-<table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="cmd_options"></a></div></tr>
-
-  <tr><td colspan=3>Set of command options 
-
-  <tr><td rowspan=2><strong>Attributes:</strong></td>
-      <td>Required:<td><i>None</i></td></tr>
-  <tr><td>Optional:<td><i>None</i></td></tr>
-
-  <tr><td rowspan=2><strong>Children:</strong></td>
-      <td>Required:<td><i>None</i></td></tr>
-  <tr><td>Optional:<td>
-      <a href='#cmd_options'><code>&lt;options&gt;</code></a><br>
-  </tr>
-</table>
- 
-<table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="cmd_option"></a></div></tr>
-
-  <tr><td colspan=3>Option assignment 
-
-  <tr><td rowspan=2><strong>Attributes:</strong></td>
-      <td>Required:
-      [<u>string</u>] <strong>name</strong> option name (this is test-specific) <br>
-|| ||[_string_] <strong>value</strong> ||option value [[BR]] <strong>Note</strong>: If the value is longer, you can omit this attribute and put it in the contents of the tag. ||
-  <tr><td>Optional:<td><i>None</i></td></tr>
-
-  <tr><td rowspan=2><strong>Children:</strong></td>
-      <td>Required:<td><i>None</i></td></tr>
-  <tr><td>Optional:<td><i>None</i></td></tr>
-</table>
+## 4. Task commands
 
 ##### Command Example 
 ```xml
@@ -996,8 +960,63 @@ This command is exceptional in the sense that it is not executed on any of the s
 <command type="ctl_wait" value="5"/>
 ```
 
-### 4.3 Exec
-Type exec allows you to actually execute shell commands on slave machines directly from the recipe. Needless to say, this type of command is intended to be used sporadically for short commands (such as a bash script or third party tool execution). Please do not write programs or scripts using this type of command. Also, if you need to configure a system property using **/proc** or **/sys**, please use [#system_config system_config] instead. It will take care of the clean-up at the end of the recipe. It is a good idea to set a timeout, because the command could hang.
+### 4.3 Run
+
+Run element allows you to three types of running a code depending on specified attributes.
+
+You can execute shell commands on slave machines directly from the recipe. Needless to say, this type of command is intended to be used sporadically for short commands (such as a bash script or third party tool execution). Please do not write programs or scripts using this type of command. Also, if you need to configure a system property using **/proc** or **/sys**, please use [#system_config system_config] instead. It will take care of the clean-up at the end of the recipe. It is a good idea to set a timeout, because the command could hang.
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;run&gt;</code><a id="run"></a></div></tr>
+  <tr><td colspan=3>Run command,test module or 3rd party tool
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
+           one of following:<br>
+           [<u>string</u>] <strong>module</strong>: specifies an LNST test module to run<br>
+           [<u>string</u>] <strong>command</strong>: specifies an command to run on command line
+  <tr><td>Optional:<td>
+           [<u>string</u>] <strong>bg_id</strong>: execute command or test in background with a specific <strong>bg_id</strong> (it will be used later to interrupt or kill it)<br>
+           [<u>int</u>] <strong>timeout</strong>: failsafe timeout to terminate command execution in case it hangs<br>
+           [<u>string</u>] <strong>from</strong>: specifies a 3rd party tool to run the command from; <strong>Note</strong>: applicable with <strong>command</strong> attribute only
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td>
+      <a href='#test_options'><code>&lt;options&gt;</code></a>: test module options; <strong>Note</strong>: applicable with <strong>module</strong> attribute only<br>
+  </tr>
+</table>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="test_options"></a></div></tr>
+
+  <tr><td colspan=3>Set of command options 
+
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td>
+      <a href='#test_option'><code>&lt;option&gt;</code></a><br>
+  </tr>
+</table>
+ 
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="test_option"></a></div></tr>
+
+  <tr><td colspan=3>Option assignment 
+
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      [<u>string</u>] <strong>name</strong> option name (this is test-specific) <br>
+|| ||[_string_] <strong>value</strong> ||option value [[BR]] <strong>Note</strong>: If the value is longer, you can omit this attribute and put it in the contents of the tag. ||
+  <tr><td>Optional:<td><i>None</i></td></tr>
+
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
 
 ```xml
 
