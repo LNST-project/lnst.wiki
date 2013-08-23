@@ -226,9 +226,9 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                 <table>
                                     <tr>
                                         <td>
-                                            <a href="#command">
+                                         
                                                 <div>
-                                                    &lt;run&gt;<br>&lt;ctl_wait&gt;<br>&lt;wait&gt;<br>&lt;kill&gt;<br>&lt;intr&gt;<br>&lt;config&gt;<br>
+                                                    <a href="#run">&lt;run&gt;</a><br><a href="#ctl_wait">&lt;ctl_wait&gt;</a><br><a href="#kill-intr-wait">&lt;wait&gt;</a><br><a href="#kill-intr-wait">&lt;kill&gt;</a><br><a href="#kill-intr-wait">&lt;intr&gt;</a><br><a href="#config">&lt;config&gt;</a><br>
                                                 </div>
                                             </a>
                                         </td>
@@ -876,13 +876,13 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
-  <tr><td>Optional:<td>one of following:<br>
-      <a href='#command'><code>&lt;run&gt;</code></a><br>
-      <a href='#command'><code>&lt;ctl_wait&gt;</code></a><br>
-      <a href='#command'><code>&lt;config&gt;</code></a><br>
-      <a href='#command'><code>&lt;wait&gt;</code></a><br>
-      <a href='#command'><code>&lt;intr&gt;</code></a><br>
-      <a href='#command'><code>&lt;kill&gt;</code></a>
+  <tr><td>Optional:<td>
+      <a href='#run'><code>&lt;run&gt;</code></a><br>
+      <a href='#ctl_wait'><code>&lt;ctl_wait&gt;</code></a><br>
+      <a href='#config'><code>&lt;config&gt;</code></a><br>
+      <a href='#wait'><code>&lt;wait&gt;</code></a><br>
+      <a href='#intr'><code>&lt;intr&gt;</code></a><br>
+      <a href='#kill'><code>&lt;kill&gt;</code></a>
   </tr>
 </table>
 
@@ -915,56 +915,14 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 
 ## 4. Task commands
 
-##### Command Example 
-```xml
+### 4.1 Run
+<a id="#run"/>
+Run element provides three types of running a code depending on specified attributes.
 
-<command machine_id="1" timeout="30" type="exec" value="sleep 5" />
-```
+You can execute shell commands on slave machines directly from the recipe. Needless to say, this type of command is intended to be used sporadically for short commands (such as a bash script or third party tool execution). Please do not write programs or scripts using this type of command. Also, if you need to configure a system property using **/proc** or **/sys**, please use [`<config>`](#config) instead. It will take care of the clean-up at the end of the recipe. It is a good idea to set a timeout, because the command could hang.
 
-### 4.1 Background Execution
-Commands execute in sequential order from the controller's perspective, unless you specify any of them to run in the background. To do so, you need to add a **bg_id** attribute to the command you want to run in the background. After doing so, you need to match the background command with one of the **termination commands** -- a _kill_, an _interrupt_, or a _wait_.
-#### 4.1.1 kill
-Using kill to terminate the command will end its life with **SIGKILL**. In the following example, the controller will execute a ping test on machine 1 in the background. It will wait for 5 seconds and then kill the ping_cmd. 
-```xml
+This tag also provides ability to run test modules of LNST. Some modules, such as [IcmpPing](TestICMPPing), [Iperf](TestIperf), or [Multicast](TestMulticast) are directly a part of LNST distribution, but you can [add more of your custom](Creating-Your-Own-Test-Module) or any other [third-party modules](Using-Third-party-Test-Tools-with-LNST) as well. Each module can accept a different set of options through the [`<options>`](#test_options) tag. Please refer to the documentation of the respective module for more information. It is also a good idea to provide a **timeout**, because there could be a bug in the module. See the example of **IcmpPing** below, other test modules are documented [here](Test-Modules):
 
-<command machine_id="1" type="test" value="IcmpPing" bg_id="ping_cmd">
-    <options>
-        <option name="addr" value="{ip(2,1)}"/>
-        <option name="count" value="40"/>
-    </options>
-</command>
-<command type="ctl_wait" value="5"/>
-<command machine_id="1" type="kill" value="ping_cmd"/>
-```
-
-#### 4.1.2 intr
-Interrupt is very similar to kill. But it will send **SIGINT** instead.
-```xml
-
-<command machine_id="1" type="intr" value="ping_cmd"/>
-```
-
-#### 4.1.3 wait
-Wait will not signal the background process, but instead it will wait for it to terminate.
-```xml
-
-<command machine_id="1" type="wait" value="ping_cmd"/>
-```
-
-### 4.2 ctl_wait
-This command is exceptional in the sense that it is not executed on any of the slaves. Instead it is run on the controller machine itself. Therefore it does not require a **machine_id**. This command can be used to make the controller wait for some time while the slaves are executing commands in the background.
-
-```xml
-
-<!-- Controller will wait for 5 seconds -->
-<command type="ctl_wait" value="5"/>
-```
-
-### 4.3 Run
-
-Run element allows you to three types of running a code depending on specified attributes.
-
-You can execute shell commands on slave machines directly from the recipe. Needless to say, this type of command is intended to be used sporadically for short commands (such as a bash script or third party tool execution). Please do not write programs or scripts using this type of command. Also, if you need to configure a system property using **/proc** or **/sys**, please use [#system_config system_config] instead. It will take care of the clean-up at the end of the recipe. It is a good idea to set a timeout, because the command could hang.
 
 <table>
   <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;run&gt;</code><a id="run"></a></div></tr>
@@ -1009,8 +967,8 @@ You can execute shell commands on slave machines directly from the recipe. Needl
 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
-      [<u>string</u>] <strong>name</strong> option name (this is test-specific) <br>
-|| ||[_string_] <strong>value</strong> ||option value [[BR]] <strong>Note</strong>: If the value is longer, you can omit this attribute and put it in the contents of the tag. ||
+      <td>[<u>string</u>] <strong>name</strong>: option name (this is test-specific)<br>
+          [<u>string</u>] <strong>value</strong>: option value; <strong>Note</strong>: If the value is longer, you can omit this attribute and put it in the contents of the tag.<br>
   <tr><td>Optional:<td><i>None</i></td></tr>
 
   <tr><td rowspan=2><strong>Children:</strong></td>
@@ -1018,56 +976,185 @@ You can execute shell commands on slave machines directly from the recipe. Needl
   <tr><td>Optional:<td><i>None</i></td></tr>
 </table>
 
+##### Shell command example
+
 ```xml
 
-<command machine_id="1" type="exec" timeout="30" value="tcpdump -i {devname(2, 1)}"/>
+<run command="tcpdump -i {devname(2, 1)}" machine="1" timeout="30"/>
 ```
 
-If you have any [third-party tools](/wiki:Documentation/TestTools/) set up with LNST, you can use the **from** attribute to specify which one LNST should use.
-
+##### LNST test example
 ```xml
 
-<command machine_id="1" type="exec" timeout="30" from="multicast" value="./igmp_query -a 192.168.1.101"/>
-```
-
-### 4.4 System Config
-[=#system_config]
-System config is the native way for making changes in system configuration through **/proc/** or **/sys/** interface. There are two versions of the command. One-line or multi-line command that will allow you to set more options at once. Both versions are demonstrated in the following example:
-
-```xml
-
-<command machine_id="1" type="system_config" option="/proc/sys/net/ipv4/igmp_max_memberships" value="5" persistent="true"/>
-
-<command machine_id="1" type="system_config">
-    <options>
-        <option name="/proc/sys/net/ipv4/igmp_max_memberships" value="5"/>
-        <option name="/proc/sys/net/ipv4/conf/{devname(2,1)}/force_igmp_version" value="2"/>
-    </options>
-</command>
-```
-The **persistent** attribute to the first tag denotes, that that option should not be cleaned up at the end of the task. Use this if you need to set the options persistently through multiple tasks or in case the option cannot be reverted back easily (some files in **/proc/** return different values than they expect, so LNST will fail to reset them to the previous state. You will need to revert the value back to the original by yourself.
-
-### 4.5 Test
-This class is used for executing test modules of LNST. Some modules, such as [[Tests/TestIcmpPing|IcmpPing]], [[Tests/TestIperf|Iperf]], or [[Tests/TestMulticast|Multicast]] are direclty a part of LNST distribution, but you can [add more of your custom or any other third-party modules](/wiki:Documentation/TestModules/) as well. Each module can accept a different set of options through the [#element:cmd_options <options>] tag. Please refer to the documentation of the respective module for more information. It is also a good idea to provide a **timeout**, because there could be a bug in the module. See the example of **IcmpPing** below, other test modules are documented [[Tests|here]]:
-
-```xml
-
-<command machine_id="1" type="test" value="IcmpPing" timeout="30">
+<run module="IcmpPing" machine="1" timeout="30">
     <options>
         <option name="addr" value="{ip(2,1)}"/>
         <option name="count" value="40"/>
         <option name="interval" value="0.2"/>
         <option name="limit_rate" value="95"/>
     </options>
-</command>
+</run>
 ```
+
+##### 3rd party tool example
+
+If you have any [third-party tools](Using-Third-party-Test-Tools-with-LNST) set up with LNST, you can use the **from** attribute to specify which one LNST should use.
+
+```xml
+
+<run from="multicast" command="./igmp_query -a 192.168.1.101" machine="1" timeout="30"/>
+```
+
+
+### 4.2 Background Execution
+Commands execute in sequential order from the controller's perspective, unless you specify any of them to run in the background. To do so, you need to add a **bg_id** attribute to the command you want to run in the background. After doing so, you need to match the background command with one of the **termination commands** -- `<kill>`, `<intr>` (interrupt), or `<wait>`.
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;kill&gt;</code>, <code>&lt;intr&gt;</code>, <code>&lt;wait&gt;</code><a id="kill-intr-wait"></a></div></tr>
+  <tr><td colspan=3>Terminate or wait for a command running on background
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
+           one of following:<br>
+           [<u>string</u>] <strong>bg_id</strong>: specifies an id of the command running on background
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+
+#### 4.2.1 kill
+
+Using kill to terminate the command will end its life with **SIGKILL**. In the following example, the controller will execute a ping test on machine 1 in the background. It will wait for 5 seconds and then kill the ping_cmd. 
+
+```xml
+
+<run module="IcmpPing" machine="1" bg_id="ping_cmd">
+    <options>
+        <option name="addr" value="{ip(2,1)}"/>
+        <option name="count" value="40"/>
+    </options>
+</run>
+<ctl_wait seconds="5"/>
+<kill machine="1" bg_id="ping_cmd"/>
+```
+
+#### 4.2.2 intr
+
+Interrupt is very similar to kill. But it will send **SIGINT** instead. This can be useful if your test module to does some evaluation of its run when it's terminated, e.g. collecting statistics.
+
+```xml
+<intr machine="1" bg_id="ping_cmd"/>
+```
+
+#### 4.2.3 wait
+
+Wait will not signal the background process, but instead it will wait for it to terminate.
+
+```xml
+<wait machine="1" bg_id="ping_cmd"/>
+```
+
+### 4.3 ctl_wait
+<a id="#ctl_wait"/>
+This command is exceptional in the sense that it is not executed on any of the slaves. Instead it is run on the controller machine itself. Therefore it does not require a **machine**. This command can be used to make the controller wait for some time while the slaves are executing commands in the background.
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;ctl_wait&gt;</code><a id="kill-intr-wait"></a></div></tr>
+  <tr><td colspan=3>Wait specified amount of time on the controller
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
+           one of following:<br>
+           [<u>int</u>] <strong>seconds</strong>: specifies number of seconds to wait
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+
+```xml
+
+<!-- Controller will wait for 5 seconds -->
+<ctl_wait seconds="5"/>
+```
+
+### 4.4 System Config
+
+System config is the native way for making changes in system configuration through **/proc/** or **/sys/** interface. There are two versions of the command. One-line or multi-line command that will allow you to set more options at once. Both versions are demonstrated in the following example:
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;config&gt;</code><a id="config"></a></div></tr>
+  <tr><td colspan=3>Sets and restores system configuration variables in /proc filesystem
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
+           [<u>string</u>] <strong>option</strong>: specifies a path to variable in /proc fs<br>
+           [<u>string</u>] <strong>value</strong>: specifies a value to set for the variable set in option attribute
+  <tr><td>Optional:<td> [<u>string</u>] <strong>persistent</strong>: if set to true variable's value will not be restored after the task is finished
+  </tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><a href="#config_options"><code>&lt;options&gt;</code></a>: if this tag is present user can specify multiple option-value entries
+  </tr>
+</table>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="config_options"></a></div></tr>
+
+  <tr><td colspan=3>A list of configuration options</tr>
+
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#config_option'><code>&lt;option&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="config_option"></a></div></tr>
+  <tr><td colspan=3>An option</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>
+        [<u>string</u>] <strong>name</strong>: option name <br>
+        [<u>string</u>] <strong>value</strong>: option value
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+##### Config example
+
+```xml
+
+<config machine="1" option="/proc/sys/net/ipv4/igmp_max_memberships" value="5" persistent="true"/>
+
+<config machine="1">
+    <options>
+        <option name="/proc/sys/net/ipv4/igmp_max_memberships" value="5"/>
+        <option name="/proc/sys/net/ipv4/conf/{devname(2,1)}/force_igmp_version" value="2"/>
+    </options>
+</config>
+```
+
+The **persistent** attribute to the first tag denotes, that that option should not be cleaned up at the end of the task. Use this if you need to set the options persistently through multiple tasks or in case the option cannot be reverted back easily (some files in **/proc/** return different values than they expect, so LNST will fail to reset them to the previous state. You will need to revert the value back to the original by yourself.
+
 ## 5. Templates
 On top of the standard XML syntax, LNST Recipe format is extended with support of, so called, **templates**. Templates are always enclosed within a pair of curly braces **{}**. Templates can be used ONLY within an attribute value or within a tag's text content. Templates therefore will not work when used as a name of a tag or attribute!
 
 There are two types of templates that will be discussed in the sections bellow: **aliases** and **template functions**.
 
 ### 5.1 Aliases
-Aliases can be thought of as **macros** or **variables** (although they cannot be changed). You can define an alias absolutely anywhere within the document structure (as long as it does not invalidate the XML) by using the [#element:define <define>] tag.
+Aliases can be thought of as **macros** or **variables** (although they cannot be changed). You can define an alias absolutely anywhere within the document structure (as long as it does not invalidate the XML) by using the `<define>` tag.
+
 ```xml
 
 <define>
@@ -1082,7 +1169,7 @@ Aliases can be thought of as **macros** or **variables** (although they cannot b
 After you define your aliases, you will be able to reference them using the following notation: ` {$alias_name} `. See the example bellow:
 ```xml
 
-<command bg_id="1" machine_id="1" timeout="30" type="test" value="Multicast">
+<run module="Multicast" bg_id="1" machine="1" timeout="30">
     <options>
         <option name="setup" value="send_simple"/>
         <option name="address" value="{$multicast_group}"/>
@@ -1090,7 +1177,7 @@ After you define your aliases, you will be able to reference them using the foll
         <option name="duration" value="{$test_duration}"/>
         <option name="delay" value="{$send_delay}"/>
     </options>
-</command>
+</run>
 ```
 
 Alias definition's area of effect is within the tag it was defined in and in all subsequent child tags. It will be discarded as soon as the parent tag is closed.
@@ -1099,68 +1186,52 @@ Alias definition's area of effect is within the tag it was defined in and in all
 
 Template functions are conceptually quite similar to aliases, but instead of an assigned value, they represent an action that will be executed when the recipe is parsed. They can be used the same way as aliases - inside of curly braces. Currently, there are three template functions available in LNST:
 
-[=#ip]
+<a id="#ip"/>
 #### 5.2.1 `ip`(`machine_id`, `interface_id` _[, address_id]_)
 
 Returns an IP address for a specific machine and interface. Third argument is optional and can be used when there are multiple IP addresses associated with a single interface.
 
-[=#hwaddr]
+<a id="#hwaddr"/>
 #### 5.2.3 `hwaddr`(`machine_id, `interface_id`)
 
 Returns hardware address of specified interface.
 
-[=#devname]
+<a id="#devname"/>
 #### 5.2.2 `devname`(`machine_id`, `interface_id`)
 
 Returns the device name of a specified interface.
 
 All three above mentioned functions can be used for retrieving information from machine configs, therefore calling them is only valid within a task. See the following example on how this template can be used:
 
-{{{#!div style="background: #ffffff; border: 1px ridge; border-color: #d7d7d7; margin: 23px"
-
-```html
-<pre>
-&lt;command type="system_config" option="/proc/sys/net/ipv4/conf/<span style="background-color:#ffc0cb">{devname(1,1)}</span>/forwarding" value="1" machine_id="1" /&gt;
-&lt;command type="test" value="Multicast" machine_id="1" timeout="30"&gt;
-    &lt;options&gt;
-        &lt;option name="setup" value="max_groups" /&gt;
-        &lt;option name="interface" value="<span style="background-color:#ffc0cb">{ip(1,1)}</span>" /&gt;
-        &lt;option name="condition" value="max_groups &gt; 0" /&gt;
-    &lt;/options&gt;
-&lt;/command&gt;
-</pre>
+```xml
+<config option="/proc/sys/net/ipv4/conf/{devname(1,1)}/forwarding" value="1" machine="1" />
+<run module="test" value="Multicast" machine="1" timeout="30">
+    <options>
+        <option name="setup" value="max_groups" />
+        <option name="interface" value="{ip(1,1)}" />
+        <option name="condition" value="max_groups > 0" />
+    </options>
+</run> 
 ```
-}}}
 
 Aliases can be passed to functions as parameters, but the preprocessor does not support nesting (e.g. function cannot have another function passed as an argument).
 
 ## 6. Breaking Recipes into Multiple Files
 LNST also offers a possibility of splitting the recipe into several files. It's very helpful if you want to re-use the code in different recipes. This can be achieved by supplying **source** argument to an arbitrary tag. The contents of that tag then will be loaded from the file specified in the attribute's value. For instance, the following machine configuration will be loaded from file **peanut.xml**:
 
-{{{#!div style="background: #ffffff; border: 1px ridge; border-color: #d7d7d7; margin: 23px"
-
-```html
-<pre>
-&lt;machine <span style="background-color:#90ee90">source="machine_configs/peanut.xml"</span> /&gt;
-</pre>
+```xml
+<machine source="machine_configs/peanut.xml" />
 ```
-}}}
 
 Example (**peanut.xml**):
-{{{#!div style="background: #ffffff; border: 1px ridge; border-color: #d7d7d7; margin: 23px"
 
-```html
-<pre>
-&lt;machine id="1"&gt;
-    &lt;params&gt;
-        &lt;param name="os" value="rhel6.2" /&gt;
-    &lt;/params&gt;
-    &lt;interfaces <span style="background-color:#add8e6">source="example_recipes/interfaces1.xml"</span> /&gt;
-&lt;/machine&gt;
-</pre>
+```xml
+<machine id="1">
+    <params>
+        <param name="os" value="rhel6.2" />
+    </params>
+    <interfaces source="example_recipes/interfaces1.xml" />
+</machine>
 ```
-}}}
 
 Note that parts of the included machine config are again external.
-
-
