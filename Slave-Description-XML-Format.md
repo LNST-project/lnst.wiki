@@ -1,73 +1,216 @@
 This page needs reviewing!
 ***
 
-Machine configuration, i.e., `<machine_config>` tag, contains all the information `lnst-ctl` needs to know about the individual slave machines in order to perform the test.
+Test machine configuration, i.e., `<slavemachine>` tag, contains all the information the LNST controller needs to know about the individual slave machines in order to perform the test.
 
 At the moment this includes things such as a **hostname**, **list of interfaces**, **libvirt_domain** etc. These information describe a single machine that you have available for testing. We are working on adding more options that you can specify to make these machine configuration files as descriptive as possible, such as hardware information or operating system version.
 
-The convention is to create a machine pool that contains files each containing one machine configuration. LNST will then be able to use this machine pool to automatically match machines specified in a recipe. There is also the possibility to include the machine configuration directly into the recipe file, but we recommend **NOT** to do this.
+The convention is to create a machine pool that contains files each containing one machine configuration. LNST will then be able to use this machine pool to automatically match machines specified in a recipe. 
 
-## 1. machine_config tag
+## 1. Slavemachine
 
-This is the parent tag of the entire machine configuration. If being used in the pool, there can only be one in every file, if used in recipe directly you can only use one for every machine specified.
+This is the parent tag of the entire machine configuration.
 
-The difference of this tag compared to the `<machine_requires>` tag is that here the children elements are required so that LNST can use the machine properly.
+The difference of this tag compared to the [`<machine>`](Recipe-XML-Format#wiki-machine) tag in `<lnstrecipe>` is that here the children elements are required so that LNST can use the machine properly.
 
-||||||=**ELEMENT:** `<machine_config>` [=#element:machine_config] =||
-||||||Parent tag of the machine configuration. ||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||[#element:info <info>] ||
-|| || [#element:netdevices <netdevices>] ||
-|| **Optional:**||||_None_ ||
+<table>
+  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;slavemachine&gt;</code><a id="slavemachine"/></div></tr>
+  <tr><td colspan=3>Parent tag of the machine configuration</tr>
+  <tr>
+     <td rowspan="2"><strong>Attributes</strong>
+     <td><strong>Required:</strong>
+     <td><i>None</i>
+  </tr>
+  <tr>
+     <td><strong>Optional:</strong>
+     <td><i>None</i>
+  </tr>
+  <tr>
+     <td rowspan="2"><strong>Children</strong>
+     <td><strong>Required:</strong>
+     <td><a href="#machine_params"><code>&lt;params&gt;</code></a><br>
+         <a href="#interfaces"><code>&lt;interfaces&gt;</code></a>
+  </tr>
+  <tr>
+     <td><strong>Optional:</strong>
+     <td><i>None</i>
+  </tr>
 
-### 1.1 Machine Info
+</table>
 
-Again, this tag is very similar to how it is used the `<machine_requires>` tag, but now the attribute **hostname** is mandatory, and some other optional attributes are allowed.
+### 1.1 Machine parameters
 
-||||||=**ELEMENT:** `<info>` [=#element:info] =||
-||||||General information about the machine.||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **hostname**: ||hostname or IP address of the machine's controller interface [[BR]] **Example**: _peanut.test-slave.co.uk_, _192.168.1.2_ ||
-|| **Optional:**||[_string_] **libvirt_domain**: ||libvirt domain identifier, if the slave is virtual and can be modified by LNST||
-|| ||[_integer_] **rpcport**: ||port number on which the slave is listening for rpc connections||
-|| ||[_boolean_] **skip_cleanup**: ||if True, machine will not be cleaned up before initial configuration||
-||||||= **Children** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
+This tag is very similar to the machine [`<params>`](Recipe-XML-Format#wiki-params_machine) tag in the `<lnstrecipe>`, but it's mandatory to provide one parameter with name **hostname**. The value of this parameter is IP address or a hostname that will be used for remote test execution on the target test system.
 
-### 1.2 Devices
-||||||=**ELEMENT:** `<netdevices>` [=#element:netdevices] =||
-||||||List of netdevices that are available on the machine||
-||||||= **Attributes** =||
-|| **Required:**||||_None_ ||
-|| **Optional:**||||_None_ ||
-||||||= **Children** =||
-|| **Required:**||||[#element:netdevice <netdevice>]||
-|| **Optional:**||||_None_||
+There are more predefined parameters described below. LNST framework allows you to use your own parameters that match your needs. This way you can save the information about operating system, architecture, available memory, etc. See an example below.
 
-When describing the network interfaces available for testing, it is important that LNST has all the information available about them. The attributes of the `<netdevice>` tag are therefore all mandatory.
-||||||=**ELEMENT:** `<netdevice>` [=#element:netdevice] =||
-||||||Attributes of a netdevice that can be used for testing ||
-||||||= **Attributes** =||
-|| **Required:**||[_string_] **phys_id** ||unique identifier of the device||
-|| ||[_string_] **network** ||network segment this netdevice is connected to||
-|| ||[_enum_] **type** ||device type [[BR]] **Values**: _eth_ ||
-|| ||[_string_] **hwaddr** ||device MAC address [[BR]] **Format**: _12:34:56:78:90:AB_ ||
-|| **Optional:**|||| _None_ ||
-||||||= **Children** =||
-|| **Required:**|||| _None_ ||
-|| **Optional:**|||| _None_ ||
+<table>
+  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;params&gt;</code><a id="machine_params"/></div></tr>
+  <tr><td colspan="3">Machine parameter list</tr>
+  <tr><td rowspan="2"><strong>Attributes</strong>
+      <td><strong>Required:</strong><td><i>None</i>
+  </tr>
+  <tr>
+      <td><strong>Optional:</strong><td><i>None</i>
+  </tr>
+  <tr>
+     <td rowspan="2"><strong>Children</strong>
+     <td><strong>Required:</strong>
+     <td><i>None</i>
+  <tr>
+    <td><strong>Optional:</strong>
+    <td><a href="#machine_param"><code>&lt;param&gt;</code></a>
+  </tr>
+</table>
+
+<table>
+  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;param&gt;</code><a id="machine_param"/></div></tr>
+  <tr><td colspan="3">Machine parameter definition</tr>
+  <tr><td rowspan="2"><strong>Attributes</strong>
+      <td><strong>Required:</strong>
+      <td>[<u>string</u>] <strong>name</strong>: parameter name<br>
+          [<u>string</u>] <strong>value</strong>: parameter value
+  </tr>
+  <tr>
+      <td><strong>Optional:</strong><td><i>None</i>
+  </tr>
+  <tr>
+     <td rowspan="2"><strong>Children</strong>
+     <td><strong>Required:</strong>
+     <td><i>None</i>
+  <tr>
+    <td><strong>Optional:</strong>
+    <td><i>None</i>
+  </tr>
+</table>
+
+LNST provides following parameters that modify the framework behaviour.
+
+<table>
+  <tr><td>[<u>string</u>] <strong>libvirt_domain</strong>: specifies that this host is actually a virtual guest</tr>
+  <tr><td>[<u>int</u>] <strong>rpcport</strong>: specifies the RPC port that's used for controller-slave xmlrpc communication</tr>
+</table>
+
+##### Example
+
+Following snippet is the minimum you need to provide.
+
+```xml
+<params>
+    <param name="hostname" value="192.168.100.2"/>
+</params>
+```
+
+In case you are using different port for xmlrpc, e.g. 12121 you have to add this inoformation as shown in the next example.
+
+```xml
+<params>
+    <param name="hostname" value="192.168.100.2"/>
+    <param name="rpcport" value="12121"/>
+</params>
+```
+
+Following is an example of a virtual test machine.
+
+```xml
+<params>
+    <param name="hostname" value="192.168.100.2"/>
+    <param name="libvirt_domain" value="fedora19_guest1"/>
+</params>
+```
+
+The last one shows you that you can define your own parameters that you can match later in your `<lnstrecipe>`
+
+```xml
+<params>
+    <param name="hostname" value="192.168.100.2"/>
+    <param name="os" value="Fedora19"/>
+    <param name="memory" value="4000"/>
+    <param name="system_group" value="testing"/>
+</params>
+```
+
+### 1.2 Interfaces
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;interfaces&gt;</code><a id="interfaces"></a></div></tr>
+  <tr><td colspan=3>List of available test interfaces
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href="#interface"><code>&lt;eth&gt;</code></a>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code><a id="interface"></a></div></tr>
+  <tr><td colspan=3>Test interface description
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>string</u>] <strong>id</strong>: unique identifier of the interface <br>
+      [<u>string</u>] <strong>network</strong>: the network segment this network device is connected to
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><a href='#params_iface'><code>&lt;params&gt;</code></a>
+  </tr>
+  <tr><td>Optional:
+      <td><i>None</i>
+  </tr>
+</table>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_iface"></a></div></tr>
+  <tr><td colspan=3>The parameters of an interface.</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td><a href='#param_iface'><code>&lt;param&gt;</code></a>; <i>Note</i>: only <strong>hwaddr</strong> parameter is required others are user defined and optional
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_iface"></a></div></tr>
+  <tr><td colspan=3>A single parameter of an interface.</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>
+        [<u>string</u>] <strong>name</strong>: The name of the parameter <br>
+        [<u>string</u>] <strong>value</strong>: The required value
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+
 # Example
 ```xml
-<machineconfig>
-    <info hostname="192.168.122.109"/>
-    <netdevices>
-        <netdevice type="eth" network="tnet1" hwaddr="52:54:00:12:ad:01" phys_id="1"/>
-        <netdevice type="eth" network="tnet2" hwaddr="52:54:00:12:ad:02" phys_id="2"/>
-        <netdevice type="eth" network="tnet3" hwaddr="52:54:00:12:ad:03" phys_id="3"/>
-    </netdevices>
-</machineconfig>
+<slavemachine>
+    <params>                                                                    
+        <param name="hostname" value="192.168.100.2"/>                         
+    </params>                                                                   
+    <interfaces>                                                                
+        <eth id="nic1" network="testnet">                                       
+            <params>                                                            
+                <param name="hwaddr" value="52:54:00:12:ad:01"/>                
+            </params>                                                           
+        </eth>                                                                  
+        <eth id="nic2" network="testnet">                                       
+            <params>                                                            
+                <param name="hwaddr" value="52:54:00:12:ad:02"/>                
+            </params>                                                           
+        </eth>                                                                  
+        <eth id="nic3" network="testnet">                                       
+            <params>                                                            
+                <param name="hwaddr" value="52:54:00:12:ad:03"/>                
+            </params>                                                           
+        </eth>                                                                  
+    </interfaces>
+</slavemachine>
 ```
