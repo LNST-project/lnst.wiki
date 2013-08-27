@@ -6,42 +6,57 @@ In this document I am going to guide you through the process of writing a test m
 ## 1. Basic test
 ### 1.1 Tests code location
 
-After installation you can find test modules, distributed with LNST, in the directory **/usr/share/lnst/test_modules**. This is the only directory LNST searches by default. However you can change the search locations by changing the option **test_module_dirs** in your configuration file. You can use as many directories as you like, we recommend you keep the default system-wide directory and use at least one user-specific directory. For details on how to configure LNST see [[Documentation/Configuration|Configuration]].
+After installation you can find test modules, distributed with LNST, in the directory **/usr/share/lnst/test_modules**. This is the only directory LNST searches by default. However you can change the search locations by changing the option **test_module_dirs** in your controller configuration file. You can use as many directories as you like, we recommend you keep the default system-wide directory and use at least one user-specific directory. For details on how to configure LNST see [LNST Configuration](Configure-LNST).
 
 For the purpose of this document let's assume that you're going to implement a test with name **MyNetworkTest**. LNST requires that you name the python class with the prefix **Test**, therefore the class will be called **TestMyNetworkTest** and the file **TestMyNetworkTest.py**. This prefix should be omitted when you are later referring it from the recipe XML file.
 
-So, let's start with implementation. Change to one of the configured directories and create a file **TestMyNetworkTest.py** and open it with your favorite editor.
+So, let's start with implementation. Change to one of the user-specific test module directories and create a file **TestMyNetworkTest.py** and open it with your favorite editor.
 
-Every class implementing an LNST test inherits from **TestGeneric** class from **TestsCommon** module:
+Every class implementing an LNST test inherits from `TestGeneric` class from `TestsCommon` module:
 
 ```python
 from lnst.Common.TestsCommon import TestGeneric
 
 class TestMyNetworkTest(TestGeneric):
+    def run(self):
+        logging.info("Started MyNetworkTest ...")
     ...
 ```
 
-The only method you need to implement is the **run()** method and this is the code that will be executed whenever the test is referenced from the recipe.
+The only method you need to implement is the `run()` method and this is the code that will be executed whenever the test is referenced from the recipe.
 
-### 1.2 Passing the parameters to the test
+### 1.2 Passing the options to the test
 
-**TestGeneric** class provides set of methods to get the parameters and their values specified in the recipe.
+`TestGeneric` class provides following set of methods to get the test module options and their values that user specifies in the recipe.
 
+ * `get_opt()`
+ * `get_mopt()`
+ * `get_multi_opt()`
+ * `get_multi_mopt()`
 
- * **get_opt()**
- * **get_mopt()**
- * **get_multi_opt()**
- * **get_multi_mopt()**
+The `get_opt()` and `get_multi_opt()` are used to get <u>optional</u> options. To make an option <u>mandatory</u> use their **mopt** variants, `get_mopt()` and `get_multi_mopt()`.
 
+#### 1.2.1 Single value handling - `get_opt()` and `get_mopt()`
 
-The **get_opt()** and **get_multi_opt()** are used to get __optional__ parameters. To make a parameter __mandatory__ use their **mopt** variants, **get_mopt()** and **get_multi_mopt()**.
+Let's assume that your test <u>requires</u> an option containing an IP address to connect to. Let's name it **remote_ip**. Additionally you want to let user specify an <u>optional</u> option saying how many messages the test should send. Let's name it **message_count**.
 
-For example, let's assume that your test __requires__ a parameter containing an IP address to connect to. It's name is [[span(**remote_ip**, style=background-color:#add8e6)]]. Additionally you want to let users specify an __optional__ parameter saying how many messages the test should send. Let's name it [[span(**message_count**, style=background-color:#90ee90)]].
+So the code for the mandatory option **remote_ip** would be:
 
-{{{#!div style="background: #ffffff; border: 1px ridge; border-color: #d7d7d7; margin: 23px"
+```python
+    rip = self.get_mopt("remote_ip")
+```
 
-```html
-<pre>
+For the optional one, **message_count**, the code looks like this:
+
+```python
+    mc = self.get_opt("message_count", default=10)
+```
+
+Note that you can specify a default value for the option in case the user does not specify it in the recipe.
+
+Putting it all together the whole class implementation would look like following,
+
+```python
 class TestMyNetworkTest(TestGeneric):
 
     def do_some_stuff_with_parameters(self, remote_ip, count):
@@ -51,40 +66,35 @@ class TestMyNetworkTest(TestGeneric):
         s.close()
 
     def run(self):
-        <span style="background-color:#add8e6">rip = self.get_mopt("remote_ip")'</span>
-        <span style="background-color:#90ee90">mc = self.get_opt("message_count", default=10)</span>
+        rip = self.get_mopt("remote_ip")
+        mc = self.get_opt("message_count", default=10)
 
         do_some_stuff_with_parameters(rip, mc)
-</pre>
 ```
-}}}
 
 And following is an example how to run your test from the recipe.
 
-{{{#!div style="background: #ffffff; border: 1px ridge; border-color: #d7d7d7; margin: 23px"
-
-```html
-<pre>
-&lt;command type="test" name="MyNetworkTest" machine_id="1"&gt;
-  &lt;options&gt;
-    &lt;option name="<span style="background-color:#add8e6">remote_ip</span>" value="192.168.100.10" /&gt;
-    &lt;option name="<span style="background-color:#90ee90">message_count</span>" value="50" /&gt;
-  &lt;/options&gt;
-&lt;/command&gt;
-</pre>
+```xml
+<task module="MyNetworkTest" machine="1">
+    <options>
+        <option name="remote_ip" value="192.168.100.10" />
+        <option name="message_count" value="50" />
+    </options>
+</task>
 ```
-}}}
 
-The **multi** variants let you specify __multi-value__ parameters. Let's consider the following example. You'd like to specify multiple remote targets for your test. Without the **multi** opt variant you would have to run the test multiple times from the recipe in the background. Using this method you can write the following command:
+#### 1.2.2 Multi value handling - `get_multi_opt()` and `get_multi_mopt()`
+
+The **multi** class method variants let you specify <u>multi-value</u> options. Let's consider the following example. You'd like to specify multiple remote targets for your test. Without the **multi** method variant you would have to run the test multiple times from the recipe in the background. Using this method you can write the following command:
 
 ```xml
-<command type="test" value="MyNetworkTest" machine_id="1">
-  <options>
-    <option name="remote_target" value="192.168.100.10" />
-    <option name="remote_target" value="192.168.100.20" />
-    <option name="remote_target" value="192.168.100.30" />
-  </options>
-</command>
+<task module="MyNetworkTest" machine="1">
+    <options>
+        <option name="remote_target" value="192.168.100.10" />
+        <option name="remote_target" value="192.168.100.20" />
+        <option name="remote_target" value="192.168.100.30" />
+     </options>
+</task>
 ```
 
 And you can use following code to use all of the values:
@@ -103,16 +113,16 @@ class TestMyNetworkTest(TestGeneric):
             self.do_some_stuff_with_target(t)
 ```
 
-Method **get_multi_mopt()** is the same but at least one value has to be specified.
+Method **get_multi_mopt()** is the same except that it's <u>mandatory</u> to specify at least one value for the option.
 
 ### 1.3 Reporting test result
 
 For what reason do we have tests if they don't tell us their result?
 
-The **TestGeneric** class provides two methods related to reporting the test results.
+The `TestGeneric` class provides two methods related to reporting the test results.
 
-  * **set_fail ( [message] )**
-  * **set_pass ( [message] )**
+  * `set_fail( [message] )`
+  * `set_pass( [message] )`
 
 
 If you don't call any of these methods from your test the result will always be a success (pass).
@@ -140,7 +150,6 @@ class TestMyNetworkTest(TestGeneric):
         # if we're not reporting anything interesting, you can omit the 
         # following line
         self.set_pass()
-
 ```
 
 ## 2. Advanced topics
@@ -151,25 +160,26 @@ There are two approaches how to do this depending on the desired behaviour.
 
 #### 2.1.1 Using the LNST facilities
 
-This approach is used if you need to block the execution of a test. The **TestGeneric** class provides the following two methods to support interrupt handling:
+This approach is used if you need to block the execution of a test. The `TestGeneric` class provides the following two methods to support interrupt handling:
 
+ * `set_handle_intr()`
+ * `wait_on_interrupt()`
 
-  * '''set_handle_intr()
-  * **wait_on_interrupt()**
+If `set_handle_intr()` method is called from the test code it simply tells the framework that the test is interested in delivering the interrupt signal. The test is then suspended until the delivery of this signal using the **wait_on_interrupt()** method.
 
-
-If **set_handle_intr()** method is called from the test code it simply tells the framework that the test is interested in delivering the interrupt signal. The test can then be suspended until the delivery of this signal using the **wait_on_interrupt()** method.
-
-So, let's assume following command sequence:
+So, let's assume following task:
 
 ```xml
-<command type="test" value="IntrExample" bg_id="1" /> <!-- (1) -->
-<command type="exec" value="sleep 30" />              <!-- (2) -->
-<command type="intr" bg_id="1" />                     <!-- (3) -->
-<command type="wait" bg_id="1" />                     <!-- (4) -->
+<run module="IntrExample" machine="1" bg_id="1" />   <!-- (1) -->
+<ctl_wait seconds="30" />                            <!-- (2) -->
+<intr machine="1" bg_id="1" />                       <!-- (3) -->
+<wait machine="1" bg_id="1"/>                        <!-- (4) -->
 ```
 
-We're telling the framework that we want to run **IntrExample** test in the background (1), then wait for 30 seconds (2) and finally interrupt the test (3) and wait for it's exit (4).
+We're telling the framework that we want to run `IntrExample` test in the background (1)<br>
+then wait for 30 seconds (2)<br>
+and finally interrupt the test (3)<br>
+and wait for it's exit (4).
 
 The python code would look like the following:
 
@@ -184,12 +194,12 @@ TestIntrExample(TestGeneric):
         # spawn workers or whatever that runs in background
         ...
         self.wait_on_interrupt() 
-        # we're blocked until type="intr" command is executed
+        # we're blocked until <intr> command is executed
 ```
 
 #### 2.1.2 Self-managed interrupt handling
 
-If you plan to use more complex interrupt signal handling you have to code it directly into your test code. As an example you can look at the code in **TestPacketAssert.py** or **TCPConnect.py** and **TCPListen.py** under **/usr/share/lnst/test_modules** directory.
+If you plan to use more complex interrupt signal handling you have to code it directly into your test code. As an example you can look at the code in **TestPacketAssert.py** under **/usr/share/lnst/test_modules** directory.
 
 Basically you need to register a method for the interrupt signal. The following code should do it:
 
@@ -202,4 +212,4 @@ TestIntrExample2(TestGeneric):
         signal.signal(signal.SIGINT, self._interrupt_handler)
 ```
 
-In your recipe you will just execute the **intr** command with the proper **bg_id** parameter.
+In your recipe you will just execute the `<intr>` command with the proper **bg_id** parameter.
