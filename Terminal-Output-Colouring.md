@@ -1,33 +1,33 @@
 This page needs reviewing!
 ***
 
-LNST from version [[span(style=color: #BF041A, **TBA** (currently in development))]] supports coloured terminal output, which is enabled by default. This feature is highly configurable, and this page will explain the available configuration options.
+LNST supports coloured terminal output, which is enabled by default. This feature is highly configurable, and this page will explain the available configuration options.
 
 ## 1. Examples
 
 Here are two examples of the output of LNST with the colouring with the extended colour palette:
 
-[[Image(lnst-colouring-summary.png)]]
+![Summary colours](https://fedorahosted.org/lnst/raw-attachment/wiki/Documentation/Colouring/lnst-colouring-summary.png)
 
-[[Image(lnst-colouring-error.png)]]
+![Error colours](https://fedorahosted.org/lnst/raw-attachment/wiki/Documentation/Colouring/lnst-colouring-error.png)
 
-## 2. !Enabling/Disabling the Feature
+## 2. Enabling/Disabling the Feature
 
 The colouring is enabled by default. If you would prefer to turn it off, you can do it either temporarily by passing a CLI argument or permanently via a configuration option.
 
 ### 2.1 CLI Options
 
-This option can be passed to both [[span(style=background: #90ee90, `lnst-ctl`)]] and [[span(style=background: #90ee90, `lnst-slave`)]] and it can be used to temporarily disable the colouring of the terminal output.
+This option can be passed to both `lnst-ctl` and `lnst-slave` and it can be used to temporarily disable the colouring of the terminal output.
 
 ```
   -m, --no-colours                disable coloured terminal output
 ```
 
-[[span(style=background: #729FCF, **NOTE:**)]] The colouring is **automatically** disabled when the output is redirected to a file. In that case, you don't need to use this option.
+**NOTE:** The colouring is **automatically** disabled when the output is redirected to a file. In that case, you don't need to use this option.
 
 ### 2.2 Configuration Option
 
-Alternatively, if you would rather keep the feature disabled completely, you can set the `disable_colours` option in the `[colours]` section of the respective configuration file (either [[span(style=background: #90ee90, `lnst-ctl.conf`)]] or [[span(style=background: #90ee90, `lnst-slave.conf`)]]).
+Alternatively, if you would rather keep the feature disabled completely, you can set the `disable_colours` option in the `[colours]` section of the respective configuration file (either **lnst-ctl.conf** or **lnst-slave.conf**.
 
 ```ini
 [colours]
@@ -42,22 +42,24 @@ The colours LNST uses for different parts of the output can be configured for bo
 
 The colours of different parts of the output LNST displays are determined from **colour presets**. There are 10 presets currently available:
 
-||=  **Preset**  =||= **Description**                          =||= **Default Colour**                                                 =||
-|| faded            || for debugging output                         || [[span(style=background: #000000;color: #C4A000, `yellow`)]]           ||
-|| alert            || for important messages                       || [[span(style=background: #000000;color: #EF2929, **`red`**)]]        ||
-|| highlight        || highlighted text                             || [[span(style=background: #000000;color: #729FCF, **`blue`**)]]       ||
-|| pass             || `PASS` colour                                || [[span(style=background: #000000;color: #8AE234, **`green`**)]]      ||
-|| fail             || `FAIL` colour                                || [[span(style=background: #000000;color: #EF2929, **`red`**)]]        ||
-|| info             || the `INFO` label                             || [[span(style=background: #000000;color: #8AE234, **`green`**)]]      ||
-|| debug            || the `DEBUG` label                            || [[span(style=background: #000000;color: #729FCF, **`blue`**)]]       ||
-|| warning          || the `WARNING` label                          || [[span(style=background: #000000;color: #FCE94F, **`yellow`**)]]     ||
-|| error            || the `ERROR` label                            || [[span(style=background: #000000;color: #EF2929, **`red`**)]]        ||
-|| log_header       || the date and ip address in each log message  || [[span(style=background: #000000;color: #EEEEEC, **`light-gray`**)]] ||
+<table>
+    <tr><td><strong>Preset</strong><td><strong>Description</strong><td><strong>Default Colour</strong></tr>
+    <tr><td>faded<td>for debugging output<td>yellow</tr>
+    <tr><td> alert <td> for important messages <td>red</tr>
+    <tr><td> highlight <td> highlighted text <td>blue</tr>
+    <tr><td> pass <td> `PASS` colour <td>green</tr>
+    <tr><td> fail <td> `FAIL` colour <td>red</tr>
+    <tr><td> info <td> the `INFO` label <td>green</tr>
+    <tr><td> debug <td> the `DEBUG` label <td>blue</tr>
+    <tr><td> warning <td> the `WARNING` label <td>yellow</tr>
+    <tr><td> error <td> the `ERROR` label <td>red</tr>
+    <tr><td> log_header <td> the date and ip address in each log message <td>light-gray</tr>
+</table>
 
-The colours displayed by LNST can be altered by changing these colour presets in the configuration file in the `[colours]` section (works for both [[span(style=background: #90ee90, `lnst-ctl`)]] and [[span(style=background: #90ee90, `lnst-slave`)]]). Each preset is a **tripple** comprised of **foreground colour**, **background colour**, and **bold flag**.
+The colours displayed by LNST can be altered by changing these colour presets in the configuration file in the `[colours]` section (works for both `lnst-ctl` and `lnst-slave`). Each preset is a **tripple** comprised of **foreground colour**, **background colour**, and **bold flag**.
 
 
-===== Example Configuration =====
+##### Example Configuration
 ```ini
 [colours]
 # preset  foreground    background  bold flag
@@ -66,22 +68,24 @@ info    = light-blue    default     1
 warning = extended(208) default     1
 ```
 
-The bold flag is a boolean value (true/false, 0/1, !True/False). However, colours are a bit more complicated, as the colours can be configured either from the **basic** or the **extended** palette. The difference between using these two is explained bellow. If you would like to keep the default foreground/background colour, you can set it to `default` in both cases.
+The bold flag is a boolean value (true/false, 0/1, True/False). However, colours are a bit more complicated, as the colours can be configured either from the **basic** or the **extended** palette. The difference between using these two is explained bellow. If you would like to keep the default foreground/background colour, you can set it to `default` in both cases.
 
 #### 3.1.1 8/16 Colour Palette
 
 Traditionally, terminals supported only very few colour options, typically 8 or 16. Today, it isn't quite so, as the vast majority of terminal emulators can work with up to 256 colours, nevertheless, these limitations for backwards compatibility are still there. Therefore, LNST uses these basic palette by default. With support of this limited colour palette, you can use the following colours in configuration:
 
-||    black      ||  dark-gray     ||
-||    red        ||  light-red     ||
-||    green      ||  light-green   ||
-||    yellow     ||  light-yellow  ||
-||    blue       ||  light-blue    ||
-||    magenta    ||  light-magenta ||
-||    cyan       ||  light-cyan    ||
-||    light-gray ||  white         ||
+<table>
+    <tr><td> black <td> dark-gray </tr>
+    <tr><td> red <td> light-red </tr>
+    <tr><td> green <td> light-green </tr>
+    <tr><td> yellow <td> light-yellow </tr>
+    <tr><td> blue <td> light-blue </tr>
+    <tr><td> magenta <td> light-magenta </tr>
+    <tr><td> cyan <td> light-cyan </tr>
+    <tr><td> light-gray <td> white </tr>
+</table>
 
-===== Example Configuration Using the 8/16 Palette =====
+##### Example Configuration Using the 8/16 Palette
 
 ```ini
 [colours]
@@ -93,11 +97,11 @@ warning = white       light-red   1
 
 #### 3.1.2 Extended 256 Colour Pallete
 
-Unfortunately, there are no aliases for the colours from the extended colour palette. Numbers from 0 to 255 are used to refer to different colours. The options are displayed on the picture bellow ([source](http://misc.flogisoft.com/bash/tip_colors_and_formatting)):
+Unfortunately, there are no aliases for the colours from the extended colour palette. Numbers from 0 to 255 are used to refer to different colours. The options are displayed on the picture bellow:
 
-[[Image(256_colors_fg.png)]]
+![Extended pallete](http://misc.flogisoft.com/_media/bash/colors_format/256_colors_fg.png)
 
-===== Example Configuration Using the Extended Palette =====
+##### Example Configuration Using the Extended Palette
 ```ini
 [colours]
 # preset  foreground    background  bold flag
@@ -106,7 +110,7 @@ info    = extended(228) default     1
 warning = extended(208) default     1
 ```
 
-[[span(style=background: #729FCF, **NOTE:**)]] The palettes can be used together (some colours can be defined using the 8/16 and others with the extended palette).
+**NOTE:** The palettes can be used together (some colours can be defined using the 8/16 and others with the extended palette).
 
 ## 4. Using Colours in Your Test Modules
 Apart from the colouring that is there by default, you can actually add your own coloured logs when you are creating your own test modules. There are a few steps you need to take. First, you need to import the colouring functions, which are defined in the `lnst.Common.Colours` module:
