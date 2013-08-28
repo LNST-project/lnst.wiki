@@ -138,13 +138,76 @@ Machine API provides following methods
 * `get_hwaddr(self, interface_id)` to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF
 * `get_ip(self, interface_id, addr_number=0)` to get the IP address of the interface, e.g. 192.168.1.10
 
-The `config()` is the equivalent of the `<config>` command used in the recipe xml. It takes three parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks.
+The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config) command used in the recipe xml. It takes three parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks.
 
-The `run()` is the equivalent of the `<run>` command. The parameter **what** is used to pass either Test Module handle obtained thorugh the Machine API's get_module() method or string containing a command to be run on the command line. See examples below.
+The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run) command used in the recipe xml. The parameter **what** is used to pass either Test Module handle obtained thorugh the Machine API's `get_module()` method or string containing a command to be run on the command line. This method takes following keyword arguments that modify its behaviour. For the usage see the examples section below.
 
-Last three methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to retrieve information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Method `get_ip()` takes an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
+<table>
+  <tr><td><strong>bg</strong><td>boolean<td>if set to True the command will be run in background</tr>
+  <tr><td><strong>expect</strong><td>["pass"|"fail"]<td>if set to "fail" the command is expected to fail - in other words if it succeeds this is considered as the testcase failed </tr>
+  <tr><td><strong>timeout</strong><td>integer<td>time limit in seconds</tr>
+  <tr><td><strong>tool</strong><td>string<td>run from a tool (the same as <a href="https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run"><strong>from</strong></a> in recipe xml)</tr>
+</table>
+
+Last three methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to get information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Method `get_ip()` takes an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
 
 #### Examples
+
+##### Machine API's `config()` example
+
+```python
+    m1 = ctl.get_machine("1")
+
+    m1.config("/proc/sys/net/ipv4/conf/all/forwarding", "0", True)
+```
+
+##### Machine API's `run()` examples
+
+First example shows how to run the **netcat** tool on a test machine's command line. 
+
+```python
+    m1 = ctl.get_machine("1")
+
+    ifc_ipaddr = m1.get_ip("testiface")
+    m1.run("nc -l %s" % ifc_ipaddr)
+```
+
+As you could note the example above is not very useful since it would block the task execution so the
+following example modifies it a bit so the program is run in the background.
+
+```python
+    m1 = ctl.get_machine("1")
+
+    ifc_ipaddr = m1.get_ip("testiface")
+    nc_cmd = m1.run("nc -l %s" % ifc_ipaddr, bg=True)
+
+    ctl.wait(30)
+
+    nc_cmd.kill()
+```
+
+Still not very useful, right? So, next example further extends the previous example and shows how to run a Test Module from the LNST Test Module library, in this example it is NetCat module as the client counterpart wrapper to the **netcat** tool
+
+```python
+    m1 = ctl.get_machine("1")
+    m2 = ctl.get_machine("2")
+
+    listen_port = 1234
+
+    ifc_ipaddr = m1.get_ip("testiface")
+    nc_cmd = m1.run("nc -l %s %s" % (ifc_ipaddr, listen_port), bg=True)
+
+    nc_module = ctl.get_module("NetCat", addr=ifc_ipaddr, port=listen_port, duration=30)
+    m2.run(nc_module)
+
+    nc_cmd.wait()
+```
+
+The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools-with-LNST). We'll be using the **tcp_conn** tool packaged within LNST.
+
+```python
+
+```
 
 ## 4. Module API
 <a id="module-api"/>
