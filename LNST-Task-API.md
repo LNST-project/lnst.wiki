@@ -82,9 +82,11 @@ Let's have a closer look on the API itself.
 
 The controller handle provides following methods
 
-* `get_machine(self, machine_id)` to get a [machine API handle](#machine-api) for the machine from the recipe spec with a specific id
-* `get_module(self, name, **kwargs)` to get a [test module API handle](#module-api)
-* `wait()` to make controller wait for a specific amount of seconds
+<table>
+  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_machine(self, machine_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
+  <tr><td><code>get_module(self, name, **kwargs)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
+  <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
+</table>
 
 The `get_machine()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Machine API](#machine-api) for details on how to do that or look at the examples below.
 
@@ -132,11 +134,13 @@ Following example shows the IcmpPing module initialization and it's execution on
 
 Machine API provides following methods
 
-* `config(self, option, value, persistent=False)` to configure values under /proc or /sys directories
-* `run(self, what, **kwargs)` to run commands or test modules on the test machines
-* `get_devname(self, interface_id)` to get the name of the interface on the test machine, e.g. eth0
-* `get_hwaddr(self, interface_id)` to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF
-* `get_ip(self, interface_id, addr_number=0)` to get the IP address of the interface, e.g. 192.168.1.10
+<table>
+  <tr><td rowspan="5"><strong>MachineAPI</strong><td><code>config(self, option, value, persistent=False)</code> to configure values under /proc or /sys directories</tr>
+  <tr><td><code>run(self, what, **kwargs)</code> to run commands or test modules on the test machines</tr>
+  <tr><td><code>get_devname(self, interface_id)</code> to get the name of the interface on the test machine, e.g. eth0</tr>
+  <tr><td><code>get_hwaddr(self, interface_id)</code> to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF</tr>
+  <tr><td><code>get_ip(self, interface_id, addr_number=0)</code> to get the IP address of the interface, e.g. 192.168.1.10</tr>
+</table>
 
 The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config) command used in the recipe xml. It takes three parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks.
 
