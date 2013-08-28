@@ -105,7 +105,7 @@ Finally the `wait()` method is an equivalent for the `<ctl_wait>` tag in the rec
    ifc_ip = m2.get_ip("testiface")
    ifc_hwaddr = m2.get_hwaddr("testiface")
 
-   m1.run("ping -c 5" + ifc_ip)
+   m1.run("ping -c 5 " + ifc_ip)
    m1.run("arp -n | grep -i " + ifc_hwaddr)
 ```
 
@@ -147,6 +147,7 @@ The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/l
 The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run) command used in the recipe xml. The parameter **what** is used to pass either Test Module handle obtained thorugh the Machine API's `get_module()` method or string containing a command to be run on the command line. This method takes following keyword arguments that modify its behaviour. For the usage see the examples section below.
 
 <table>
+  <tr><td rowspan="5"><strong><code>run()</code></strong><td colspan="3" align="center"><strong>**kwargs</strong></tr>
   <tr><td><strong>bg</strong><td>boolean<td>if set to True the command will be run in background</tr>
   <tr><td><strong>expect</strong><td>["pass"|"fail"]<td>if set to "fail" the command is expected to fail - in other words if it succeeds this is considered as the testcase failed </tr>
   <tr><td><strong>timeout</strong><td>integer<td>time limit in seconds</tr>
@@ -228,6 +229,8 @@ The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools
 
 ##### Machine API's `get_devname()` example
 
+Following example shows how to use `get_devname()` method and use the `config()` method and device name to set it's forwarding state.
+
 ```python
     m1 = ctl.get_machine("1")
     devname = m1.get_devname("testiface")
@@ -236,8 +239,99 @@ The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools
     m1.config(option="/proc/sys/net/ipv4/conf/%s/forwarding" % devname, 1)
 ```
 
+##### Machine API's `get_hwaddr()` example
+
+In the following example `get_hwaddr()` method is used to check that hardware address of the **testiface** gets into the arp cache.
+
+```python
+   m1 = ctl.get_machine("1")
+   m2 = ctl.get_machine("2")
+
+   ifc_ip = m2.get_ip("testiface")
+   ifc_hwaddr = m2.get_hwaddr("testiface")
+
+   m1.run("ping -c 5 " + ifc_ip)
+   m1.run("arp -n | grep -i " + ifc_hwaddr)
+```
+
+##### Machine API's `get_ip()` example
+
+This example demonstrates `get_ip()` method used to get the IP address of **testiface** interface and use it as the parameter to the **NetCat** program.
+
+```python
+    m1 = ctl.get_machine("1")
+
+    ifc_ipaddr = m1.get_ip("testiface")
+    m1.run("nc -l %s" % ifc_ipaddr)
+```
+
 ## 4. Module API
 <a id="module-api"/>
 
+Module API does not provide any methods that can be directly used. It's only API class representing a module. Instance of this class is passed as a parameter to `run()` method from the [MachineAPI](#machine-api).
+
 ## 5. Process API
 <a id="process-api"/>
+
+ProcessAPI provides following methods for handling executed commands on the test machines
+
+<table>
+  
+  <tr><td rowspan="6"><strong>ProcessAPI</strong><td><code>passed(self)</code><td>returns a boolean result of the process</tr>
+  <tr><td><code>get_result</code><td>returns the whole command result</tr>
+  <tr><td><code>wait(self)</code><td>blocking wait until the command returns</tr>
+  <tr><td><code>intr(self)</code><td>interrupt the command sending SIG_INT signal</tr>
+  <tr><td><code>kill(self)</code><td>kill the command sending SIG_KILL signal</tr>
+</table>
+
+Methods `wait()`, `intr()` and `kill() are used when a user runs any command or test module in the background. 
+
+Keep in mind that after issuing the `kill()` method the command results are disposed since it's considered an intentional termination of the process. That also means that LNST sets command's result as **passed**.
+
+##### Process API's `wait()` example
+
+```python
+    m1 = ctl.get_machine("1")
+    m2 = ctl.get_machine("2")
+
+    listen_port = 1234
+
+    ifc_ipaddr = m1.get_ip("testiface")
+    nc_cmd = m1.run("nc -l %s %s" % (ifc_ipaddr, listen_port), bg=True)
+
+    nc_module = ctl.get_module("NetCat", addr=ifc_ipaddr, port=listen_port, duration=30)
+    m2.run(nc_module)
+
+    nc_cmd.wait()
+```
+
+##### Process API's `intr()` example
+
+```python
+    m1 = ctl.get_machine("1")
+    m2 = ctl.get_machine("2")
+
+    port_range="10000-10050"
+    ifc_addr = m2.get_ip("testiface")
+
+    # running the 3rd party tool
+    server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn", bg=True)
+    client = m1.run("./tcp_connect -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn")
+
+    # wait one minute and interrupt the tcp_conn tools
+    ctl.wait(60)
+    client.intr()    
+    server.intr()
+```
+
+##### Process API's `kill()` example
+
+Following example shows the usage of the `kill()` method. This example will start **stress** program in the background, keeps it running for one minute and finally kills the **stress** program. 
+
+```python
+    m1 = ctl.get_machine("1")
+
+    stress_bg = m1.run("stress -m 20 -c 4", bg=True)
+    ctl.wait(60)
+    stress_bg.kill()
+```
