@@ -206,7 +206,30 @@ Still not very useful, right? So, next example further extends the previous exam
 The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools-with-LNST). We'll be using the **tcp_conn** tool packaged within LNST.
 
 ```python
+    m1 = ctl.get_machine("1")
+    m2 = ctl.get_machine("2")
 
+    port_range="10000-10050"
+    ifc_addr = m2.get_ip("testiface")
+
+    # running the 3rd party tool
+    server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn", bg=True)
+    client = m1.run("./tcp_connect -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn")
+
+    # wait one minute and interrupt the tcp_conn tools
+    ctl.wait(60)
+    client.intr()    
+    server.intr()
+```
+
+##### Machine API's `get_devname()` example
+
+```python
+    m1 = ctl.get_machine("1")
+    devname = m1.get_devname("testiface")
+
+    logging.info("enabling forwarding on interface %s" % devname) 
+    m1.config(option="/proc/sys/net/ipv4/conf/%s/forwarding" % devname, 1)
 ```
 
 ## 4. Module API
