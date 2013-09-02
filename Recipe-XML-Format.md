@@ -1217,20 +1217,24 @@ All three above mentioned functions can be used for retrieving information from 
 Aliases can be passed to functions as parameters, but the preprocessor does not support nesting (e.g. function cannot have another function passed as an argument).
 
 ## 6. Breaking Recipes into Multiple Files
-LNST also offers a possibility of splitting the recipe into several files. It's very helpful if you want to re-use the code in different recipes. This can be achieved by supplying **source** argument to an arbitrary tag. The contents of that tag then will be loaded from the file specified in the attribute's value. For instance, the following machine configuration will be loaded from file **peanut.xml**:
+LNST also offers a possibility of splitting the recipe into several files. This can be useful in case you would like to re-use some code in different recipes. LNST uses a mechanism called [XInclude](http://en.wikipedia.org/wiki/XInclude) using the `<xi:include>` tag. The contents of that tag will be loaded from the file specified by the `href` attribute. For instance, the following machine configuration will be loaded from file **peanut.xml**:
 
 ```xml
-<machine source="machine_configs/peanut.xml" />
+<lnstrecipe xmlns:xi="http://www.w3.org/2003/XInclude">
+    <machines>
+        <xi:include href="machine_configs/peanut.xml"/>
+    </machines>
+</lnstrecipe>
 ```
 
-Example (**peanut.xml**):
+Example ( **peanut.xml** ):
 
 ```xml
-<machine id="1">
+<machine id="1" xmlns:xi="http://www.w3.org/2003/XInclude">
     <params>
-        <param name="os" value="rhel6.2" />
+        <param name="os" value="rhel6.2"/>
     </params>
-    <interfaces source="example_recipes/interfaces1.xml" />
+    <xi:include href="machine_configs/interfaces1.xml"/>
 </machine>
 ```
 
