@@ -1155,6 +1155,8 @@ There are two types of templates that will be discussed in the sections bellow: 
 ### 5.1 Aliases
 Aliases can be thought of as **macros** or **variables** (although they cannot be changed). You can define an alias absolutely anywhere within the document structure (as long as it does not invalidate the XML) by using the `<define>` tag.
 
+The alias name is limited to characters in regexp `[a-zA-Z0-9_]`.
+
 ```xml
 
 <define>
