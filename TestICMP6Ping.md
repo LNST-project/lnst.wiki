@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 ## 1. Basic description
 
 This test module implements a simple IPv6 ping test and it provides a basic interface to the **ping6** application. The test module translates provided options and their values into the corresponding **ping6** shell command. It can be used to easily test IPv6 connectivity between two machines.
