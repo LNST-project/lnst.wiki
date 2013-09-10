@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 In this document I am going to guide you through the process of writing a test module for the LNST framework.
 
 ## 1. Basic test
