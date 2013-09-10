@@ -5,11 +5,13 @@ This test module implements a simple IPv6 ping test and it provides a basic inte
 ## 2. Options
 
 This test module accepts these options:
- * **addr** expects an IPv6 address or a hostname that can be translated to one. This is the target address of the ping6 command. This option is **mandatory**.
- * **iface** specifies the interface from which the Icmp requests will be sent. Represents the parameter **-I** of the ping6 command.
- * **count** expects an integer value of how mane Icmp requests should be sent. Represents the parameter **-c** of the ping6 command.
- * **interval** specifies the interval between individual requests. Represents the parameter **-i** of the ping6 command.
- * **limit_rate** specifies the percentage of requests that need to receive a response in order for the test to be successful. Default value is 80%.
+<table>
+ <tr><td><code>addr</code><td> expects an IPv6 address or a hostname that can be translated to one. This is the target address of the ping6 command. This option is <strong>mandatory</strong>.</tr>
+ <tr><td><code>iface</code><td> specifies the interface from which the Icmp requests will be sent. Represents the parameter <strong>-I</strong> of the ping6 command.</tr>
+ <tr><td><code>count</code><td> expects an integer value of how mane Icmp requests should be sent. Represents the parameter <strong>-c</strong> of the ping6 command.</tr>
+ <tr><td><code>interval</code><td> specifies the interval between individual requests. Represents the parameter <strong>-i</strong> of the ping6 command.</tr>
+ <tr><td><code>limit_rate</code><td> specifies the percentage of requests that need to receive a response in order for the test to be successful. Default value is 80%.</tr>
+</table>
 
 ## 3. Usage Example
 
