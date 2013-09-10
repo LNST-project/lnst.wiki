@@ -10,11 +10,13 @@ This test can be used to look for specific types of communication, or to detect 
 ## 2. Options
 
 This test module accepts these options:
- * **interface** selects the interface on which will the module capture packets. It represents the argument **-i** of the tcpdump command. This option is **mandatory**.
- * **filter** is a **pcap-filter** expression that will be used to by **tcpdump** to filter captured packets.
- * **grep_for**  is an option that can be used multiple times to specify more values. The values are additional regular expressions that will be used to further filter the captured packets.
- * **min** is an integer value used for the final evaluation of the tests result. For the test to be successful at least **min** packets must have been captured. The default value is **1**.
- * **max** is an integer value used for the final evaluation of the tests result. For the test to be successful at most **max** packets must have been captured.
+<table>
+ <tr><td><code>interface</code><td> selects the interface on which will the module capture packets. It represents the argument <strong>-i</strong> of the tcpdump command. This option is <strong>mandatory</strong>.</tr>
+ <tr><td><code>filter</code><td> is a <strong>pcap-filter</strong> expression that will be used to by <strong>tcpdump</strong> to filter captured packets.</tr>
+ <tr><td><code>grep_for</code><td>  is an option that can be used multiple times to specify more values. The values are additional regular expressions that will be used to further filter the captured packets.</tr>
+ <tr><td><code>min</code><td> is an integer value used for the final evaluation of the tests result. For the test to be successful at least <strong>min</strong> packets must have been captured. The default value is <strong>1</strong>.</tr>
+ <tr><td><code>max</code><td> is an integer value used for the final evaluation of the tests result. For the test to be successful at most <strong>max</strong> packets must have been captured.</tr>
+</table>
 
 ## 3. Usage Example
 
