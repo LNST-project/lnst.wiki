@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 When testing networks with LNST, you might find that using only the supported commands is not enough to test a specific feature and you need to use a third-party tool instead. For this reason LNST supports adding external tools that can later be used in recipes. This gives you the benefit of easily extending the testing capabilities of LNST without having to individually distribute these tools as it is done automatically.
 
 ## 1. Location of Test Tools
