@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 This document describes the format of recipe XML files accepted by **lnst-ctl**. This is more of a reference guide than a manual or how-to. If you want to know how to structure your very first recipe, please refer to [How to Structure LNST Recipe](/wiki:Documentation/Recipes/).
 
 ## 0. Index
