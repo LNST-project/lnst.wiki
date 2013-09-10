@@ -1057,7 +1057,7 @@ Wait will not signal the background process, but instead it will wait for it to 
 ```
 
 ### 4.3 ctl_wait
-<a id="#ctl_wait"/>
+<a id="ctl_wait"/>
 This command is exceptional in the sense that it is not executed on any of the slaves. Instead it is run on the controller machine itself. Therefore it does not require a **machine**. This command can be used to make the controller wait for some time while the slaves are executing commands in the background.
 
 <table>
