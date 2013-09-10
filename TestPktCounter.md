@@ -7,9 +7,12 @@ This test uses **iptables** to count incoming packets on a specified **interface
 ## 2. Options
 
 This test module accepts the following options. They will be used to create a rule for **iptables** which will count the packets for us.
- * **input_netdev_name** specifies the name of the device on which we will be listening, represents the option **-i** for iptables.
- * **dport** specifies the port on which we will be listening, represents the option **--dport** for iptables.
- * **proto** specifies the protocol we are looking for, represents the option **-p** for iptables.
+
+<table>
+ <tr><td><code>input_netdev_name</code><td> specifies the name of the device on which we will be listening, represents the option <strong>-i</strong> for iptables.</tr>
+ <tr><td><code>dport</code><td> specifies the port on which we will be listening, represents the option <strong>--dport</strong> for iptables.</tr>
+ <tr><td><code>proto</code><td> specifies the protocol we are looking for, represents the option <strong>-p</strong> for iptables.</tr>
+</table>
 
 ## 3. Usage Example
 
