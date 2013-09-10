@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 LNST supports coloured terminal output, which is enabled by default. This feature is highly configurable, and this page will explain the available configuration options.
 
 ## 1. Examples
