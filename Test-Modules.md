@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 In the following documents we describe test modules that are distributed with the **lnst-ctl package**. After installation you can find them in the directory **/usr/share/lnst/test_modules**. For information about how to create your own Test Modules, visit the page [Creating your own test modules](Creating-Your-Own-Test-Modules).
 
  * [[TestDummyFailing]] - A test module that fails
