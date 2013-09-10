@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 ## 1. Basic description
 
 This test module provides you with an easy way to use the **iperf** utility with LNST. It is **required** that machines where this module will be run have this utility installed. The iperf utility is used to measure the network performance between two separate machines. This test therefore requires the use of at least two machines, and to use it properly you will need to run two commands.
@@ -10,12 +7,15 @@ The purpose of this test module is quite obvious - measuring the network perform
 ## 2. Options
 
 This test module accepts these options:
- * **role** accepted values are: **client** or **server**. This option is **mandatory** and determines the role of the slave machine this test is being run on.
- * **duration** in seconds, specifies how long will the test be running. By default it is set to 60 seconds for the client, and unlimited for the server.
- * **threshold** in **[kMGT]bits/sec** ( e.g. 1.2 Mbits/sec ) determines the lowest network performance throughput needed for the test to succeed. The default value is **0 bits/sec**.
- * **iperf_opts** gives you the ability to provide any additional arguments that should be passed to the **iperf** command.
- * **iperf_server** expects an IP address or the hostname of the machine where an **iperf** command is running with **role=server**. This option is **mandatory** when **role=client**.
- * **bind** represents the argument **-B**, of the **iperf** utility, that determines on which address will the server be listening for incoming connections. This option can only be used when **role=server**.
+
+<table>
+    <tr><td><code>role</code><td>accepted values are: <strong>client</strong> or <strong>server</strong>. This option is <strong>mandatory</strong> and determines the role of the slave machine this test is being run on.</tr>
+ <tr><td><code>duration</code><td> in seconds, specifies how long will the test be running. By default it is set to 60 seconds for the client, and unlimited for the server.</tr>
+ <tr><td><code>threshold</code><td> in <strong>[kMGT]bits/sec</strong> ( e.g. 1.2 Mbits/sec ) determines the lowest network performance throughput needed for the test to succeed. The default value is <strong>0 bits/sec</strong>.</tr>
+ <tr><td><code>iperf_opts</code><td> gives you the ability to provide any additional arguments that should be passed to the <strong>iperf</strong> command.</tr>
+ <tr><td><code>iperf_server</code><td> expects an IP address or the hostname of the machine where an <strong>iperf</strong> command is running with <strong>role=server</strong>. This option is <strong>mandatory</strong> when <strong>role=client</strong>.</tr>
+ <tr><td><code>bind</code><td> represents the argument <strong>-B</strong>, of the <strong>iperf</strong> utility, that determines on which address will the server be listening for incoming connections. This option can only be used when <strong>role=server</strong>.</tr>
+</table>
 
 ## 3. Usage Example
 
