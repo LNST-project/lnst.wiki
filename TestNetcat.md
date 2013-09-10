@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 ## 1. Basic description
 
 This test is built around the utility **nc**, which is also the main part of its execution. The utility is supplied by an endless stream of characters, from the utility **yes**, which are being transmitted to a specified destination.
@@ -14,11 +11,13 @@ This test can be used to test the correctness of device set-up or for creating a
 ## 2. Options
 
 This test module accepts these options:
- * **addr** expects an address or a hostname of a machine that will be the destination of the **nc** command. This option is **mandatory**.
- * **port** expects the port of the destination machine. This option is **mandatory**.
- * **stream** specifies which protocol should **nc** be using. Accepted values are **tcp** and **udp**. The default is **tcp**.
- * **ipv** accepts either a value of **4** or **6**, representing IPv4 and IPv6 respectively.
- * **duration** in seconds, determines how long will the module wait before killing the **nc** command. The default is 30 seconds.
+<table>
+ <tr><td><code>addr</code><td> expects an address or a hostname of a machine that will be the destination of the <strong>nc</strong> command. This option is <strong>mandatory</strong>.</tr>
+ <tr><td><code>port</code><td> expects the port of the destination machine. This option is <strong>mandatory</strong>.</tr>
+ <tr><td><code>stream</code><td> specifies which protocol should <strong>nc</strong> be using. Accepted values are <strong>tcp</strong> and <strong>udp</strong>. The default is <strong>tcp</strong>.</tr>
+ <tr><td><code>ipv</code><td> accepts either a value of <strong>4</strong> or <strong>6</strong>, representing IPv4 and IPv6 respectively.</tr>
+ <tr><td><code>duration</code><td> in seconds, determines how long will the module wait before killing the <strong>nc</strong> command. The default is 30 seconds.</tr>
+</table>
 
 ## 3. Usage Example
 
