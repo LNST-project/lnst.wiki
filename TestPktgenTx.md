@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 ## 1. Basic description
 
 This test module is capable of fast packet generation, with the use of **pktgen** kernel module. The test module provides an easy interface to use this kernel module within your recipes.
@@ -12,13 +9,19 @@ This test module can be used to test the throughput of the network or to test Do
 ## 2. Options
 
 This test module accepts the following two options. Both of these options are **mandatory** and they accept **multiple values**.
- * **netdev_name** values are names of network devices on which the module should generate packets. The module will assign new devices to threads in a round-robin fashion.
- * **pktgen_option** values are options that will be passed to the pktgen kernel module. These will be merged with a set of defaults. The resulting options will be shared across all the devices.
+
+<table>
+ <tr><td><code>netdev_name</code><td> values are names of network devices on which the module should generate packets. The module will assign new devices to threads in a round-robin fashion.</tr>
+ <tr><td><code>pktgen_option</code><td> values are options that will be passed to the pktgen kernel module. These will be merged with a set of defaults. The resulting options will be shared across all the devices.</tr>
+</table>
 
 The default values of **pktgen_option** are:
-* count 10000000
-* clone_skb 100000
-* pkt_size 60
+<table>
+  <tr><td><code>count</code>: 10000000</tr>
+  <tr><td><code>clone_skb</code>: 100000</tr>
+  <tr><td><code>pkt_size</code>: 60</tr>
+</table>
+
 These configuration options are passed directly to the devices that were already assigned to a thread.
 
 It is also important to add that the option **max_before_softirq 5000** is passed to all the threads that are assigned to at least one device. This is so that pktgen doesn't monopolize kernel resources while running.
