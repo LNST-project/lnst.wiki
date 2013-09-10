@@ -15,7 +15,7 @@ This test module accepts the following two options. Both of these options are **
  <tr><td><code>pktgen_option</code><td> values are options that will be passed to the pktgen kernel module. These will be merged with a set of defaults. The resulting options will be shared across all the devices.</tr>
 </table>
 
-The default values of **pktgen_option** are:
+The default values of `pktgen_option` are:
 <table>
   <tr><td><code>count</code>: 10000000</tr>
   <tr><td><code>clone_skb</code>: 100000</tr>
