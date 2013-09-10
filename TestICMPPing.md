@@ -5,11 +5,13 @@ This test module implements a simple ping test and it provides a basic interface
 ## 2. Options
 
 This test module accepts these options:
- * **addr** expects an IPv4 address or a hostname that can be translated to one. This is the target address of the ping command. This option is **mandatory**.
- * **iface** specifies the interface from which the Icmp requests will be sent. Represents the parameter **-I** of the ping command.
- * **count** expects an integer value of how mane Icmp requests should be sent. Represents the parameter **-c** of the ping command.
- * **interval** specifies the interval between individual requests. Represents the parameter **-i** of the ping command.
- * **limit_rate** specifies the percentage of requests that need to receive a response in order for the test to be successful. Default value is 80%.
+<table>
+ <tr><td><code>addr</code><td> expects an IPv4 address or a hostname that can be translated to one. This is the target address of the ping command. This option is <strong>mandatory</strong>.</tr>
+ <tr><td><code>iface</code><td> specifies the interface from which the Icmp requests will be sent. Represents the parameter <strong>-I</strong> of the ping command.</tr>
+ <tr><td><code>count</code><td> expects an integer value of how mane Icmp requests should be sent. Represents the parameter <strong>-c</strong> of the ping command.</tr>
+ <tr><td><code>interval</code><td> specifies the interval between individual requests. Represents the parameter <strong>-i</strong> of the ping command.</tr>
+ <tr><td><code>limit_rate</code><td> specifies the percentage of requests that need to receive a response in order for the test to be successful. Default value is 80%.</tr>
+</table>
 
 ## 3. Usage Example
 
