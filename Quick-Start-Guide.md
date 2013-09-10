@@ -1,6 +1,3 @@
-**Warning:** This page needs reviewing!
-***
-
 If this is your first visit to this Wiki and you are not sure what LNST is yet, we suggest you first take a look at the [[Introductory Guide]] where you will find the basic information about our project and what it can do.
 
 This document will very quickly guide you through all the steps you need to take in order to successfully run a single LNST recipe. It is intended to demonstrate the functionality so that you can determine if this is something you are looking for or not. For that reason we won't be going into many details on how some parts work, though we will provide links to more in-depth pages.
