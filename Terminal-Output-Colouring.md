@@ -7,9 +7,9 @@ LNST supports coloured terminal output, which is enabled by default. This featur
 
 Here are two examples of the output of LNST with the colouring with the extended colour palette:
 
-![Summary colours](https://fedorahosted.org/lnst/raw-attachment/wiki/Documentation/Colouring/lnst-colouring-summary.png)
+![Summary colours](https://raw.github.com/jpirko/lnst/gh-pages/images/lnst-colouring-summary.png)
 
-![Error colours](https://fedorahosted.org/lnst/raw-attachment/wiki/Documentation/Colouring/lnst-colouring-error.png)
+![Error colours](https://raw.github.com/jpirko/lnst/gh-pages/images/lnst-colouring-error.png)
 
 ## 2. Enabling/Disabling the Feature
 
@@ -99,7 +99,7 @@ warning = white       light-red   1
 
 Unfortunately, there are no aliases for the colours from the extended colour palette. Numbers from 0 to 255 are used to refer to different colours. The options are displayed on the picture bellow:
 
-![Extended pallete](http://misc.flogisoft.com/_media/bash/colors_format/256_colors_fg.png)
+![Extended pallete](https://raw.github.com/jpirko/lnst/gh-pages/images/256_colors_fg.png)
 
 ##### Example Configuration Using the Extended Palette
 ```ini
