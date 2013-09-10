@@ -1,5 +1,3 @@
-This page needs reviewing!
-***
 ## 1. Basic description
 
 This test module implements a simple ping test and it provides a basic interface to the **ping** application much like the **TestIcmp6Ping** module. The test module translates provided options and their values into the corresponding **ping** shell command. It can be used to easily test IPv4 connectivity between two machines.
@@ -91,3 +89,4 @@ An example output of this command, with debug logs enabled, will look like this:
 23/01 11:31:06| (192.168.122.109) DEBUG: PASSED
 23/01 11:31:08|       (127.0.0.1) DEBUG: Result: {'res_data': {'rate': 100}, 'passed': True}
 23/01 11:31:08|       (127.0.0.1) INFO: Result data: {'rate': 100}
+```
