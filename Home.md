@@ -5,7 +5,7 @@ The main advantage this tool gives to a developer is an ability to automatically
 
 ## License, Source
 * LNST is licensed under the GPL, version 2
-* [git on fedorahosted.org](http://git.fedorahosted.org/git/?p=lnst.git)
+* [git on github](https://github.com/jpirko/lnst.git)
 
 ## Communicate
 * LNST is shared, designed, built, supported, and maintained by the people who use it, you are all part of our community.
