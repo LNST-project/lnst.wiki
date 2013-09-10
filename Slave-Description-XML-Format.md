@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 Test machine configuration, i.e., `<slavemachine>` tag, contains all the information the LNST controller needs to know about the individual slave machines in order to perform the test.
 
 At the moment this includes things such as a **hostname**, **list of interfaces**, **libvirt_domain** etc. These information describe a single machine that you have available for testing. We are working on adding more options that you can specify to make these machine configuration files as descriptive as possible, such as hardware information or operating system version.
