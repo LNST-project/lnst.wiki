@@ -37,7 +37,7 @@ When designing network tests, we are mostly considering:
 At the moment LNST recipes allow you to specify the network topology and we are working on adding support of hardware specifications and OS versions in the near future.
 An example topology for the test can look something like this:
 
-[[Image(real-hardware-setup.png)]]
+![Real Hardware Setup](https://raw.github.com/jpirko/lnst/63731c50f87c3fb4b831a64656629ddb9ae26b1a/images/real-hardware-setup.png)
 
 In the recipe this test scenario will be described as having two machines, each with two testing interfaces. These testing interfaces are all connected to the same network segment creating the topology depicted by red lines. Then you can create several command sequences that will be executed sequentially, with the environment returning to the state described in the first part of the recipe.
 
