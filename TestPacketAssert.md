@@ -1,6 +1,3 @@
-This page needs reviewing!
-***
-
 ## 1. Basic description
 
 This test checks whether or not specific packets are being transferred through the specified interface correctly. For this functionality **tcpdump** is used. Packets that should be counted are specified using multiple regular expressions that are used to parse the output from **tcpdump**. For a packet to be counted it needs to pass through every specified filter.
