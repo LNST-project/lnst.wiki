@@ -118,12 +118,12 @@ For what reason do we have tests if they don't tell us their result?
 
 The `TestGeneric` class provides two methods related to reporting the test results.
 
-  * `set_fail( [message] )`
-  * `set_pass( [message] )`
+  * `set_fail( res_data )`
+  * `set_pass( res_data )`
 
 
 If you don't call any of these methods from your test the result will always be a success (pass).
-Both methods take an optional parameter **message** that can be used to report the result in more detail, e.g. what was the transfer rate, how many connections have been established, etc.
+Both methods take an optional parameter **res_data** that can be used to report the result in more detail, e.g. what was the transfer rate, how many connections have been established, etc. The res_data object must be a serializable type which for us means nested dictionary and list structures. We recommend that the top level type is a dictionary. This result data will be formatted and you will be able to see it in your logs after the run method returns.
 
 Let us now enhance our example above a bit:
 
@@ -210,3 +210,9 @@ TestIntrExample2(TestGeneric):
 ```
 
 In your recipe you will just execute the `<intr>` command with the proper **bg_id** parameter.
+
+#### 2.1.3 Result data formatting
+
+As was mentioned earlier the res_data structure that you pass to the set_pass() and set_fail() functions is automatically formatted and logged when the test module returns. By default the formatting is pretty basic leading to a simple tree like output. This looks good for most cases but in case this doesn't work for your custom test module you have the ability to define your own formatting function.
+
+To do this you can override the method format_res_data(res_data) that is inherited from the TestGeneric class. You can rewrite it however you want to the only restritions are that the first parameter must represent the result data structure that you passed to the set_pass/set_fail method, and that the function returns a string.
