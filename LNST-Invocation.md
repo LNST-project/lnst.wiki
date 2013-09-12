@@ -23,18 +23,16 @@ $ ./lnst-slave
 ## 2. Starting LNST controller
 
 After that you need to start lnst-ctl on the controller to run the tests
-in a recipe file:
+in a recipe file which is as simple as running the following command:
 ```sh
-$ ./lnst-ctl -c my_recipe.xml run
+$ ./lnst-ctl my_recipe.xml run
 ```
-
-The **-c** option tells the controller to clean up the test machines before any network configuration, that means, for example, removal of the relevant kernel modules (bonding, bridge, 8021q, etc.).
 
 ## 3. Using LNST controller to configure interfaces only
 
 You can also use LNST to do just the network configuration of the test machines. None of the tests inside your recipe file will be executed.
 
-To do this pass **config_only** instead of the **run** argument to the lnst-ctl script.
+To do this pass **config_only** instead of the **run** argument to the lnst-ctl script. When LNST is run this way the current configuration of slave machines (e.g. from previous config_only run) will be discarded and new configuration will replace it. Contrary to how **run** works the machines will not be deconfigured after lnst-ctl finishes. Use this when you want to configure the machines automatically and then manually work with them.
 ```sh
 $ ./lnst-ctl my_recipe.xml config_only
 ```
@@ -60,7 +58,39 @@ or
 $ ./lnst-ctl -o my_recipe.xml match_setup
 ```
 
-## 6. Test results
+## 6. Other command-line options of lnst-ctl
+
+The previous sections talked about different actions supported by the lnst-ctl tool. Here I will explain what command line options are available and when to use them.
+
+You can always read the manual page, or use the **-h** command line argument to list available options:
+```sh
+$ man lnst-ctl
+$ ./lnst-ctl -h
+Usage: lnst-ctl [OPTION...] [RECIPE...] ACTION
+
+ACTION = [run | config_only | match_setup]
+
+OPTIONS
+  -d, --debug                     emit debugging messages
+  -p, --packet-capture            capture and log all ongoing
+                                  network communication during
+                                  the test
+  -h, --help                      print this message
+  -m, --no-colours                disable coloured terminal output
+  -o, --disable-pool-checks       don't check the availability of
+                                  machines in the pool
+  -c, --config=FILE               load additional config file
+  -x, --result=FILE               file to write xml_result
+```
+
+Option **-o** was explained earlier, and the options **-h** and **-m** are self explanatory.
+
+* **-d** as was mentioned before will enable debugging messages that will give you greater insight into what is LNST doing at the moment, which makes it very useful when things go wrong with LNST.
+* **-p** will enable packet capture on all machines via the use of **tcpdump**, the captured packets are stored in a file and transmitted to the controller machines and you will be able to find them in the log directory for the specific test. This is useful when you want to know exactly what happened in the network.
+* **-c** accepts a filename as an argument. The provided file will be loaded as an additional configuration file after the standard configuration files have been read. The file **MUST** exist. This option is useful when automatizing the lnst-ctl runs which sometimes need different configurations. Read more about lnst configuration [here](https://github.com/jpirko/lnst/wiki/Configure-LNST)
+* **-x** will make LNST create an xml file containing structured result data created from the recipe execution. The option accepts a target filename as an argument. This can be useful for storing the data or using it in other applications.
+
+## 7. Test results
 
 LNST keeps all the logs that are created during test execution. You can find the main log directory in the location specified in your configuration file, by default this is **~/.lnst/logs**. In this directory the logs are organized in the following manner:
 
