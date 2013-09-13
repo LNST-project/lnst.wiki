@@ -149,6 +149,12 @@ class TestMyNetworkTest(TestGeneric):
         self.set_pass()
 ```
 
+#### 1.3.1 Result data formatting
+
+As was mentioned earlier the res_data structure that you pass to the set_pass() and set_fail() functions is automatically formatted and logged when the test module returns. By default the formatting is pretty basic leading to a simple tree like output. This looks good for most cases but in case this doesn't work for your custom test module you have the ability to define your own formatting function.
+
+To do this you can override the method format_res_data(res_data) that is inherited from the TestGeneric class. You can rewrite it however you want to the only restritions are that the first parameter must represent the result data structure that you passed to the set_pass/set_fail method, and that the function returns a string.
+
 ## 2. Advanced topics
 
 ### 2.1 Handling interrupts
@@ -210,9 +216,3 @@ TestIntrExample2(TestGeneric):
 ```
 
 In your recipe you will just execute the `<intr>` command with the proper **bg_id** parameter.
-
-### 2.2 Result data formatting
-
-As was mentioned earlier the res_data structure that you pass to the set_pass() and set_fail() functions is automatically formatted and logged when the test module returns. By default the formatting is pretty basic leading to a simple tree like output. This looks good for most cases but in case this doesn't work for your custom test module you have the ability to define your own formatting function.
-
-To do this you can override the method format_res_data(res_data) that is inherited from the TestGeneric class. You can rewrite it however you want to the only restritions are that the first parameter must represent the result data structure that you passed to the set_pass/set_fail method, and that the function returns a string.
