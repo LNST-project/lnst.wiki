@@ -211,7 +211,7 @@ TestIntrExample2(TestGeneric):
 
 In your recipe you will just execute the `<intr>` command with the proper **bg_id** parameter.
 
-#### 2.1.3 Result data formatting
+### 2.2 Result data formatting
 
 As was mentioned earlier the res_data structure that you pass to the set_pass() and set_fail() functions is automatically formatted and logged when the test module returns. By default the formatting is pretty basic leading to a simple tree like output. This looks good for most cases but in case this doesn't work for your custom test module you have the ability to define your own formatting function.
 
