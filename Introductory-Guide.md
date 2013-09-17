@@ -10,7 +10,7 @@ Our main audience are therefore developers - to catch regressions and quality en
 
 LNST introduces two roles for machines: the **controller** and the **slave**. The controller is the machine serving as the interface for the user, while the slave machines are used for testing.
 
-Testing with LNST requires you to describe the test in the form of a **recipe** and using is as input for the **controller** application. From this point on the user is not required to do anything anymore. The recipe contains all the necessary information for the test execution and the controller does it for you.
+Testing with LNST requires you to describe the test in the form of a **recipe** and using it as input for the **controller** application. From this point on the user is not required to do anything anymore. The recipe contains all the necessary information for the test execution and the controller does it for you.
 
 One of the main features of LNST is that recipes contain only the necessary information about the test and no information specific to the test machines. Instead recipes only describe what the test environment should look like and the controller is able to automatically select slave machines, from your configured machine pool, to match your description. This makes the created recipes highly portable while maintaining a high degree of automation.
 
@@ -34,7 +34,7 @@ When designing network tests, we are mostly considering:
  * the operating system running on the machines
  * and finally the actions needed to test a certain feature
 
-At the moment LNST recipes allow you to specify the network topology and we are working on adding support of hardware specifications and OS versions in the near future.
+At the moment LNST recipes allow you to specify the network topology and selection of machines can be restricted by the use of parameters that you can define yourself in your custom test machine pool.
 An example topology for the test can look something like this:
 
 ![Real Hardware Setup](https://raw.github.com/jpirko/lnst/63731c50f87c3fb4b831a64656629ddb9ae26b1a/images/real-hardware-setup.png)
