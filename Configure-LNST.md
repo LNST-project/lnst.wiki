@@ -1,6 +1,6 @@
-You can change the configuration of LNST by changing the values located in the files **lnst-ctl.conf** (to configure the controller) and **lnst-slave.conf** (to configure the slave). The file format is a slightly extended `.ini`, so it probably will look familiar. The difference is that some options accept more than one value, in those cases the values are separated by at least one white-space. If you need to use a white-space as part of the value use `'\'` as an escape character.
+You can change the configuration of LNST by changing the values located in the files **lnst-ctl.conf** (to configure the controller) and **lnst-slave.conf** (to configure the slave). The file format is a slightly extended `.ini`, so it should look familiar. The difference is that some options accept more than one value, in those cases the values are separated by at least one white-space. If you need to use a white-space as part of the value use `'\'` as an escape character.
 
-Another difference is that we allow the use of `'+='` operator instead of `'='` for options that accept a list of directories. With this you can add new values to the list of values that were loaded from previous configuration files. However, you still cannot use the same option more than once in the same configuration file.
+Another difference is that we allow the use of `'+='` operator in addition to `'='` for options that accept a list of directories. With this you can add new values to the list of values that were loaded from previous configuration files. However, you still cannot use the same option more than once in the same configuration file.
 
 ## 1. Location of configuration files
 
@@ -9,6 +9,7 @@ The controller application uses these locations:
 * **/etc/lnst-ctl.conf** this file contains system-wide configuration values and it should be created during installation from the package.
 * **./lnst-ctl.conf** the location of this file is relative to the **lnst-ctl** script location. If it is discovered, it is used instead of the system-wide configuration. This is useful if you just want to try LNST without installing it.
 * **~/.lnst/lnst-ctl.conf** this file contains the user-specific configuration. It is created automatically when you first start the application. This should be the first file to look at if you want to configure something. It is the last to be parsed and therefore can override options set in the previous two files.
+* **-c FILE_PATH** additionally you can use the **-c** option when launching **lnst-ctl** to make the controller load a third additional file. This file will be loaded last, after the standard locations have been read.
 
 The slave application uses these two locations:
 * **./lnst-slave.conf** relative to the location of the **lnst-slave** script if you are using LNST without installation, or
@@ -26,7 +27,10 @@ machine_pool_dirs =
 test_tool_dirs = ./test_tools
 test_module_dirs = ./test_modules
 log_dir = ./Logs
+resource_dir =
 ```
+
+**TODO**
 
 At the moment we are only using the **[environment]** section but we might be adding more options and sections later. It contains these options:
 * **mac_pool_range** accepts values in the format:`"<start_address> <end_address>"`, both addresses have to be specified and be in a valid MAC address format; they are separated using a space but you can use any white-space character you like.
@@ -34,7 +38,7 @@ At the moment we are only using the **[environment]** section but we might be ad
 * **machine_pool_dirs** accepts a list of directories that are to be searched during the [Machine Pool](Set-up-Your-Machine-Pool) initialization. The directories need to be separated by white-spaces.
 * **test_tool_dirs** accepts a list of directories separated by white-spaces as well. These directories will be searched for test tools that you can use in your recipes.
 * **test_module_dirs** again accepts a list of directories separated by white-spaces. These directories will be searched when looking up test modules.
-* **log_dir** option can be used to redirect where the logs should be written. The accepted value is a directory path, the directory will be created if it doesn't exist yet. 
+* **log_dir** option can be used to redirect where the logs should be written. The accepted value is a directory path, the directory will be created if it doesn't exist yet.
 
 ## 3. Slave configuration
 
