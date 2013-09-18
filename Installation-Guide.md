@@ -101,7 +101,6 @@ $ man 2 lnst-slave
 
 
 ### 3.2 Machine Pool Configuration
-Despite the fact you can reference your test machines (slaves) directly from lnst-recipes, it is recommended to setup a pool of test machines at the controller. This is a network of dedicated test machines (physical or virtual) that will be used for testing.
-We **STRONGLY** recommend setting up pool and reference machines by templates as much as possible. Only this will make your recipes **portable** to other sites with different pool setups (provided they match the requirements of your recipe)!
+It is now required to setup a pool of test machines at the controller to be able to use LNST. The pool is a network of dedicated test machines (physical or virtual) that will be used for testing. LNST uses the pool to select suitable machines for your recipe. This will not only make your recipes **portable** to other sites with different pool setups (provided they match the requirements of your recipe), but it will also make it easier for you to use LNST!
 
-More information about machine pools can be found in the following article: [Setup your machine pool](Set-up-Your-Machine-Pool)
+For information about how to set up your machine pool go to the following article: [Setup your machine pool](Set-up-Your-Machine-Pool)
