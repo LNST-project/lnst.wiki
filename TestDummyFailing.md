@@ -16,9 +16,9 @@ Add the following command to your command sequence.
 
 ## 4. Results
 
-```
-30/01 12:53:07|       (127.0.0.1) INFO: Executing command: [type (test), machine_id (testmachine1), value (DummyFailing)]
-30/01 12:53:05| (192.168.122.109) ERROR: FAILED - what else did you expect?
-30/01 12:53:07|       (127.0.0.1) DEBUG: Result: {'err_msg': 'what else did you expect?', 'passed': False}
-30/01 12:53:07|       (127.0.0.1) ERROR: Command failed: [type (test), machine_id (testmachine1), value (DummyFailing)], Error message: "what else did you expect?"
+```plain
+2013-09-18 14:33:43        (127.0.0.1)     INFO: Executing command: [type(test), module(DummyFailing), machine(1)]
+2013-09-18 14:33:43        (127.0.0.1)     INFO: Result: FAIL
+2013-09-18 14:33:43        (127.0.0.1)     INFO: Result data:
+2013-09-18 14:33:43        (127.0.0.1)     INFO:     msg:	what else did you expect?
 ```
