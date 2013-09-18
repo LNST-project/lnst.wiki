@@ -104,7 +104,7 @@ Now all that you need to run a test with LNST is a recipe. An LNST recipe is an 
   </machines>
 
   <task>
-    <run module="IcmpPing" machine_id="slave1">
+    <run module="IcmpPing" machine="slave1">
       <options>
         <option name="addr" value="{ip(slave2,testifc2)}"/>
         <option name="count" value="10"/>
