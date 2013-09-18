@@ -3,13 +3,13 @@ LNST comes with a set of predefined modules, however, these certainly doesn't co
 ## 1. Basic test
 ### 1.1 Tests code location
 
-After installation you can find test modules, distributed with LNST, in the directory **/usr/share/lnst/test_modules**. This is the only directory LNST searches by default. However you can change the search locations by changing the option **test_module_dirs** in your controller configuration file. You can use as many directories as you like, we recommend you keep the default system-wide directory and use at least one user-specific directory. For details on how to configure LNST see [LNST Configuration](Configure-LNST).
+After installing LNST, you will find the test modules, distributed with LNST, in the **/usr/share/lnst/test_modules** directory. This is the only directory LNST searches by default. However you can change the search locations by changing the option **test_module_dirs** in your controller configuration file. You can use as many directories as you like, we recommend you keep the default system-wide directory and use at least one other directory with your own modules. For more details regarding LNST configuration see the [Configure LNST page](Configure-LNST).
 
-For the purpose of this document let's assume that you're going to implement a test with name **MyNetworkTest**. LNST requires that you name the python class with the prefix **Test**, therefore the class will be called **TestMyNetworkTest** and the file **TestMyNetworkTest.py**. This prefix should be omitted when you are later referring it from the recipe XML file.
+For the purpose of this document let's assume that you're going to implement a test with name **MyNetworkTest**. LNST requires that you name the Python class with the prefix **Test**, therefore the class will be called **TestMyNetworkTest** and the file **TestMyNetworkTest.py**. This prefix should be omitted when you are later referring it from the recipe XML file.
 
 So, let's start with implementation. Change to one of the user-specific test module directories and create a file **TestMyNetworkTest.py** and open it with your favorite editor.
 
-Every class implementing an LNST test inherits from `TestGeneric` class from `TestsCommon` module:
+Every class implementing an LNST test inherits from the `TestGeneric` class located in the `TestsCommon` module:
 
 ```python
 from lnst.Common.TestsCommon import TestGeneric
@@ -69,7 +69,7 @@ class TestMyNetworkTest(TestGeneric):
         do_some_stuff_with_parameters(rip, mc)
 ```
 
-And following is an example how to run your test from the recipe.
+And here is an example how to run your test from the recipe.
 
 ```xml
 <task module="MyNetworkTest" machine="1">
