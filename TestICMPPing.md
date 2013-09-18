@@ -34,61 +34,66 @@ Given the options described in the previous section the test module will execute
 By displaying the **debug** logs you will get the command and its output as well as the information about achieved transmit rate.
 
 An example output of this command, with debug logs enabled, will look like this:
-```
-23/01 11:31:08|       (127.0.0.1) INFO: Executing command: [type (test), machine_id (testmachine1), value (IcmpPing)]
-23/01 11:31:06| (192.168.122.109) DEBUG: Executing: "ping 192.168.100.2 -c 40 -i 0"
-23/01 11:31:06| (192.168.122.109) DEBUG: 
+```plain
+2013-09-18 14:41:54        (127.0.0.1)     INFO: Executing command: [type(test), module(IcmpPing), machine(1), timeout(30)]
+2013-09-18 14:41:54        (127.0.0.1)    DEBUG: Setting timeout to "30"
+2013-09-18 14:41:53   (192.168.122.12)    DEBUG: Running command with pid "1383"
+2013-09-18 14:41:53   (192.168.122.12)    DEBUG: Executing: "ping 192.168.100.215 -c 40 -i 0.2"
+2013-09-18 14:42:01   (192.168.122.12)    DEBUG: 
     Stdout:
     ----------------------------
-    PING 192.168.100.2 (192.168.100.2) 56(84) bytes of data.
-    64 bytes from 192.168.100.2: icmp_seq=1 ttl=64 time=2.03 ms
-    64 bytes from 192.168.100.2: icmp_seq=2 ttl=64 time=0.690 ms
-    64 bytes from 192.168.100.2: icmp_seq=3 ttl=64 time=0.607 ms
-    64 bytes from 192.168.100.2: icmp_seq=4 ttl=64 time=0.614 ms
-    64 bytes from 192.168.100.2: icmp_seq=5 ttl=64 time=0.627 ms
-    64 bytes from 192.168.100.2: icmp_seq=6 ttl=64 time=0.645 ms
-    64 bytes from 192.168.100.2: icmp_seq=7 ttl=64 time=0.710 ms
-    64 bytes from 192.168.100.2: icmp_seq=8 ttl=64 time=0.663 ms
-    64 bytes from 192.168.100.2: icmp_seq=9 ttl=64 time=0.212 ms
-    64 bytes from 192.168.100.2: icmp_seq=10 ttl=64 time=0.192 ms
-    64 bytes from 192.168.100.2: icmp_seq=11 ttl=64 time=0.203 ms
-    64 bytes from 192.168.100.2: icmp_seq=12 ttl=64 time=0.183 ms
-    64 bytes from 192.168.100.2: icmp_seq=13 ttl=64 time=0.183 ms
-    64 bytes from 192.168.100.2: icmp_seq=14 ttl=64 time=0.182 ms
-    64 bytes from 192.168.100.2: icmp_seq=15 ttl=64 time=0.378 ms
-    64 bytes from 192.168.100.2: icmp_seq=16 ttl=64 time=0.516 ms
-    64 bytes from 192.168.100.2: icmp_seq=17 ttl=64 time=0.512 ms
-    64 bytes from 192.168.100.2: icmp_seq=18 ttl=64 time=0.664 ms
-    64 bytes from 192.168.100.2: icmp_seq=19 ttl=64 time=0.595 ms
-    64 bytes from 192.168.100.2: icmp_seq=20 ttl=64 time=0.581 ms
-    64 bytes from 192.168.100.2: icmp_seq=21 ttl=64 time=0.510 ms
-    64 bytes from 192.168.100.2: icmp_seq=22 ttl=64 time=0.507 ms
-    64 bytes from 192.168.100.2: icmp_seq=23 ttl=64 time=0.567 ms
-    64 bytes from 192.168.100.2: icmp_seq=24 ttl=64 time=0.508 ms
-    64 bytes from 192.168.100.2: icmp_seq=25 ttl=64 time=0.510 ms
-    64 bytes from 192.168.100.2: icmp_seq=26 ttl=64 time=0.531 ms
-    64 bytes from 192.168.100.2: icmp_seq=27 ttl=64 time=0.559 ms
-    64 bytes from 192.168.100.2: icmp_seq=28 ttl=64 time=0.514 ms
-    64 bytes from 192.168.100.2: icmp_seq=29 ttl=64 time=0.529 ms
-    64 bytes from 192.168.100.2: icmp_seq=30 ttl=64 time=0.537 ms
-    64 bytes from 192.168.100.2: icmp_seq=31 ttl=64 time=0.516 ms
-    64 bytes from 192.168.100.2: icmp_seq=32 ttl=64 time=0.678 ms
-    64 bytes from 192.168.100.2: icmp_seq=33 ttl=64 time=0.858 ms
-    64 bytes from 192.168.100.2: icmp_seq=34 ttl=64 time=0.614 ms
-    64 bytes from 192.168.100.2: icmp_seq=35 ttl=64 time=0.596 ms
-    64 bytes from 192.168.100.2: icmp_seq=36 ttl=64 time=0.655 ms
-    64 bytes from 192.168.100.2: icmp_seq=37 ttl=64 time=0.719 ms
-    64 bytes from 192.168.100.2: icmp_seq=38 ttl=64 time=0.722 ms
-    64 bytes from 192.168.100.2: icmp_seq=39 ttl=64 time=0.662 ms
-    64 bytes from 192.168.100.2: icmp_seq=40 ttl=64 time=0.667 ms
+    PING 192.168.100.215 (192.168.100.215) 56(84) bytes of data.
+    64 bytes from 192.168.100.215: icmp_seq=1 ttl=64 time=0.835 ms
+    64 bytes from 192.168.100.215: icmp_seq=2 ttl=64 time=0.506 ms
+    64 bytes from 192.168.100.215: icmp_seq=3 ttl=64 time=0.562 ms
+    64 bytes from 192.168.100.215: icmp_seq=4 ttl=64 time=0.871 ms
+    64 bytes from 192.168.100.215: icmp_seq=5 ttl=64 time=0.497 ms
+    64 bytes from 192.168.100.215: icmp_seq=6 ttl=64 time=0.599 ms
+    64 bytes from 192.168.100.215: icmp_seq=7 ttl=64 time=0.982 ms
+    64 bytes from 192.168.100.215: icmp_seq=8 ttl=64 time=0.545 ms
+    64 bytes from 192.168.100.215: icmp_seq=9 ttl=64 time=0.600 ms
+    64 bytes from 192.168.100.215: icmp_seq=10 ttl=64 time=0.859 ms
+    64 bytes from 192.168.100.215: icmp_seq=11 ttl=64 time=0.559 ms
+    64 bytes from 192.168.100.215: icmp_seq=12 ttl=64 time=0.425 ms
+    64 bytes from 192.168.100.215: icmp_seq=13 ttl=64 time=0.436 ms
+    64 bytes from 192.168.100.215: icmp_seq=14 ttl=64 time=0.591 ms
+    64 bytes from 192.168.100.215: icmp_seq=15 ttl=64 time=0.582 ms
+    64 bytes from 192.168.100.215: icmp_seq=16 ttl=64 time=0.511 ms
+    64 bytes from 192.168.100.215: icmp_seq=17 ttl=64 time=0.365 ms
+    64 bytes from 192.168.100.215: icmp_seq=18 ttl=64 time=0.486 ms
+    64 bytes from 192.168.100.215: icmp_seq=19 ttl=64 time=0.443 ms
+    64 bytes from 192.168.100.215: icmp_seq=20 ttl=64 time=0.511 ms
+    64 bytes from 192.168.100.215: icmp_seq=21 ttl=64 time=0.562 ms
+    64 bytes from 192.168.100.215: icmp_seq=22 ttl=64 time=0.482 ms
+    64 bytes from 192.168.100.215: icmp_seq=23 ttl=64 time=0.528 ms
+    64 bytes from 192.168.100.215: icmp_seq=24 ttl=64 time=0.607 ms
+    64 bytes from 192.168.100.215: icmp_seq=25 ttl=64 time=0.389 ms
+    64 bytes from 192.168.100.215: icmp_seq=26 ttl=64 time=0.310 ms
+    64 bytes from 192.168.100.215: icmp_seq=27 ttl=64 time=0.395 ms
+    64 bytes from 192.168.100.215: icmp_seq=28 ttl=64 time=0.429 ms
+    64 bytes from 192.168.100.215: icmp_seq=29 ttl=64 time=0.328 ms
+    64 bytes from 192.168.100.215: icmp_seq=30 ttl=64 time=0.425 ms
+    64 bytes from 192.168.100.215: icmp_seq=31 ttl=64 time=0.530 ms
+    64 bytes from 192.168.100.215: icmp_seq=32 ttl=64 time=0.504 ms
+    64 bytes from 192.168.100.215: icmp_seq=33 ttl=64 time=0.580 ms
+    64 bytes from 192.168.100.215: icmp_seq=34 ttl=64 time=0.575 ms
+    64 bytes from 192.168.100.215: icmp_seq=35 ttl=64 time=0.468 ms
+    64 bytes from 192.168.100.215: icmp_seq=36 ttl=64 time=0.515 ms
+    64 bytes from 192.168.100.215: icmp_seq=37 ttl=64 time=0.308 ms
+    64 bytes from 192.168.100.215: icmp_seq=38 ttl=64 time=0.509 ms
+    64 bytes from 192.168.100.215: icmp_seq=39 ttl=64 time=0.424 ms
+    64 bytes from 192.168.100.215: icmp_seq=40 ttl=64 time=0.524 ms
     
-    --- 192.168.100.2 ping statistics ---
-    40 packets transmitted, 40 received, 0% packet loss, time 29ms
-    rtt min/avg/max/mdev = 0.182/0.573/2.031/0.288 ms, ipg/ewma 0.764/0.640 ms
+    --- 192.168.100.215 ping statistics ---
+    40 packets transmitted, 40 received, 0% packet loss, time 7811ms
+    rtt min/avg/max/mdev = 0.308/0.528/0.982/0.147 ms
     ----------------------------
-23/01 11:31:06| (192.168.122.109) DEBUG: Transmitted "40", received "40", rate "100%", limit_rate "80%"
-23/01 11:31:06| (192.168.122.109) DEBUG: rtt min "0.182", avg "0.573", max "2.031", mdev "0.288"
-23/01 11:31:06| (192.168.122.109) DEBUG: PASSED
-23/01 11:31:08|       (127.0.0.1) DEBUG: Result: {'res_data': {'rate': 100}, 'passed': True}
-23/01 11:31:08|       (127.0.0.1) INFO: Result data: {'rate': 100}
+2013-09-18 14:42:01   (192.168.122.12)    DEBUG: Transmitted "40", received "40", rate "100%", limit_rate "95%"
+2013-09-18 14:42:01   (192.168.122.12)    DEBUG: rtt min "0.308", avg "0.528", max "0.982", mdev "0.147"
+2013-09-18 14:42:02        (127.0.0.1)     INFO: Result: PASS
+2013-09-18 14:42:02        (127.0.0.1)     INFO: Result data:
+2013-09-18 14:42:02        (127.0.0.1)     INFO:     limit_rate:	95
+2013-09-18 14:42:02        (127.0.0.1)     INFO:     rtt_min:   	0.308
+2013-09-18 14:42:02        (127.0.0.1)     INFO:     rate:      	100
+2013-09-18 14:42:02        (127.0.0.1)     INFO:     rtt_max:   	0.982
 ```
