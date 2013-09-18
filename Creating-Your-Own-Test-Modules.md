@@ -1,4 +1,4 @@
-In this document I am going to guide you through the process of writing a test module for the LNST framework.
+LNST comes with a set of predefined modules, however, these certainly doesn't cover everything. They are useful especially with more complex test scenarios. We write them in Python, so using one might be much easier than trying to implement your test in your recipe's task using a series of shell commands. This page explains how to write your own test module for the LNST framework.
 
 ## 1. Basic test
 ### 1.1 Tests code location
