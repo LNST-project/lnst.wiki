@@ -35,59 +35,61 @@ By displaying the **debug** logs you will get the command and its output as well
 
 An example output of this command, with debug logs enabled, will look like this:
 ```
-23/01 11:06:54|       (127.0.0.1) INFO: Executing command: [type (test), machine_id (testmachine1), value (Icmp6Ping)]
-23/01 11:06:52| (192.168.122.109) DEBUG: ping6 fd00::2 -c 40 -i 0
-23/01 11:06:52| (192.168.122.109) DEBUG: Executing: "ping6 fd00::2 -c 40 -i 0"
-23/01 11:06:52| (192.168.122.109) DEBUG: 
+2013-09-18 14:59:09        (127.0.0.1)     INFO: Executing command: [type(test), module(Icmp6Ping), machine(1), timeout(30)]
+2013-09-18 14:59:09        (127.0.0.1)    DEBUG: Setting timeout to "30"
+2013-09-18 14:59:08   (192.168.122.12)    DEBUG: Running command with pid "1538"
+2013-09-18 14:59:08   (192.168.122.12)    DEBUG: ping6 fd22:f4c5:2f9e:8765::2 -c 40 -i 0.2
+2013-09-18 14:59:08   (192.168.122.12)    DEBUG: Executing: "ping6 fd22:f4c5:2f9e:8765::2 -c 40 -i 0.2"
+2013-09-18 14:59:18   (192.168.122.12)    DEBUG: 
     Stdout:
     ----------------------------
-    PING fd00::2(fd00::2) 56 data bytes
-    64 bytes from fd00::2: icmp_seq=1 ttl=64 time=2.43 ms
-    64 bytes from fd00::2: icmp_seq=2 ttl=64 time=0.572 ms
-    64 bytes from fd00::2: icmp_seq=3 ttl=64 time=0.469 ms
-    64 bytes from fd00::2: icmp_seq=4 ttl=64 time=0.293 ms
-    64 bytes from fd00::2: icmp_seq=5 ttl=64 time=0.225 ms
-    64 bytes from fd00::2: icmp_seq=6 ttl=64 time=0.215 ms
-    64 bytes from fd00::2: icmp_seq=7 ttl=64 time=0.222 ms
-    64 bytes from fd00::2: icmp_seq=8 ttl=64 time=0.368 ms
-    64 bytes from fd00::2: icmp_seq=9 ttl=64 time=0.236 ms
-    64 bytes from fd00::2: icmp_seq=10 ttl=64 time=0.250 ms
-    64 bytes from fd00::2: icmp_seq=11 ttl=64 time=0.235 ms
-    64 bytes from fd00::2: icmp_seq=12 ttl=64 time=0.238 ms
-    64 bytes from fd00::2: icmp_seq=13 ttl=64 time=0.229 ms
-    64 bytes from fd00::2: icmp_seq=14 ttl=64 time=0.393 ms
-    64 bytes from fd00::2: icmp_seq=15 ttl=64 time=0.271 ms
-    64 bytes from fd00::2: icmp_seq=16 ttl=64 time=0.265 ms
-    64 bytes from fd00::2: icmp_seq=17 ttl=64 time=0.227 ms
-    64 bytes from fd00::2: icmp_seq=18 ttl=64 time=0.232 ms
-    64 bytes from fd00::2: icmp_seq=19 ttl=64 time=0.222 ms
-    64 bytes from fd00::2: icmp_seq=20 ttl=64 time=0.560 ms
-    64 bytes from fd00::2: icmp_seq=21 ttl=64 time=0.389 ms
-    64 bytes from fd00::2: icmp_seq=22 ttl=64 time=0.449 ms
-    64 bytes from fd00::2: icmp_seq=23 ttl=64 time=0.249 ms
-    64 bytes from fd00::2: icmp_seq=24 ttl=64 time=0.245 ms
-    64 bytes from fd00::2: icmp_seq=25 ttl=64 time=0.326 ms
-    64 bytes from fd00::2: icmp_seq=26 ttl=64 time=0.197 ms
-    64 bytes from fd00::2: icmp_seq=27 ttl=64 time=0.194 ms
-    64 bytes from fd00::2: icmp_seq=28 ttl=64 time=0.192 ms
-    64 bytes from fd00::2: icmp_seq=29 ttl=64 time=0.197 ms
-    64 bytes from fd00::2: icmp_seq=30 ttl=64 time=0.215 ms
-    64 bytes from fd00::2: icmp_seq=31 ttl=64 time=0.214 ms
-    64 bytes from fd00::2: icmp_seq=32 ttl=64 time=0.190 ms
-    64 bytes from fd00::2: icmp_seq=33 ttl=64 time=0.191 ms
-    64 bytes from fd00::2: icmp_seq=34 ttl=64 time=0.196 ms
-    64 bytes from fd00::2: icmp_seq=35 ttl=64 time=0.188 ms
-    64 bytes from fd00::2: icmp_seq=36 ttl=64 time=0.187 ms
-    64 bytes from fd00::2: icmp_seq=37 ttl=64 time=0.185 ms
-    64 bytes from fd00::2: icmp_seq=38 ttl=64 time=0.207 ms
-    64 bytes from fd00::2: icmp_seq=39 ttl=64 time=0.189 ms
-    64 bytes from fd00::2: icmp_seq=40 ttl=64 time=0.186 ms
+    PING fd22:f4c5:2f9e:8765::2(fd22:f4c5:2f9e:8765::2) 56 data bytes
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=6 ttl=64 time=975 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=7 ttl=64 time=0.460 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=8 ttl=64 time=0.638 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=9 ttl=64 time=0.721 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=10 ttl=64 time=0.401 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=11 ttl=64 time=0.567 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=12 ttl=64 time=0.576 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=13 ttl=64 time=0.617 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=14 ttl=64 time=0.690 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=15 ttl=64 time=0.523 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=16 ttl=64 time=0.519 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=17 ttl=64 time=0.693 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=18 ttl=64 time=0.742 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=19 ttl=64 time=0.685 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=20 ttl=64 time=0.531 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=21 ttl=64 time=0.725 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=22 ttl=64 time=0.641 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=23 ttl=64 time=0.529 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=24 ttl=64 time=0.529 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=25 ttl=64 time=0.483 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=26 ttl=64 time=0.550 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=27 ttl=64 time=0.584 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=28 ttl=64 time=0.763 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=29 ttl=64 time=0.490 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=30 ttl=64 time=0.522 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=31 ttl=64 time=0.727 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=32 ttl=64 time=0.568 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=33 ttl=64 time=0.716 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=34 ttl=64 time=0.650 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=35 ttl=64 time=0.465 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=36 ttl=64 time=0.570 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=37 ttl=64 time=0.623 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=38 ttl=64 time=0.682 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=39 ttl=64 time=0.687 ms
+    64 bytes from fd22:f4c5:2f9e:8765::2: icmp_seq=40 ttl=64 time=0.402 ms
     
-    --- fd00::2 ping statistics ---
-    40 packets transmitted, 40 received, 0% packet loss, time 15ms
-    rtt min/avg/max/mdev = 0.185/0.318/2.430/0.352 ms, ipg/ewma 0.391/0.221 ms
+    --- fd22:f4c5:2f9e:8765::2 ping statistics ---
+    40 packets transmitted, 35 received, 12% packet loss, time 8661ms
+    rtt min/avg/max/mdev = 0.401/28.439/975.121/162.354 ms
     ----------------------------
-23/01 11:06:52| (192.168.122.109) DEBUG: Transmitted "40", received "40", rate "100%", limit_rate "80%"
-23/01 11:06:52| (192.168.122.109) DEBUG: PASSED
-23/01 11:06:54|       (127.0.0.1) DEBUG: Result: {'passed': True}
+2013-09-18 14:59:18   (192.168.122.12)    DEBUG: Transmitted "40", received "35", rate "88%", limit_rate "80%"
+2013-09-18 14:59:19   (192.168.122.12)    DEBUG: rtt min "0.401", avg "28.439", max "975.121", mdev "162.354"
+2013-09-18 14:59:20        (127.0.0.1)     INFO: Result: PASS
+2013-09-18 14:59:20        (127.0.0.1)     INFO: Result data:
+2013-09-18 14:59:20        (127.0.0.1)     INFO:     limit_rate:	80
+2013-09-18 14:59:20        (127.0.0.1)     INFO:     rtt_min:   	0.401
+2013-09-18 14:59:20        (127.0.0.1)     INFO:     rate:      	88
+2013-09-18 14:59:20        (127.0.0.1)     INFO:     rtt_max:   	975.121
 ```
