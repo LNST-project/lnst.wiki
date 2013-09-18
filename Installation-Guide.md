@@ -3,8 +3,8 @@ This document describes a few ways of installing LNST. There are two options sup
 In case you would like to create a package for a different distribution, don't hesitate to contact us. We'll be happy to help you! We can also include your package in the installation options listed bellow.
 
 LNST **dependencies** are:
- * python2.7 for the main application to work
- * [python-pyroute2](https://github.com/svinota/pyroute2) required on the slave machines
+ * python2.6 for the main application to work
+ * [python-pyroute2](https://pypi.python.org/pypi/pyroute2) required on the slave machines
 
 **Optional dependencies** are:
  * gcc
