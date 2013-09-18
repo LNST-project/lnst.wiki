@@ -4,7 +4,7 @@ In case you would like to create a package for a different distribution, don't h
 
 LNST **dependencies** are:
  * python2.7 for the main application to work
- * (python-pyroute2)[https://github.com/svinota/pyroute2] required on the slave machines
+ * [python-pyroute2](https://github.com/svinota/pyroute2) required on the slave machines
 
 **Optional dependencies** are:
  * gcc
