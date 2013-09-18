@@ -15,7 +15,7 @@ Let's assume that your Python program you're using for the task execution is cal
     <machines>
         <machine id="1">
             <interfaces>
-                <eth network="ttnet" id="testiface"/>
+                <eth network="ttnet" id="testiface">
                     <addresses>
                         <address value="192.168.100.240/24"/>
                     </addresses>
@@ -24,7 +24,7 @@ Let's assume that your Python program you're using for the task execution is cal
         </machine>
         <machine id="2">
             <interfaces>
-                <eth network="ttnet" id="testiface" type="eth">
+                <eth network="ttnet" id="testiface">
                     <addresses>
                         <address value="192.168.100.215/24"/>
                     </addresses>
