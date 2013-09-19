@@ -1,6 +1,3 @@
-**This page needs reviewing!**
-***
-
 ## 1. Starting LNST slaves on test machines
 
 You have to start the lnst-slave processes first on all machines that are defined in the recipe file by yourself. Let's assume there are 2 machines participating in the test.
