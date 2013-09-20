@@ -59,7 +59,7 @@ You can also set the daemon to launch automatically at start up by running the c
 If you don't use Fedora you will need to install LNST directly from the sources. This method might seem a bit harder at first glance, but you will soon discover it is almost as easy as using the RPM.
 
 ### 2.1 Obtaining the Source Package
-You can either get a snapshot directly from [git](http://git.fedorahosted.org/cgit/lnst.git/) (if you feel adventurous) or get a more stable release from the [Downloads Section](https://fedorahosted.org/lnst/wiki/WikiStart#Download) on LNST wiki.
+You can either get a snapshot directly from [git](https://github.com/jpirko/lnst) (if you feel adventurous) or get a more stable release from the [Downloads Section](https://github.com/jpirko/lnst/wiki#download) on LNST wiki.
 
 ### 2.2 Installation Using setup.py
 After extracting the sources you will find a file called `setup.py` in the root directory of LNST source tree. This is the installation script you can use to install LNST.
