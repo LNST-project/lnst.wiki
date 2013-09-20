@@ -143,28 +143,75 @@ As an example, the results from this test should look something like this:
 
 ```
 $ lnst-ctl recipe.xml run
-16/01 14:41:35       (127.0.0.1) INFO: Provisioning initialized
-16/01 14:41:35       (127.0.0.1) INFO:   machine slave1 uses slave1
-16/01 14:41:35       (127.0.0.1) INFO:   machine slave2 uses slave2
-16/01 14:41:35       (127.0.0.1) INFO: Preparing machine slave1
-16/01 14:41:35       (127.0.0.1) INFO: Connecting to RPC on machine 192.168.122.109
-16/01 14:41:36       (127.0.0.1) INFO: Skipping cleanup on machine slave1
-16/01 14:41:36       (127.0.0.1) INFO: Initializing provisioned system (slave1)
-16/01 14:41:36       (127.0.0.1) INFO: Configuring interface testifc1 on 192.168.122.109
-16/01 14:41:35 (192.168.122.109) INFO: Initializing 'eth' device class
-16/01 14:41:36       (127.0.0.1) INFO: Preparing machine slave2
-16/01 14:41:36       (127.0.0.1) INFO: Connecting to RPC on machine 192.168.122.30
-16/01 14:41:37       (127.0.0.1) INFO: Skipping cleanup on machine slave2
-16/01 14:41:37       (127.0.0.1) INFO: Initializing provisioned system (slave2)
-16/01 14:41:37       (127.0.0.1) INFO: Configuring interface testifc2 on 192.168.122.30
-16/01 14:41:36  (192.168.122.30) INFO: Initializing 'eth' device class
-16/01 14:41:37       (127.0.0.1) INFO: Executing command: [type (test), machine_id (slave1), value (IcmpPing)]
-16/01 14:41:46       (127.0.0.1) INFO: Result data: {'rate': 100}
-16/01 14:41:45 (192.168.122.109) INFO: Cleaning up 'eth' device class.
-16/01 14:41:45  (192.168.122.30) INFO: Cleaning up 'eth' device class.
-16/01 14:41:46       (127.0.0.1) INFO: ====================== SUMMARY ======================
-16/01 14:41:46       (127.0.0.1) INFO: *PASS* recipe.xml
-16/01 14:41:46       (127.0.0.1) INFO: =====================================================
+2013-09-20 12:33:23        (127.0.0.1)     INFO: Checking machine pool availability.
+2013-09-20 12:33:23        (127.0.0.1)     INFO: Processing pool dir '/root/.lnst/pool'
+2013-09-20 12:33:23        (127.0.0.1)     INFO: f1 [UP] 
+2013-09-20 12:33:23        (127.0.0.1)     INFO: f2 [UP] 
+2013-09-20 12:33:23        (127.0.0.1)     INFO: Provisioning initialized
+2013-09-20 12:33:23        (127.0.0.1)     INFO:   machine slave1 uses f1
+2013-09-20 12:33:23        (127.0.0.1)     INFO:   machine slave2 uses f2
+2013-09-20 12:33:23        (127.0.0.1)     INFO: Connecting to RPC on machine slave1 (f1)
+2013-09-20 12:33:23  (192.168.122.210)     INFO: Recieved a controller connection.
+2013-09-20 12:33:24  (192.168.122.210)  WARNING: =============================================
+2013-09-20 12:33:24  (192.168.122.210)  WARNING: NetworkManager is running on a slave machine!
+2013-09-20 12:33:24  (192.168.122.210)  WARNING: Usage of NM is disabled!
+2013-09-20 12:33:24  (192.168.122.210)  WARNING: =============================================
+2013-09-20 12:33:24        (127.0.0.1)     INFO: Transfering tcp_conn tools to machine slave1
+2013-09-20 12:33:25        (127.0.0.1)     INFO: Transfering multicast tools to machine slave1
+2013-09-20 12:33:25        (127.0.0.1)     INFO: Transfering IcmpPing module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering DummyFailing module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering PktgenTx module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering Icmp6Ping module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering PktCounter module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering PacketAssert module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering Multicast module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering Iperf module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Transfering NetCat module to machine slave1
+2013-09-20 12:33:26        (127.0.0.1)     INFO: Connecting to RPC on machine slave2 (f2)
+2013-09-20 12:33:26   (192.168.122.46)     INFO: Recieved a controller connection.
+2013-09-20 12:33:27   (192.168.122.46)  WARNING: =============================================
+2013-09-20 12:33:27   (192.168.122.46)  WARNING: NetworkManager is running on a slave machine!
+2013-09-20 12:33:27   (192.168.122.46)  WARNING: Usage of NM is disabled!
+2013-09-20 12:33:27   (192.168.122.46)  WARNING: =============================================
+2013-09-20 12:33:27        (127.0.0.1)     INFO: Transfering tcp_conn tools to machine slave2
+2013-09-20 12:33:27        (127.0.0.1)     INFO: Transfering multicast tools to machine slave2
+2013-09-20 12:33:28        (127.0.0.1)     INFO: Transfering IcmpPing module to machine slave2
+2013-09-20 12:33:28        (127.0.0.1)     INFO: Transfering DummyFailing module to machine slave2
+2013-09-20 12:33:28        (127.0.0.1)     INFO: Transfering PktgenTx module to machine slave2
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Transfering Icmp6Ping module to machine slave2
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Transfering PktCounter module to machine slave2
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Transfering PacketAssert module to machine slave2
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Transfering Multicast module to machine slave2
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Transfering Iperf module to machine slave2
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Transfering NetCat module to machine slave2
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Configuring interface testifc1 on machine slave1
+2013-09-20 12:33:29  (192.168.122.210)     INFO: Initializing 'eth' device class
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Configuring interface testifc2 on machine slave2
+2013-09-20 12:33:29   (192.168.122.46)     INFO: Initializing 'eth' device class
+2013-09-20 12:33:29        (127.0.0.1)     INFO: Executing command: [type(test), module(IcmpPing), machine(slave1)]
+2013-09-20 12:33:38        (127.0.0.1)     INFO: Result: PASS
+2013-09-20 12:33:38        (127.0.0.1)     INFO: Result data:
+2013-09-20 12:33:38        (127.0.0.1)     INFO:     limit_rate:	80
+2013-09-20 12:33:38        (127.0.0.1)     INFO:     rtt_min:   	0.286
+2013-09-20 12:33:38        (127.0.0.1)     INFO:     rate:      	100
+2013-09-20 12:33:38        (127.0.0.1)     INFO:     rtt_max:   	0.664
+2013-09-20 12:33:38  (192.168.122.210)     INFO: Restoring system configuration
+2013-09-20 12:33:38   (192.168.122.46)     INFO: Restoring system configuration
+2013-09-20 12:33:38  (192.168.122.210)     INFO: Killing all forked processes.
+2013-09-20 12:33:38  (192.168.122.210)     INFO: Cleaning up 'eth' device class.
+2013-09-20 12:33:39  (192.168.122.210)     INFO: Restoring system configuration
+2013-09-20 12:33:39   (192.168.122.46)     INFO: Killing all forked processes.
+2013-09-20 12:33:39   (192.168.122.46)     INFO: Cleaning up 'eth' device class.
+2013-09-20 12:33:40   (192.168.122.46)     INFO: Restoring system configuration
+2013-09-20 12:33:40        (127.0.0.1)     INFO: =================== SUMMARY ===================
+2013-09-20 12:33:40        (127.0.0.1)     INFO:  recipe.xml                               PASS 
+2013-09-20 12:33:40        (127.0.0.1)     INFO:      task: 1  
+2013-09-20 12:33:40        (127.0.0.1)     INFO:          test          IcmpPing           PASS 
+2013-09-20 12:33:40        (127.0.0.1)     INFO:              limit_rate:	80  
+2013-09-20 12:33:40        (127.0.0.1)     INFO:              rtt_min:   	0.286  
+2013-09-20 12:33:40        (127.0.0.1)     INFO:              rate:      	100  
+2013-09-20 12:33:40        (127.0.0.1)     INFO:              rtt_max:   	0.664  
+2013-09-20 12:33:40        (127.0.0.1)     INFO: ===============================================
 ```
 
 If you see something similar to this then congratulations to you, you have just successfully finished your first LNST test. If you want to continue using LNST we suggest you read the rest of the documentation. You can also visit the page [[Quick Guides]] for more simple tests you can quickly try with LNST.
