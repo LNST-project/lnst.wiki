@@ -5,6 +5,7 @@ In case you would like to create a package for a different distribution, don't h
 LNST **dependencies** are:
  * python2.6 for the main application to work
  * [python-pyroute2](https://pypi.python.org/pypi/pyroute2) required on the slave machines
+   * if your distro does not provide pyroute2 rpm use the following command to install it (requires python-setuptools package): `/bin/easy_install pyroute2`
 
 Slave machines also require following packages for deploying test tools:
  * tar
