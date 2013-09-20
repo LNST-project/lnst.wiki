@@ -38,6 +38,7 @@ The main advantage this tool gives to a developer is an ability to automatically
   * [[Beaker Integration]] - Not ready yet
   * [[Developer information]] - Not ready yet
 
+<a id="#download"/>
 ## Download
 * Current development snapshot
   * [lnst-0.1 devel](https://git.fedorahosted.org/cgit/lnst.git/commit/?id=269de0a)
