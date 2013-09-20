@@ -6,8 +6,12 @@ LNST **dependencies** are:
  * python2.6 for the main application to work
  * [python-pyroute2](https://pypi.python.org/pypi/pyroute2) required on the slave machines
 
-**Optional dependencies** are:
+Slave machines also require following packages for deploying test tools:
+ * tar
+ * bzip2
  * gcc
+
+**Optional dependencies** are:
  * make
  * tcpdump
  * nc (netcat)
