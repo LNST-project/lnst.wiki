@@ -119,5 +119,5 @@ on the controller machine.
 ## References
 
 * [IcmpPing](TestICMPPing) test description and options
-* [Function {ip()}](Recipe-XML-Format#ip)
+* [Function {ip()}](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#521-ipmachine_id-interface_id--address_id)
 * Interface type VLAN
