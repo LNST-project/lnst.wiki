@@ -35,7 +35,7 @@ The main advantage this tool gives to a developer is an ability to automatically
   * [[LNST Task API]] - How to drive the task execution from a user-provided python program
   * [[Terminal Output Colouring]] - How to use configure and use coloured terminal output in LNST
   * [[Virtualization With LNST]] - How to integrate LNST with **libvirt**
-  * [[Test Library Contribution Guideliness]] - Would you like to contribute your tests upstream?
+  * [[Guidelines for Test Library Contributions]] - Would you like to contribute your tests upstream?
   * [[Beaker Integration]] - Not ready yet
 
 <a id="#download"/>
