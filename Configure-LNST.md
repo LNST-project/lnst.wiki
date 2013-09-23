@@ -30,15 +30,14 @@ log_dir = ./Logs
 resource_dir =
 ```
 
-**TODO**
-
-At the moment we are only using the **[environment]** section but we might be adding more options and sections later. It contains these options:
+This page will only cover the **[environment]** section, the **[colour]** section, that configures terminal output colouring, is covered [here](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring). The environment section contains these options:
 * **mac_pool_range** accepts values in the format:`"<start_address> <end_address>"`, both addresses have to be specified and be in a valid MAC address format; they are separated using a space but you can use any white-space character you like.
 * **rpcport** accepts a single integer. It is used as the default port on which we assume the slaves are accepting RPC connections. This can always be overridden by specifying a different port directly in the recipe file.
 * **machine_pool_dirs** accepts a list of directories that are to be searched during the [Machine Pool](Set-up-Your-Machine-Pool) initialization. The directories need to be separated by white-spaces.
 * **test_tool_dirs** accepts a list of directories separated by white-spaces as well. These directories will be searched for test tools that you can use in your recipes.
 * **test_module_dirs** again accepts a list of directories separated by white-spaces. These directories will be searched when looking up test modules.
 * **log_dir** option can be used to redirect where the logs should be written. The accepted value is a directory path, the directory will be created if it doesn't exist yet.
+* **resource_dir** option specifies, where are the generic resources for LNST (such as XML schemas) installed. This option is set during the installation and generally doesn't need to be changed (unless you know what you're doing!).
 
 ## 3. Slave configuration
 
@@ -58,4 +57,6 @@ The slave application sometimes needs to receive files from the controller. Thes
 
 The section **[environment]** at the moment contains only two options and these are:
 * **log_dir** accepts a directory path where the logs will be stored. If the directory doesn't exist it will be created.
-* **use_nm** if set to `yes` or `true` the slave will use `NetworkManager` for configuration and management of test network interfaces otherwise if the value is `no` or `false` then `lnst` will fallback to command line tools like `ip`, `brctl` etc.; if Network Manager is not detected on the slave this option is ignored and behaves as it has been set to `no` 
+* **use_nm** if set to `yes` or `true` the slave will use `NetworkManager` for configuration and management of test network interfaces otherwise if the value is `no` or `false` then `lnst` will fallback to command line tools like `ip`, `brctl` etc.; if Network Manager is not detected on the slave this option is ignored and behaves as it has been set to `no`
+
+Finally slaves also accept colouring of terminal output, that can be configured with the **[colour]** section described [here](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring).
