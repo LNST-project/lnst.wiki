@@ -1,6 +1,6 @@
 ## 1. Basic description
 
-This test module implements a simple ping test and it provides a basic interface to the **ping** application much like the **TestIcmp6Ping** module. The test module translates provided options and their values into the corresponding **ping** shell command. It can be used to easily test IPv4 connectivity between two machines.
+This test module implements a simple ping test and it provides a basic interface to the **ping** application much like the [[Icmp6Ping]] module. The test module translates provided options and their values into the corresponding **ping** shell command. It can be used to easily test IPv4 connectivity between two machines.
 
 ## 2. Options
 
