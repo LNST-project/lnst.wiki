@@ -5,16 +5,16 @@ LNST comes with a set of predefined modules, however, these certainly doesn't co
 
 After installing LNST, you will find the test modules, distributed with LNST, in the **/usr/share/lnst/test_modules** directory. This is the only directory LNST searches by default. However you can change the search locations by changing the option **test_module_dirs** in your controller configuration file. You can use as many directories as you like, we recommend you keep the default system-wide directory and use at least one other directory with your own modules. For more details regarding LNST configuration see the [Configure LNST page](Configure-LNST).
 
-For the purpose of this document let's assume that you're going to implement a test with name **MyNetworkTest**. LNST requires that you name the Python class with the prefix **Test**, therefore the class will be called **TestMyNetworkTest** and the file **TestMyNetworkTest.py**. This prefix should be omitted when you are later referring it from the recipe XML file.
+For the purpose of this document let's assume that you're going to implement a test with name **MyNetworkTest**. The class implementing the test needs to be called **MyNetworkTest** and the file holding the code should be named **MyNetworkTest.py**.
 
-So, let's start with implementation. Change to one of the user-specific test module directories and create a file **TestMyNetworkTest.py** and open it with your favorite editor.
+So, let's start with implementation. Change to one of the user-specific test module directories and create a file **MyNetworkTest.py** and open it with your favorite editor.
 
 Every class implementing an LNST test inherits from the `TestGeneric` class located in the `TestsCommon` module:
 
 ```python
 from lnst.Common.TestsCommon import TestGeneric
 
-class TestMyNetworkTest(TestGeneric):
+class MyNetworkTest(TestGeneric):
     def run(self):
         logging.info("Started MyNetworkTest ...")
     ...
@@ -35,15 +35,15 @@ The `get_opt()` and `get_multi_opt()` are used to get <u>optional</u> options. T
 
 #### 1.2.1 Single value handling - `get_opt()` and `get_mopt()`
 
-Let's assume that your test <u>requires</u> an option containing an IP address to connect to. Let's name it **remote_ip**. Additionally you want to let user specify an <u>optional</u> option saying how many messages the test should send. Let's name it **message_count**.
+Let's assume that your test <u>requires</u> an option containing an IP address to connect to. Let's name it `remote_ip`. Additionally you want to let user specify an <u>optional</u> option saying how many messages the test should send. Let's name it `message_count`.
 
-So the code for the mandatory option **remote_ip** would be:
+So the code for the mandatory option `remote_ip` would be:
 
 ```python
     rip = self.get_mopt("remote_ip")
 ```
 
-For the optional one, **message_count**, the code looks like this:
+For the optional one, `message_count`, the code looks like this:
 
 ```python
     mc = self.get_opt("message_count", default=10)
@@ -54,7 +54,7 @@ Note that you can specify a default value for the option in case the user does n
 Putting it all together the whole class implementation would look like following,
 
 ```python
-class TestMyNetworkTest(TestGeneric):
+class MyNetworkTest(TestGeneric):
 
     def do_some_stuff_with_parameters(self, remote_ip, count):
         s = connect(remote_ip)
@@ -72,12 +72,12 @@ class TestMyNetworkTest(TestGeneric):
 And here is an example how to run your test from the recipe.
 
 ```xml
-<task module="MyNetworkTest" machine="1">
+<run module="MyNetworkTest" machine="1">
     <options>
         <option name="remote_ip" value="192.168.100.10" />
         <option name="message_count" value="50" />
     </options>
-</task>
+</run>
 ```
 
 #### 1.2.2 Multi value handling - `get_multi_opt()` and `get_multi_mopt()`
@@ -85,19 +85,19 @@ And here is an example how to run your test from the recipe.
 The **multi** class method variants let you specify <u>multi-value</u> options. Let's consider the following example. You'd like to specify multiple remote targets for your test. Without the **multi** method variant you would have to run the test multiple times from the recipe in the background. Using this method you can write the following command:
 
 ```xml
-<task module="MyNetworkTest" machine="1">
+<run module="MyNetworkTest" machine="1">
     <options>
         <option name="remote_target" value="192.168.100.10" />
         <option name="remote_target" value="192.168.100.20" />
         <option name="remote_target" value="192.168.100.30" />
      </options>
-</task>
+</run>
 ```
 
 And you can use following code to use all of the values:
 
 ```python
-class TestMyNetworkTest(TestGeneric):
+class MyNetworkTest(TestGeneric):
 
     def do_some_stuff_with_target(self)
         s = connect(t)
@@ -110,7 +110,7 @@ class TestMyNetworkTest(TestGeneric):
             self.do_some_stuff_with_target(t)
 ```
 
-Method **get_multi_mopt()** is the same except that it's <u>mandatory</u> to specify at least one value for the option.
+Method `get_multi_mopt()` is the same except that it's <u>mandatory</u> to specify at least one value for the option.
 
 ### 1.3 Reporting test result
 
@@ -128,7 +128,7 @@ Both methods take an optional parameter **res_data** that can be used to report 
 Let us now enhance our example above a bit:
 
 ```python
-class TestMyNetworkTest(TestGeneric):
+class MyNetworkTest(TestGeneric):
 
     def do_some_stuff_with_target(self)
         s = connect(t)
@@ -151,9 +151,9 @@ class TestMyNetworkTest(TestGeneric):
 
 #### 1.3.1 Result data formatting
 
-As was mentioned earlier the res_data structure that you pass to the set_pass() and set_fail() functions is automatically formatted and logged when the test module returns. By default the formatting is pretty basic leading to a simple tree like output. This looks good for most cases but in case this doesn't work for your custom test module you have the ability to define your own formatting function.
+As was mentioned earlier the res_data structure that you pass to the `set_pass()` and `set_fail()` functions is automatically formatted and logged when the test module returns. By default the formatting is pretty basic leading to a simple tree like output. This looks good for most cases but in case this doesn't work for your custom test module you have the ability to define your own formatting function.
 
-To do this you can override the method format_res_data(res_data) that is inherited from the TestGeneric class. You can rewrite it however you want to the only restritions are that the first parameter must represent the result data structure that you passed to the set_pass/set_fail method, and that the function returns a string.
+To do this you can override the method `format_res_data(res_data)` that is inherited from the `TestGeneric` class. You can rewrite it however you want to the only restrictions are that the first parameter must represent the result data structure that you passed to the `set_pass()`/`set_fail()` method, and that the function returns a string.
 
 ## 2. Advanced topics
 
@@ -168,7 +168,7 @@ This approach is used if you need to block the execution of a test. The `TestGen
  * `set_handle_intr()`
  * `wait_on_interrupt()`
 
-If `set_handle_intr()` method is called from the test code it simply tells the framework that the test is interested in delivering the interrupt signal. The test is then suspended until the delivery of this signal using the **wait_on_interrupt()** method.
+If `set_handle_intr()` method is called from the test code it simply tells the framework that the test is interested in delivering the interrupt signal. The test is then suspended until the delivery of this signal using the `wait_on_interrupt()` method.
 
 So, let's assume following task:
 
@@ -187,7 +187,7 @@ and wait for it's exit (4).
 The python code would look like the following:
 
 ```python
-TestIntrExample(TestGeneric):
+IntrExample(TestGeneric):
     def run():
         self.set_handle_intr()
 
@@ -202,12 +202,12 @@ TestIntrExample(TestGeneric):
 
 #### 2.1.2 Self-managed interrupt handling
 
-If you plan to use more complex interrupt signal handling you have to code it directly into your test code. As an example you can look at the code in **TestPacketAssert.py** under **/usr/share/lnst/test_modules** directory.
+If you plan to use more complex interrupt signal handling you have to code it directly into your test code. As an example you can look at the code in **PacketAssert.py** under **/usr/share/lnst/test_modules** directory.
 
 Basically you need to register a method for the interrupt signal. The following code should do it:
 
 ```python
-TestIntrExample2(TestGeneric):
+IntrExample2(TestGeneric):
     def _interrupt_handler(self):
         self.do_whatever_needs_to_be_done_upon_signal_delivery()
 
