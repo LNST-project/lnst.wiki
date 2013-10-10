@@ -23,19 +23,19 @@ As was mentioned earlier, you will need two machines and run two Iperf tests at 
 
 ```xml
     <task>                                                                      
-        <run module="Iperf" machine="testmachine2" bg_id="server">              
+        <run module="Iperf" host="testmachine2" bg_id="server">              
             <options>                                                           
                 <option name="role" value="server"/>                            
                 <option name="bind" value="{ip(testmachine2, testifc2)}"/>      
             </options>                                                          
         </run>                                                                  
-        <run module="Iperf" machine="testmachine1">                             
+        <run module="Iperf" host="testmachine1">                             
             <options>                                                           
                 <option name="role" value="client"/>                            
                 <option name="iperf_server" value="{ip(testmachine2, testifc2)}"/>
             </options>                                                          
         </run>                                                                  
-        <kill machine_id="testmachine2" bg_id="server"/>                        
+        <kill host="testmachine2" bg_id="server"/>                        
     </task>
 ```
 
