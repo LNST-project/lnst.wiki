@@ -42,7 +42,7 @@ In the second step, you need to install `lnst-slave` package to all your _slave_
 ```
 
 
-Both packages will require installation of `lnst-common`, which contains things shared between controller and slave implementations. This package will be installed automatically in Fedora as a dependency of both `lnst-ctl` and `lnst-slave`.
+Both packages will require installation of `lnst`, which contains things shared between controller and slave implementations. This package will be installed automatically in Fedora as a dependency of both `lnst-ctl` and `lnst-slave`.
 
 This is basically everything you need to do. To start up the `lnst-slave` daemon directly you can use the following command:
 
