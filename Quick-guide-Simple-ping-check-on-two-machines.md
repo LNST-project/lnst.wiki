@@ -75,9 +75,13 @@ on all the slave machines. You can learn more about the LNST invocation in [LNST
 
 After you've made sure that lnst is running on all the slave machines you just need to run the controller.
 For that you first need to create a pool with the two test machines that you will be using.
+
 1. create a new directory for the pool, e.g. ~/.lnst/pool/
+
 2. create two files describing the test machines, **machine1.xml** and **machine2.xml**
+
 3. use this xml as a template for the previous two files, **REPLACE** the **HOSTNAME** and **HWADDR** in both files with an approriate value.
+
 ```xml
 <slavemachine>
     <params>
