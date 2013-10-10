@@ -48,7 +48,7 @@ There is a whole library of command sequences and recipes for LNST using this ty
 
 ```xml
 <task>
-    <run bg_id="1" machine="1" timeout="30" module="Multicast">
+    <run bg_id="1" host="1" timeout="30" module="Multicast">
         <options>
             <option name="setup" value="send_simple"/>
             <option name="address" value="{$multicast_group}"/>
@@ -59,7 +59,7 @@ There is a whole library of command sequences and recipes for LNST using this ty
         </options>
     </run>
 
-    <run machine="2" timeout="30" module="Multicast">
+    <run host="2" timeout="30" module="Multicast">
         <options>
             <option name="setup" value="recv_simple"/>
             <option name="address" value="{$multicast_group}"/>
@@ -70,7 +70,7 @@ There is a whole library of command sequences and recipes for LNST using this ty
             <option name="condition" value="packets_received > 0"/>
         </options>
     </run>
-    <wait machine="1" bg_id="1"/>
+    <wait host="1" bg_id="1"/>
 </task>
 ```
 
