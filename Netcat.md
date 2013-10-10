@@ -24,8 +24,8 @@ This test module accepts these options:
 Usage of this test is fairly easy, start with the following command, modify it to suit your environment specification and add it to your command sequence.
 
 ```xml
-<run command="nc -l -u -6 5555" bg_id="netcat_in_background" machine="testmachine1" bg_id="netcat_in_background"/>
-<run module="NetCat" machine="testmachine2">
+<run command="nc -l -u -6 5555" bg_id="netcat_in_background" host="testmachine1" bg_id="netcat_in_background"/>
+<run module="NetCat" host="testmachine2">
     <options>
         <option name="addr" value="{ip(testmachine2, testifc2)}"/>
         <option name="port" value="5555"/>
@@ -34,7 +34,7 @@ Usage of this test is fairly easy, start with the following command, modify it t
         <option name="duration" value="10"/>
     </options>
 </run>
-<kill machine="testmachine1" bg_id="netcat_in_background"/>
+<kill host="testmachine1" bg_id="netcat_in_background"/>
 ```
 
 ## 4. Results
