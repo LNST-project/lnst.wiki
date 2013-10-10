@@ -93,13 +93,11 @@ For that you first need to create a pool with the two test machines that you wil
 </slavemachine>
 ```
 
-And after you've created the pool just run the controller like this:
+And after you've created the pool just run the controller (on the controller machine) like this:
 
 ```bash
 $ lnst-ctl -c recipe.xml run
 ```
-
-on the controller machine.
 
 ## References
 
