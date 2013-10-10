@@ -20,7 +20,7 @@ This test module accepts these options:
 This test can only be run as a **background command**. This is because the tcpdump that is used is not restricted to any duration. Executing it as a normal command would therefore stop the rest of the command sequence. You can see an example usage of this module in the following recipe snippet:
 
 ```xml
-<run module="PacketAssert" machine="testmachine2" bg_id="test">
+<run module="PacketAssert" host="testmachine2" bg_id="test">
     <options>
         <option name="interface" value="{devname(testmachine2, testifc2)}"/>
         <option name="filter" value="icmp"/>
@@ -28,14 +28,14 @@ This test can only be run as a **background command**. This is because the tcpdu
         <option name="grep_for" value="echo request"/>
     </options>
 </run>
-<run module="IcmpPing" machine="testmachine1">
+<run module="IcmpPing" host="testmachine1">
     <options>
         <option name="addr" value="{ip(testmachine2, testifc2)}"/>
         <option name="count" value="20"/>
         <option name="interval" value="1"/>
     </options>
 </run>
-<intr machine="testmachine2" bg_id="test"/>
+<intr host="testmachine2" bg_id="test"/>
 ```
 
 For this demonstration I decided to use an additional ping command that will create some traffic for us. The option **filter** of the PacketAssert command is set to filter only **icmp** packets and additionally we are interested in **echo request**s so we added this to the option **grep_for**.
