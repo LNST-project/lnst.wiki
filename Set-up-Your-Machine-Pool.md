@@ -66,7 +66,7 @@ These XML files contain a root **slavemachine** tag of the respective machine, u
         <param name="rpcport" value="9999"/>
     </params>
     <interfaces>
-        <eth network="A" id="1">
+        <eth label="A" id="1">
              <params>
                  <param name="hwaddr" value="52:54:00:a7:32:15"/>
              </params>
@@ -83,37 +83,37 @@ These XML files contain a root **slavemachine** tag of the respective machine, u
         <param name="hostname" value="192.168.100.1"/>
     </params>
     <interfaces>
-        <eth id="1" network="A">
+        <eth id="1" label="A">
             <params>
                 <param name="hwaddr" value="52:54:00:e4:75:16"/>
             </params>
         </eth>
 
-        <eth id="2" network="B">
+        <eth id="2" label="B">
             <params>
                 <param name="hwaddr" value="52:54:00:91:01:9c"/>
             </params>
         </eth>
 
-        <eth id="3" network="C">
+        <eth id="3" label="C">
             <params>
                 <param name="hwaddr" value="52:54:00:94:b7:32"/>
             </params>
         </eth>
 
-        <eth id="4" network="D">
+        <eth id="4" label="D">
             <params>
                 <param name="hwaddr" value="52:54:00:f3:a1:2a"/>
             </params>
         </eth>
 
-        <eth id="5" network="D">
+        <eth id="5" label="D">
             <params>
                 <param name="hwaddr" value="52:54:00:12:eb:07"/>
             </params>
         </eth>
 
-        <eth id="6" network="D">
+        <eth id="6" label="D">
             <params>
                 <param name="hwaddr" value="52:54:00:78:dd:42"/>
             </params>
@@ -126,7 +126,7 @@ These XML files contain a root **slavemachine** tag of the respective machine, u
 As you can see, there are two sections in a slavemachine config. The first section, `<params>`, contains
 information about the machine itself, e.g. IP address or hostname, and any additonal information that can describe the machine. The parameter names are completely arbitrary and you specify any information you dem usefull, the only **required** parameter is the **hostname** parameter, which will be used to connect to the slave machine.
 
-The other section contains information about physical devices that are available for testing. Each device must have a unique (with regards to the `<interfaces>` tag) ID string assigned (the `id` attribute). This is used by LNST for further reference to the device. Another important attribute is `network`, this attribute is **mandatory**. It gives the controller information about how the machines within the lab are connected to each other. It is then used to  construct the lab topology. And finally as you can see from the example you can define additional **param**eters for the interfaces. The same rules apply about arbitrary names, only now the **required** parameter is **hwaddr** that is used to look up the interface on the slave machine.
+The other section contains information about physical devices that are available for testing. Each device must have a unique (with regards to the `<interfaces>` tag) ID string assigned (the `id` attribute). This is used by LNST for further reference to the device. Another important attribute is `label`, this attribute is **mandatory**. It gives the controller information about how the machines within the lab are connected to each other (interfaces that can talk to each other have the same label). It is then used to  construct the lab topology. And finally as you can see from the example you can define additional **param**eters for the interfaces. The same rules apply about arbitrary names, only now the **required** parameter is **hwaddr** that is used to look up the interface on the slave machine.
 
 ### 1.2 Adding Directory to LNST
 When you have your pool directory set up and ready, you need to point LNST to its location. This is done
