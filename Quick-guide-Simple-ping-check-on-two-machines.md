@@ -28,49 +28,32 @@ We want to ping test machine 2 (eth1) from test machine 1 (eth1).
 
 Save the following code into file recipe.xml on controller machine.
 
-Modify: 
-
-* **hostname** inside `<params>` tag to match the IP addresses or host names of test machine 1 and test machine 2
-* **hwaddr** inside `<eth>` tag to match the MAC addresses of the "eth1" interface on test machine 1 and test machine 2 
-
 ```xml
 <lnstrecipe>
-    <machines>
-        <machine id="testmachine1">
-            <params>
-                <param name="hostname" value="192.168.1.2"/>
-            </params>
+    <network>
+        <host id="testmachine1">
             <interfaces>
-                <eth network="tnet" id="testifc1">
-                    <params>
-                        <param name="hwaddr" value="52:54:01:00:00:05"/>
-                    </params>
+                <eth label="tnet" id="testifc1">
                     <addresses>
                          <address value="192.168.200.2/24"/>
                     </addresses>
                 </eth>
             </interfaces>
-        </machine>
+        </host>
 
-        <machine id="testmachine2">
-            <params>
-                <param name="hostname" value="192.168.1.3"/>
-            </params>
+        <host id="testmachine2">
             <interfaces>
-                <eth network="tnet" id="testifc2">
-                    <params>
-                        <param name="hwaddr" value="52:54:01:00:00:06"/>
-                    </params>
+                <eth label="tnet" id="testifc2">
                     <addresses>
                         <address value="192.168.200.3/24"/>
                     </addresses>
                 </eth>
             </interfaces>
-        </machine>
-    </machines>
+        </host>
+    </network>
 
     <task>
-        <run module="IcmpPing" machine="testmachine1">
+        <run module="IcmpPing" host="testmachine1">
             <options>
                 <option name="addr" value="{ip(testmachine2,testifc2)}"/>
                 <option name="count" value="3"/>
@@ -90,7 +73,27 @@ $ systemctl start lnst-slave.service
 
 on all the slave machines. You can learn more about the LNST invocation in [LNST Invocation](LNST-Invocation).
 
-After you've made sure that lnst is running on all the slave machines you just need to run the controller. To do this you run: 
+After you've made sure that lnst is running on all the slave machines you just need to run the controller.
+For that you first need to create a pool with the two test machines that you will be using.
+1. create a new directory for the pool, e.g. ~/.lnst/pool/
+2. create two files describing the test machines, **machine1.xml** and **machine2.xml**
+3. use this xml as a template for the previous two files, **REPLACE** the **HOSTNAME** and **HWADDR* in both files with an approriate value.
+```xml
+<slavemachine>
+    <params>
+        <param name="hostname" value="HOSTNAME"/>
+    </params>
+    <interfaces>
+        <eth label="A" id="1">
+            <params>
+                <param name="hwaddr" value="HWADDR"/>
+            </params>
+        </eth>
+    </interfaces>
+</slavemachine>
+```
+
+And after you've created the pool just run the controller like this:
 
 ```bash
 $ lnst-ctl -c recipe.xml run
