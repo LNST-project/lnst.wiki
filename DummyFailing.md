@@ -11,7 +11,7 @@ The module doesn't parse any options.
 Add the following command to your command sequence.
 
 ```xml
-<run module="DummyFailing" machine="testmachine1"/>
+<run module="DummyFailing" host="testmachine1"/>
 ```
 
 ## 4. Results
