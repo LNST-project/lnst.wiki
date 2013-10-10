@@ -17,9 +17,9 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                 <table>
                     <tr>
                         <td>
-                            <a href="#machines">
+                            <a href="#network">
                                 <div>
-                                    &lt;machines&gt;
+                                    &lt;network&gt;
                                 </div>
                             </a>
                         </td>
@@ -28,9 +28,9 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                 <table>
                                     <tr>
                                         <td>
-                                            <a href="#machine">
+                                            <a href="#host">
                                                 <div>
-                                                    &lt;machine&gt;
+                                                    &lt;host&gt;
                                                 </div>
                                             </a>
                                         </td>
@@ -39,7 +39,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                 <table>
                                                     <tr>
                                                         <td>
-                                                            <a href="#params_machine">
+                                                            <a href="#params_host">
                                                                 <div>
                                                                     &lt;params&gt;
                                                                 </div>
@@ -50,7 +50,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                 <table>
                                                                     <tr>
                                                                         <td>
-                                                                            <a href="#param_machine">
+                                                                            <a href="#param_host">
                                                                                 <div>
                                                                                     &lt;param&gt;
                                                                                 </div>
@@ -275,17 +275,17 @@ LNST recipes have the following structure:
 
 ```xml
 <lnstrecipe>
-    <machines>
+    <network>
         ...
-    </machines>
+    </network>
 
     <task>
-    <task>
+    </task>
     ...
 </lnstrecipe>
 ```
 
-You need to provide information about the _machines_ required for the test. All these information are listed under the `<machines>` tag. After that you can specify one or more _tasks_ to be executed.
+You need to provide information about the _machines_ required for the test. All these information are listed under the `<network>` tag, since the machines create a network environment. After that you can specify one or more _tasks_ to be executed.
 Each task is enclosed in a `<task>` tag. Think of tasks as **test cases**.
 
 <table>
@@ -293,41 +293,41 @@ Each task is enclosed in a `<task>` tag. Think of tasks as **test cases**.
   <tr><td colspan=3>Root element required in every valid LNST recipe.</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td><td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
-  <tr><td rowspan=2><strong>Children:</strong></td><td>Required:<td><a href="#machines"><code>&lt;machines&gt;</code></a><br><a href="#task"><code>&lt;task&gt;</code></a></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td><td>Required:<td><a href="#network"><code>&lt;network&gt;</code></a><br><a href="#task"><code>&lt;task&gt;</code></a></td></tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
 </table>
 
-## 2. Machines
-There must be exactly one `<machines>` tag provided in every valid LNST recipe. The tag contains an enumeration of machine details (in the form of `<machine>` tags) required to perform the test.
+## 2. Network
+There must be exactly one `<network>` tag provided in every valid LNST recipe. The tag contains an enumeration of machine details (in the form of `<host>` tags) required to perform the test.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;machines&gt;</code><a id="machines"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;network&gt;</code><a id="network"></a></div></tr>
   <tr><td colspan=3>Contains a list of machines required to perform the test. 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
 
   <tr><td rowspan=2><strong>Children:</strong></td>
-      <td>Required:<td><a href='#machine'><code>&lt;machine&gt;</code></a>
+      <td>Required:<td><a href='#host'><code>&lt;host&gt;</code></a>
   </tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
 </table>
 
 ##### Example 
 ```xml
-<machines>
-    <machine id="1">...</machine>
-    <machine id="peanut">...</machine>
+<network>
+    <host id="1">...</host>
+    <host id="peanut">...</host>
     ...
-</machines>
+</network>
 ```
 
-### 2.2 Machine tag
+### 2.2 Host tag
 
-Each machine tag can contains two sections, parameters within the `<params>` tag and enumeration of the its interfaces (`<interfaces>` tag). The former is optional, the latter mandatory. You can request a number of parameters for the machine to have, such as a type and version of the operating system, even some hardware details.
+Each host tag can contains two sections, parameters within the `<params>` tag and enumeration of the its interfaces (`<interfaces>` tag). The former is optional, the latter mandatory. You can request a number of parameters for the machine to have, such as a type and version of the operating system, even some hardware details.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;machine&gt;</code><a id="machine"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;host&gt;</code><a id="host"></a></div></tr>
   <tr><td colspan=3>Specification of a machine that is required to perform the test. 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td> [<u>string</u>] <strong>id</strong>: An unique identifier of the machine
@@ -343,20 +343,20 @@ Each machine tag can contains two sections, parameters within the `<params>` tag
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_machine"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_host"></a></div></tr>
   <tr><td colspan=3>The parameters of a machine.
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:
-      <td><a href='#param_machine'><code>&lt;param&gt;</code></a>
+      <td><a href='#param_host'><code>&lt;param&gt;</code></a>
   </tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_machine"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_host"></a></div></tr>
   <tr><td colspan=3>A single parameter of a machine. 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -373,13 +373,13 @@ Each machine tag can contains two sections, parameters within the `<params>` tag
 ##### Example 
 
 ```xml
-<machine id="peanut">
+<host id="peanut">
     <params>
         <param name="os" value="rhel6.2"/>
         <param name="type" value="server"/>
     </params>
     <interfaces>...</interfaces>
-</machine>
+</host>
 ```
 
 ### 2.3 Interfaces
@@ -411,7 +411,7 @@ The second (and far more complicated) part of machine specification is the **net
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
       <td>[<u>string</u>] <strong>id</strong>: unique identifier of the interface <br>
-      [<u>string</u>] <strong>network</strong>: the network segment this network device is connected to; <strong>Note</strong>: required for <code>&lt;eth&gt;</code> only
+      [<u>string</u>] <strong>label</strong>: an interface label indicating which interfaces can talk to each other; <strong>Note</strong>: applicable to <code>&lt;eth&gt;</code> only
   <tr><td>Optional:<td><i>None</i></td></tr>
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
@@ -562,18 +562,18 @@ We will have a closer look at the configuration of different interface types in 
 
 #### 2.4.1 Simple Ethernet Interface
 
-When setting up a plain Ethernet interface you need to specify it with the `<eth>` tag and set it's attributes **id** and **network**. The **network** attribute tells LNST to which network segment is this interface connected to. You also need to configure an address using the **addresses** tag. See the example below:
+When setting up a plain Ethernet interface you need to specify it with the `<eth>` tag and set it's attributes **id** and **label**. The **label** attribute tells LNST which interfaces can talk to each other. You also need to configure an address using the **addresses** tag. See the example below:
 
 ##### Example 
 
 ```xml
 <interfaces>
-    <eth id="testiface" network="net1">
+    <eth id="testiface" label="net1">
         <addresses>
             <address value="192.168.100.226/24"/>
         </addresses>
     </eth>
-    <eth id="2" network="net1">
+    <eth id="2" label="net1">
         <addresses>
             <address value="192.168.100.240/24"/>
         </addresses>
@@ -588,8 +588,8 @@ When setting up a plain Ethernet interface you need to specify it with the `<eth
 The configuration of a bond is a little more tricky. Firstly, you need to have at least two ethernet interfaces which will be part of the bond.
 
 ```xml
-<eth id="test_if1" network="net1"/>
-<eth id="test_if2" network="net2"/>
+<eth id="test_if1" label="net1"/>
+<eth id="test_if2" label="net2"/>
 ```
 
 After that, it is necessary to create a new interface of type **bond**. Then you will need to specify the slave interfaces that will be part of the bond:
@@ -619,10 +619,10 @@ In our example we will set only the bonding mode (0 or round-robin) and miimon l
 Let's summarize all snippets sketched above into one bond interface configuration:
 
 ```xml
-<machine id="testmachine1">
+<host id="testmachine1">
     <interfaces>
-        <eth id="test_if1" network="net1"/>
-        <eth id="test_if2" network="net1"/>
+        <eth id="test_if1" label="net1"/>
+        <eth id="test_if2" label="net1"/>
         <bond id="test_bond">
             <slaves>
                 <slave id="test_if1"/>
@@ -637,7 +637,7 @@ Let's summarize all snippets sketched above into one bond interface configuratio
             </addresses>
         </bond>
     </interfaces>
-</machine>
+</host>
 ```
 
 #### 2.4.3 Vlan
@@ -647,7 +647,7 @@ Let's summarize all snippets sketched above into one bond interface configuratio
 First you need to initialize the interface which will be used to configure the VLAN:
 
 ```xml
-<eth id="test_if1" network="net1"/>
+<eth id="test_if1" label="net1"/>
 ```
 
 The interface is "enslaved" under the newly created VLAN interface using the [`<slaves>`](#slaves) tag:
@@ -672,9 +672,9 @@ The only supported option for VLANs is **vlan_tci**. It can be configured as fol
 Let's summarize all snippets sketched above into one VLAN interface configuration:
 
 ```xml
-<machine id="testmachine1">
+<host id="testmachine1">
     <interfaces>
-        <eth id="1" network="net1"/>
+        <eth id="1" label="net1"/>
         <vlan id="testifc1"/>
             <options>
                 <option name="vlan_tci" value="10"/>
@@ -687,7 +687,7 @@ Let's summarize all snippets sketched above into one VLAN interface configuratio
             </addresses>
         </vlan>
     </interfaces>
-</machine>
+</host>
 ```
 
 #### 2.4.4 MAC-VLAN
@@ -697,7 +697,7 @@ Let's summarize all snippets sketched above into one VLAN interface configuratio
 First you need to initialize the underlying interface which will be used to configure the MAC-VLAN:
 
 ```xml
-<eth id="test_if1" network="net1"/>
+<eth id="test_if1" label="net1"/>
 ```
 
 The interface is "enslaved" under the newly created MAC-VLAN interface using the [`<slaves>`](slaves) tag:
@@ -723,9 +723,9 @@ If you want to have custom MAC address assigned to the macvlan device you need t
 Let's summarize all snippets sketched above into one macvlan interface configuration:
 
 ```xml
-<machine id="testmachine1">
+<host id="testmachine1">
     <interfaces>
-        <eth id="1" network="net1"/>
+        <eth id="1" label="net1"/>
         <macvlan id="testifc1"/>
             <slaves>
                 <slave id="1">
@@ -739,7 +739,7 @@ Let's summarize all snippets sketched above into one macvlan interface configura
             </addresses>
         </macvlan>
     </interfaces>
-</machine>
+</host>
 ```
 
 #### 2.4.5 Team
@@ -749,9 +749,9 @@ Let's summarize all snippets sketched above into one macvlan interface configura
 First you need to initialize the interfaces which will be used to configure the team:
 
 ```xml
-<eth id="1" network="net1"/>
-<eth id="2" network="net1"/>
-<eth id="3" network="net1"/>
+<eth id="1" label="net1"/>
+<eth id="2" label="net1"/>
+<eth id="3" label="net1"/>
 ```
 
 The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
@@ -784,30 +784,32 @@ You can put a JSON (JavaScript Object Notation) configuration for the team devic
 Let's summarize all snippets sketched above into one team interface configuration:
 
 ```xml
-<interfaces>
-    <eth id="1" network="net1"/>
-    <eth id="2" network="net1"/>
-    <eth id="3" network="net1"/>
-    <team id="testiface">
-        <options>
-            <option name="teamd_config">
-                {
-                    "hwaddr": "00:11:22:33:44:55",
-                    "runner": {"name": "roundrobin"}
-                }
-            </option>
-        </options>
-        <slaves>
-            <slave id="1"/>
-            <slave id="2"/>
-            <slave id="3"/>
-        </slaves>
-        <addresses>
-             <address value="{$testip}"/>
-             <address value="{$testip6}"/>
-        </addresses>
-    </team>
-</interfaces>
+<host id="testmachine1">
+    <interfaces>
+        <eth id="1" label="net1"/>
+        <eth id="2" label="net1"/>
+        <eth id="3" label="net1"/>
+        <team id="testiface">
+            <options>
+                <option name="teamd_config">
+                    {
+                        "hwaddr": "00:11:22:33:44:55",
+                        "runner": {"name": "roundrobin"}
+                    }
+                </option>
+            </options>
+            <slaves>
+                <slave id="1"/>
+                <slave id="2"/>
+                <slave id="3"/>
+            </slaves>
+            <addresses>
+                 <address value="{$testip}"/>
+                 <address value="{$testip6}"/>
+            </addresses>
+        </team>
+    </interfaces>
+</host>
 ```
 
 #### 2.4.6 Bridge
@@ -817,8 +819,8 @@ Let's summarize all snippets sketched above into one team interface configuratio
 First you need to initialize the interfaces which will be used to configure the bridge:
 
 ```xml
-<eth id="1" network="net1"/>
-<eth id="2" network="net2"/>
+<eth id="1" label="net1"/>
+<eth id="2" label="net2"/>
 ```
 
 The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
@@ -827,7 +829,6 @@ The interfaces are "enslaved" under the newly created team interface using the [
 <slaves>
     <slave id="1"/>
     <slave id="2"/>
-    <slave id="3"/>
 </slaves>
 ```
 
@@ -838,24 +839,26 @@ In case of the bridge the addresses are configured directly on the interfaces.
 ##### Bridge Example 
 
 ```xml
-<interfaces>
-    <eth id="1" network="net1">
-        <addresses>
-             <address value="192.168.1.101"/>
-        </addresses>
-    </eth>
-    <eth id="2" network="net2">
-        <addresses>
-             <address value="192.168.1.102"/>
-        </addresses>
-    </eth>
-    <bridge id="lnstbr">
-        <slaves>
-            <slave id="1"/>
-            <slave id="2"/>
-        </slaves>
-    </bridge>
-</interfaces>
+<host id="testmachine1">
+    <interfaces>
+        <eth id="1" label="net1">
+            <addresses>
+                 <address value="192.168.1.101"/>
+            </addresses>
+        </eth>
+        <eth id="2" label="net2">
+            <addresses>
+                 <address value="192.168.1.102"/>
+            </addresses>
+        </eth>
+        <bridge id="lnstbr">
+            <slaves>
+                <slave id="1"/>
+                <slave id="2"/>
+            </slaves>
+        </bridge>
+    </interfaces>
+</host>
 ```
 
 ## 3. Task
@@ -888,8 +891,8 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 ```xml
 
 <task>
-    <run command="sleep 5" machine="1"/>
-    <run module="IcmpPing" machine="1" timeout="30">
+    <run command="sleep 5" host="1"/>
+    <run module="IcmpPing" host="1" timeout="30">
         <options>
             <option name="addr" value="{ip(2,1)}"/>
             <option name="count" value="40"/>
@@ -897,7 +900,7 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
             <option name="limit_rate" value="95"/>
         </options>
     </run>
-    <run module="IcmpPing" machine="1" bg_id="1">
+    <run module="IcmpPing" host="1" bg_id="1">
         <options>
             <option name="addr" value="{ip(2,1)}"/>
             <option name="count" value="40"/>
@@ -906,7 +909,7 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
         </options>
     </run>
     <ctl_wait seconds="5"/>
-    <intr machine="1" bg_id="1"/>
+    <intr host="1" bg_id="1"/>
 </task>
 ```
 
@@ -916,9 +919,9 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 <a id="#run"/>
 Run element provides three types of running a code depending on specified attributes.
 
-You can execute shell commands on slave machines directly from the recipe. Needless to say, this type of command is intended to be used sporadically for short commands (such as a bash script or third party tool execution). Please do not write programs or scripts using this type of command. Also, if you need to configure a system property using **/proc** or **/sys**, please use [`<config>`](#config) instead. It will take care of the clean-up at the end of the recipe. It is a good idea to set a timeout, because the command could hang.
+You can execute shell commands on slave machines directly from the recipe. Needless to say, this type of command is intended to be used sporadically for short commands (such as a bash script or third party tool execution). Please do not write programs or scripts using this type of command. Also, if you need to configure a system property using **/proc** or **/sys**, please use [`<config>`](#config) instead. It will take care of the clean-up at the end of the recipe. It is a good idea to set a timeout, because the command could hang, currently the default timeout is 60 seconds.
 
-This tag also provides ability to run test modules of LNST. Some modules, such as [IcmpPing](TestICMPPing), [Iperf](TestIperf), or [Multicast](TestMulticast) are directly a part of LNST distribution, but you can [add more of your custom](Creating-Your-Own-Test-Module) or any other [third-party modules](Using-Third-party-Test-Tools-with-LNST) as well. Each module can accept a different set of options through the [`<options>`](#test_options) tag. Please refer to the documentation of the respective module for more information. It is also a good idea to provide a **timeout**, because there could be a bug in the module. See the example of **IcmpPing** below, other test modules are documented [here](Test-Modules):
+This tag also provides ability to run test modules of LNST. Some modules, such as [IcmpPing](ICMPPing), [Iperf](Iperf), or [Multicast](Multicast) are directly a part of LNST distribution, but you can [add more of your custom](Creating-Your-Own-Test-Module) or any other [third-party modules](Using-Third-party-Test-Tools-with-LNST) as well. Each module can accept a different set of options through the [`<options>`](#test_options) tag. Please refer to the documentation of the respective module for more information. It is also a good idea to provide a **timeout**, because there could be a bug in the module. See the example of **IcmpPing** below, other test modules are documented [here](Test-Modules):
 
 
 <table>
@@ -926,7 +929,7 @@ This tag also provides ability to run test modules of LNST. Some modules, such a
   <tr><td colspan=3>Run command,test module or 3rd party tool
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
-      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
+      <td> [<u>string</u>] <strong>host</strong>: machine to run this command on<br>
            one of following:<br>
            [<u>string</u>] <strong>module</strong>: specifies an LNST test module to run<br>
            [<u>string</u>] <strong>command</strong>: specifies an command to run on command line
@@ -977,13 +980,13 @@ This tag also provides ability to run test modules of LNST. Some modules, such a
 
 ```xml
 
-<run command="tcpdump -i {devname(2, 1)}" machine="1" timeout="30"/>
+<run command="tcpdump -i {devname(2, 1)}" host="1" timeout="30"/>
 ```
 
 ##### LNST test example
 ```xml
 
-<run module="IcmpPing" machine="1" timeout="30">
+<run module="IcmpPing" host="1" timeout="30">
     <options>
         <option name="addr" value="{ip(2,1)}"/>
         <option name="count" value="40"/>
@@ -999,7 +1002,7 @@ If you have any [third-party tools](Using-Third-party-Test-Tools-with-LNST) set 
 
 ```xml
 
-<run from="multicast" command="./igmp_query -a 192.168.1.101" machine="1" timeout="30"/>
+<run from="multicast" command="./igmp_query -a 192.168.1.101" host="1" timeout="30"/>
 ```
 
 
@@ -1011,7 +1014,7 @@ Commands execute in sequential order from the controller's perspective, unless y
   <tr><td colspan=3>Terminate or wait for a command running on background
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
-      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
+      <td> [<u>string</u>] <strong>host</strong>: machine to run this command on<br>
            one of following:<br>
            [<u>string</u>] <strong>bg_id</strong>: specifies an id of the command running on background
   <tr><td>Optional:<td><i>None</i></td></tr>
@@ -1027,14 +1030,14 @@ Using kill to terminate the command will end its life with **SIGKILL**. In the f
 
 ```xml
 
-<run module="IcmpPing" machine="1" bg_id="ping_cmd">
+<run module="IcmpPing" host="1" bg_id="ping_cmd">
     <options>
         <option name="addr" value="{ip(2,1)}"/>
         <option name="count" value="40"/>
     </options>
 </run>
 <ctl_wait seconds="5"/>
-<kill machine="1" bg_id="ping_cmd"/>
+<kill host="1" bg_id="ping_cmd"/>
 ```
 
 #### 4.2.2 intr
@@ -1042,7 +1045,7 @@ Using kill to terminate the command will end its life with **SIGKILL**. In the f
 Interrupt is very similar to kill. But it will send **SIGINT** instead. This can be useful if your test module to does some evaluation of its run when it's terminated, e.g. collecting statistics.
 
 ```xml
-<intr machine="1" bg_id="ping_cmd"/>
+<intr host="1" bg_id="ping_cmd"/>
 ```
 
 #### 4.2.3 wait
@@ -1050,7 +1053,7 @@ Interrupt is very similar to kill. But it will send **SIGINT** instead. This can
 Wait will not signal the background process, but instead it will wait for it to terminate.
 
 ```xml
-<wait machine="1" bg_id="ping_cmd"/>
+<wait host="1" bg_id="ping_cmd"/>
 ```
 
 ### 4.3 ctl_wait
@@ -1087,7 +1090,7 @@ System config is the native way for making changes in system configuration throu
   <tr><td colspan=3>Sets and restores system configuration variables in /proc filesystem
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
-      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
+      <td> [<u>string</u>] <strong>host</strong>: machine to run this command on<br>
            [<u>string</u>] <strong>option</strong>: specifies a path to variable in /proc fs<br>
            [<u>string</u>] <strong>value</strong>: specifies a value to set for the variable set in option attribute
   <tr><td>Optional:<td> [<u>string</u>] <strong>persistent</strong>: if set to true variable's value will not be restored after the task is finished
@@ -1132,9 +1135,9 @@ System config is the native way for making changes in system configuration throu
 
 ```xml
 
-<config machine="1" option="/proc/sys/net/ipv4/igmp_max_memberships" value="5" persistent="true"/>
+<config host="1" option="/proc/sys/net/ipv4/igmp_max_memberships" value="5" persistent="true"/>
 
-<config machine="1">
+<config host="1">
     <options>
         <option name="/proc/sys/net/ipv4/igmp_max_memberships" value="5"/>
         <option name="/proc/sys/net/ipv4/conf/{devname(2,1)}/force_igmp_version" value="2"/>
@@ -1168,7 +1171,7 @@ The alias name is limited to characters in regexp `[a-zA-Z0-9_]`.
 After you define your aliases, you will be able to reference them using the following notation: ` {$alias_name} `. See the example bellow:
 ```xml
 
-<run module="Multicast" bg_id="1" machine="1" timeout="30">
+<run module="Multicast" bg_id="1" host="1" timeout="30">
     <options>
         <option name="setup" value="send_simple"/>
         <option name="address" value="{$multicast_group}"/>
@@ -1186,25 +1189,25 @@ Alias definition's area of effect is within the tag it was defined in and in all
 Template functions are conceptually quite similar to aliases, but instead of an assigned value, they represent an action that will be executed when the recipe is parsed. They can be used the same way as aliases - inside of curly braces. Currently, there are three template functions available in LNST:
 
 <a id="#ip"/>
-#### 5.2.1 `ip`(`machine_id`, `interface_id` _[, address_id]_)
+#### 5.2.1 `ip(host_id, interface_id [, address_id])`
 
 Returns an IP address for a specific machine and interface. Third argument is optional and can be used when there are multiple IP addresses associated with a single interface.
 
 <a id="#hwaddr"/>
-#### 5.2.3 `hwaddr`(`machine_id, `interface_id`)
+#### 5.2.3 `hwaddr(host_id, interface_id)`
 
 Returns hardware address of specified interface.
 
 <a id="#devname"/>
-#### 5.2.2 `devname`(`machine_id`, `interface_id`)
+#### 5.2.2 `devname(host_id, interface_id)`
 
 Returns the device name of a specified interface.
 
 All three above mentioned functions can be used for retrieving information from machine configs, therefore calling them is only valid within a task. See the following example on how this template can be used:
 
 ```xml
-<config option="/proc/sys/net/ipv4/conf/{devname(1,1)}/forwarding" value="1" machine="1" />
-<run module="test" value="Multicast" machine="1" timeout="30">
+<config option="/proc/sys/net/ipv4/conf/{devname(1,1)}/forwarding" value="1" host="1" />
+<run module="test" value="Multicast" host="1" timeout="30">
     <options>
         <option name="setup" value="max_groups" />
         <option name="interface" value="{ip(1,1)}" />
@@ -1220,21 +1223,24 @@ LNST also offers a possibility of splitting the recipe into several files. This 
 
 ```xml
 <lnstrecipe xmlns:xi="http://www.w3.org/2003/XInclude">
-    <machines>
+    <network>
         <xi:include href="machine_configs/peanut.xml"/>
-    </machines>
+    </network>
+    <task>
+       ...
+    </task>
 </lnstrecipe>
 ```
 
 Example ( **peanut.xml** ):
 
 ```xml
-<machine id="1" xmlns:xi="http://www.w3.org/2003/XInclude">
+<host id="1" xmlns:xi="http://www.w3.org/2003/XInclude">
     <params>
         <param name="os" value="rhel6.2"/>
     </params>
     <xi:include href="machine_configs/interfaces1.xml"/>
-</machine>
+</host>
 ```
 
 Note that parts of the included machine config are again external.
