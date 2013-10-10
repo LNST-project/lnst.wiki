@@ -1,11 +1,11 @@
 If you have set up your topology and configured all the slave machines, you can finally proceed to running tests. This document will describe the process of designing a test recipe. It is a practically oriented text with a lot of examples; however it will not provide you with a full manual to the recipe XML format employed by LNST. If you seek the complete format specs, please refer to the [Recipe XML Reference](Recipe-XML-Format).
 
-The process of recipe design in LNST breaks down into two parts: deciding what **environment** will the test require and what **actions** will be necessary in order to perform it. In fact, LNST recipes reflect this directly in their structure. Each recipe has two sections represented by two tags. The `<machines>` tag contains configuration of the machines (i.e. the test environment) and one or more `<task>` tags that contains the test cases (i.e. the actions performed during the test). Both of them are discussed in the following sections:
+The process of recipe design in LNST breaks down into two parts: deciding what **environment** will the test require and what **actions** will be necessary in order to perform it. In fact, LNST recipes reflect this directly in their structure. Each recipe has two sections represented by two tags. The `<network>` tag contains the description of the test environment (network topology and configuration of the machines) and one or more `<task>` tags that contains the test cases (i.e. the actions performed during the test). Both of them are discussed in the following sections:
 
 ```xml
 
 <lnstrecipe>
-    <machines/>
+    <network/>
 
     <task/>
     <task/>
@@ -15,7 +15,7 @@ The process of recipe design in LNST breaks down into two parts: deciding what *
 
 We will be designing a simple example recipe in this guide to showcase the discussed proposals. It will be just a ping test between two machines, but at this point, it would be counterproductive to deal with too much complexity.
 
-## 1. Specify the Test Environment (Machines)
+## 1. Specify the Test Environment (Hosts)
 The very first thing for you to decide is what machines will your test require? What will the topology look like? Do you have any requirements for the hardware used? Do you want to run your test on a specific operating system? All these requirements go to the first section of the recipe.
 
 The requirements for the example test are the following:
@@ -26,24 +26,24 @@ The requirements for the example test are the following:
 
 These are pretty standard test requirements. There are no hardware limitations, because ping works on almost anything (these days, you could ping a fridge if you wanted to). There is, however, a requirement on the operating system, because we want to test the networking stack of Fedora 18. We (sort of arbitrarily) defined an acceptable packet loss of 10% just to showcase various capabilities of LNST. Finally, the test execution time should not exceed 30 seconds. If the tests were run unattended in a batch, we want to prevent any infinite loops and waits.
 
-The test environment for each recipe is specified by an enumeration of machines that participate in the test within the `<machines>` tag. Each machine has its unique `id` that is used for later reference to it. The tag must contain two children, the `<params>` defining the requirements for the machine and `<interfaces>` defining the required interfaces and their configuration:
+The test environment for each recipe is specified by an enumeration of hosts that participate in the test within the `<network>` tag. Each host has its unique `id` that is used for later reference to it. The tag must contain two children, the `<params>` defining the requirements for the host and `<interfaces>` defining the required interfaces and their configuration:
 
 ```xml
 
-<machines>
-    <machine id="sender">
+<network>
+    <host id="sender">
         <params/>
         <interfaces/>
-    </machine>
-    <machine id="receiver">
+    </host>
+    <host id="receiver">
         <params/>
         <interfaces/>
-    </machine>
-</machines>
+    </host>
+</network>
 ```
 
-### 1.1 Machine Requirements
-Now when we are clear on the requirements, we can proceed to write them down in the language of LNST, which is XML. We will need exactly two machines to ping from one to another. Both of the machines must be connected to one network segment so they can reach one another. All this is specified within the `<machine>` tag. Machine requirements are specified by the `<params>` and `<interfaces>` tags and can be expressed as follows:
+### 1.1 Host Requirements
+Now when we are clear on the requirements, we can proceed to write them down in the language of LNST, which is XML. We will need exactly two hosts to ping from one to another. Both of the hosts must be connected to one network segment so they can reach one another. All this is specified within the `<host>` tag. Host requirements are specified by the `<params>` and `<interfaces>` tags and can be expressed as follows:
 
 ```xml
 
@@ -55,13 +55,13 @@ Now when we are clear on the requirements, we can proceed to write them down in 
 </params>
 
 <interfaces>
-    <eth id="nic-1" network="test-seg">
+    <eth id="nic-1" label="test-seg">
         <addresses>
             <address value="192.168.100.215/24"/>
         </addresses>
     </eth>
 <!-- include following lines when specific NIC is needed
-    <eth id="nic-2" network="test-seg">
+    <eth id="nic-2" label="test-seg">
         <params>
             <param name="hwaddr" value="00:de:ad:00:be:af"/>
         </params>
@@ -73,11 +73,11 @@ Now when we are clear on the requirements, we can proceed to write them down in 
 </interfaces>
 ```
 
-The first element, the `<params>` tag, is the place to specify any requirements that are tied to the machine. This might include **operating system** properties, any **hardware** requirements, or even a specific **hostname** --- in case the test requires only a unique machine to run. 
+The first element, the `<params>` tag, is the place to specify any requirements that are tied to the host. This might include **operating system** properties, any **hardware** requirements, or even a specific **hostname** --- in case the test requires only a unique machine to run. 
 
 The second part of the requirements is focused on network interfaces. The `<interfaces>` tag enumerates the network interfaces with their required properties and configuration. In this case we need only one ethernet interface - tag `<eth>`. It is possible to setup soft devices like bonding and vlans here but we will keep it simple in this guide and you can learn about it more in [Quick Guides](Quick-guides). 
 
-The most important property of the ethernet interface type is the **network** attribute, which specifies the network segment this interface must be connected to. In our test, we will need to specify the same network segment to both sides of the ping test to make sure the interfaces can reach one another. Every interface in the list must have an **id** attribute (unique within the machine's scope) that will be used later on in the task to retrieve various information about the interface. In addition, if a unique interface is required for the test, you can add a **hwaddr** parameter to identify an interface by its MAC address.
+The most important property of the ethernet interface type is the **label** attribute, which specifies that interfaces with the same **label** can talk to each other. In our test, we will need to specify the same label to both sides of the ping test to make sure the interfaces can reach one another. Every interface in the list must have an **id** attribute (unique within the machine's scope) that will be used later on in the task to retrieve various information about the interface. In addition, if a unique interface is required for the test, you can add a **hwaddr** parameter to identify an interface by its MAC address.
 
 All network configuration is done within the respective interface tag, in our case within the `<eth>` tag. In this specific case, the configuration will be simple as it is simple IP address assignment, but LNST offers a wide range of configuration options for other types of devices. For the full list of supported configuration options, please refer to the advanced [Recipe XML Reference](Recipe-XML-Format).
 
@@ -89,32 +89,32 @@ We can now put together the requirements with the configuration and finalize the
 
 ```xml
 
-<machines>
-    <machine id="sender">
+<network>
+    <host id="sender">
         <params>
             <param name="os" value="Fedora18"/>
         </params>
         <interfaces>
-            <eth id="nic-1" network="test-seg">
+            <eth id="nic-1" label=test-seg">
                 <addresses>
                     <address value="192.168.100.215/24"/>
                 </addresses>
             </eth>
         </interfaces>
-    </machine>
-    <machine id="receiver">
+    </host>
+    <host id="receiver">
         <params>
             <param name="os" value="Fedora18"/>
         </params>
         <interfaces>
-            <eth id="nic-1" network="test-seg">
+            <eth id="nic-1" label="test-seg">
                 <addresses>
                     <address value="192.168.100.216/24"/>
                 </addresses>
             </eth>
         </interfaces>
-    </machine>
-</machines>
+    </host>
+</network>
 ```
 
 ## 2. Create a Test Case (Task)
@@ -126,7 +126,7 @@ As mentioned above, a test case in LNST is represented by the `<task>` tag and c
 These are:
 * `<run>`
 * `<config>`
-* `<ctl_wait>` a special command for the controller to wait before running the rest of the task, it is always run on the controller so you cannot use the **machine** attribute with it
+* `<ctl_wait>` a special command for the controller to wait before running the rest of the task, it is always run on the controller so you cannot use the **host** attribute with it
 * `<wait>` to wait for completion of a command running in background
 * `<intr>` to interrupt (SIGINT) commands running in background
 * `<kill>` to kill (SIGKILL) commands running in back
@@ -138,13 +138,13 @@ For our example we will not be needing all of these; complete documentation on w
   * echo 1 > /proc/net/ipv4/ip_forwarding
 * executing existing test module from the LNST test library
 
-Since we are writing a simple ping test we will be using the test module Test**IcmpPing**.py. You can pass arguments to a test using the <option>` tags. Test module commands usually accept a number of options as can be seen in the following example. All the test modules distributed with LNST are documented on pages under [Test Modules](Test-Modules). For further information on this test module visit the page [TestIcmpPing](TestICMPPing). You can also create your own test module, visit the page [Creating Your Own Test Modules](Creating-Your-Own-Test-Modules).
+Since we are writing a simple ping test we will be using the test module **IcmpPing**.py. You can pass arguments to a test using the <option>` tags. Test module commands usually accept a number of options as can be seen in the following example. All the test modules distributed with LNST are documented on pages under [Test Modules](Test-Modules). For further information on this test module visit the page [IcmpPing](ICMPPing). You can also create your own test module, visit the page [Creating Your Own Test Modules](Creating-Your-Own-Test-Modules).
 
 Task for our ping test:
 ```xml
 <task>
-  <run command="sleep 4" machine="receiver"/>
-  <run module="IcmpPing" machine="sender" timeout="30">
+  <run command="sleep 4" host="receiver"/>
+  <run module="IcmpPing" host="sender" timeout="30">
     <options>
       <option name="addr" value="{ip(receiver, nic-1)}"/>
       <option name="count" value="40"/>
@@ -157,47 +157,47 @@ Task for our ping test:
 
 There are two commands in this example:
 
-The **machine** attribute defines on which of the test machines the command should be run. It's value matches one of the machine `id`'s defined in `<machine>` tag in the recipe. So the first one would execute the command "sleep" on test machine **reciever**.
+The **host** attribute defines on which of the hosts the command should be run. It's value matches one of the host `id`'s defined in `<host>` tag in the recipe. So the first one would execute the command "sleep" on host **reciever**.
 
-The second command would start the **IcmpPing** test from the LNST test library on the test machine **sender**. In this command we can also see the use of a template function [ip(receiver, nic-1)](Recipe-XML-Format#ip) which will return the IP address associated with the network interface **nic-1** on the machine **receiver**.
+The second command would start the **IcmpPing** test from the LNST test library on the host **sender**. In this command we can also see the use of a template function [ip(receiver, nic-1)](Recipe-XML-Format#ip) which will return the IP address associated with the network interface **nic-1** on the host **receiver**.
 
 ## 3. Completing the recipe
 
-The complete recipe contains both the environment specification and the task wrapped inside a `<lnstrecipe>` tag. Additionally you can use several tasks in a recipe if they all require the same environment specification. All of these tasks will be then performed independently with LNST doing a clean-up of the machines to the original state after each task. A complete recipe that performs our ping test would therefore look something like this:
+The complete recipe contains both the environment specification and the task wrapped inside a `<lnstrecipe>` tag. Additionally you can use several tasks in a recipe if they all require the same environment specification. All of these tasks will be then performed independently with LNST doing a clean-up of the hosts to the original state after each task. A complete recipe that performs our ping test would therefore look something like this:
 
 ```xml
 <lnstrecipe>
 
-    <machines>
-        <machine id="sender">
+    <network>
+        <host id="sender">
             <params>
                 <param name="os" value="Fedora18"/>
             </params>
             <interfaces>
-                <eth id="nic-1" network="test-seg">
+                <eth id="nic-1" label="test-seg">
                     <addresses>
                         <address value="192.168.100.215/24"/>
                     </addresses>
                 </eth>
             </interfaces>
-        </machine>
-        <machine id="receiver">
+        </host>
+        <host id="receiver">
             <params>
                 <param name="os" value="Fedora18"/>
             </params>
             <interfaces>
-                <eth id="nic-1" network="test-seg">
+                <eth id="nic-1" label="test-seg">
                     <addresses>
                         <address value="192.168.100.216/24"/>
                     </addresses>
                 </eth>
             </interfaces>
-        </machine>
-    </machines>
+        </host>
+    </network>
 
     <task>
-        <run command="sleep 4" machine="receiver"/>
-        <run module="IcmpPing" machine="sender" timeout="30">
+        <run command="sleep 4" host="receiver"/>
+        <run module="IcmpPing" host="sender" timeout="30">
 
             <options>
                 <option name="addr" value="{ip(receiver, nic-1)}"/>
