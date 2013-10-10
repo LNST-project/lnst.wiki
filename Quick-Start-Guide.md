@@ -60,7 +60,7 @@ Inside it create two files **slave1.xml** and **slave2.xml** with these contents
         <param name="hostname" value="HOSTNAME"/>
     </params>
     <interfaces>
-        <eth network="A" id="1">
+        <eth label="A" id="1">
             <params>
                 <param name="hwaddr" value="HWADDR"/>
             </params>
@@ -79,32 +79,32 @@ Now all that you need to run a test with LNST is a recipe. An LNST recipe is an 
 
 ```xml
 <lnstrecipe>
-  <machines>
-    <machine id="slave1">
+  <network>
+    <host id="slave1">
         <params/>
         <interfaces>
-            <eth id="testifc1" network="A">
+            <eth id="testifc1" label="A">
                 <addresses>
                     <address value="192.168.200.2/24"/>
                 </addresses>
             </eth>
         </interfaces>
-    </machine>
+    </host>
 
-    <machine id="slave2">
+    <host id="slave2">
         <params/>
         <interfaces>
-            <eth id="testifc2" network="A">
+            <eth id="testifc2" label="A">
                 <addresses>
                     <address value="192.168.200.3/24"/>
                 </addresses>
             </eth>
         </interfaces>
-    </machine>
-  </machines>
+    </host>
+  </network>
 
   <task>
-    <run module="IcmpPing" machine="slave1">
+    <run module="IcmpPing" host="slave1">
       <options>
         <option name="addr" value="{ip(slave2,testifc2)}"/>
         <option name="count" value="10"/>
