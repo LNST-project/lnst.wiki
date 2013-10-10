@@ -19,20 +19,20 @@ This test module accepts the following options. They will be used to create a ru
 This test module serves for gathering diagnostic information, therefore it must be run on the background. Other than that usage is very basic, as can be seen in the following recipe snippet. I am also using the **IcmpPing** test module to create some artificial traffic that our **PktCounter** can detect.
 
 ```xml
-<run module="PktCounter" machine="testmachine2" bg_id="test">
+<run module="PktCounter" host="testmachine2" bg_id="test">
     <options>
         <option name="input_netdev_name" value="{devname(testmachine2, testifc2)}"/>
         <option name="proto" value="icmp"/>
     </options>
 </run>
-<run module="IcmpPing" machine_id="testmachine1">
+<run module="IcmpPing" host="testmachine1">
     <options>
         <option name="addr" value="{ip(testmachine2, testifc2)}"/>
         <option name="count" value="20"/>
         <option name="interval" value="0"/>
     </options>
 </run>
-<intr machine="testmachine2" bg_id="test"/>
+<intr host="testmachine2" bg_id="test"/>
 ```
 
 ## 4. Results
