@@ -31,14 +31,14 @@ It is also important to add that the option **max_before_softirq 5000** is passe
 The packet generation runs until the packet counter is non-zero or it receives an interrupt signal. The command can therefore be run both in the foreground and in the background. In the following commands I'm capturing the generated packets on the receiving machine with the command **PacketAssert** that uses **tcpdump**.
 
 ```xml
-<run module="PacketAssert" machine_id="testmachine2" bg_id="test">
+<run module="PacketAssert" host="testmachine2" bg_id="test">
     <options>
         <option name="interface" value="{devname(testmachine2, testifc2)}"/>
         <option name="filter" value="udp"/>
         <option name="max" value="1000"/>
     </options>
 </run>
-<run module="PktgenTx" machine_id="testmachine1">
+<run module="PktgenTx" host="testmachine1">
     <options>
         <option name="netdev_name" value="{devname(testmachine1, testifc1)}"/>
         <option name="pktgen_option" value="dst {ip(testmachine2, testifc2)}"/>
@@ -46,7 +46,7 @@ The packet generation runs until the packet counter is non-zero or it receives a
         <option name="pktgen_option" value="count 1000"/>
     </options>
 </run>
-<intr machine="testmachine2" bg_id="test"/>
+<intr host="testmachine2" bg_id="test"/>
 ```
 
 ## 4. Results
