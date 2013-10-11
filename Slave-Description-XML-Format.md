@@ -1,6 +1,6 @@
 Test machine configuration, i.e., `<slavemachine>` tag, contains all the information the LNST controller needs to know about the individual slave machines in order to perform the test.
 
-At the moment this includes things such as a **hostname**, **list of interfaces**, **libvirt_domain** etc. These information describe a single machine that you have available for testing. We are working on adding more options that you can specify to make these machine configuration files as descriptive as possible, such as hardware information or operating system version.
+At the moment this includes things such as a **hostname**, **list of interfaces**, **libvirt_domain** etc. These information describe a single machine that you have available for testing. Additionally you can specify any information you view as important using the `<param>` tags that accept any `name: value` combination, with a few exceptions that are recognized by LNST.
 
 The convention is to create a machine pool that contains files each containing one machine configuration. LNST will then be able to use this machine pool to automatically match machines specified in a recipe. 
 
@@ -8,7 +8,7 @@ The convention is to create a machine pool that contains files each containing o
 
 This is the parent tag of the entire machine configuration.
 
-The difference of this tag compared to the [`<machine>`](Recipe-XML-Format#wiki-machine) tag in `<lnstrecipe>` is that here the children elements are required so that LNST can use the machine properly.
+The difference of this tag compared to the [`<host>`](Recipe-XML-Format#wiki-host) tag in `<lnstrecipe>` is that here the children elements are required so that LNST can use the machine properly.
 
 <table>
   <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;slavemachine&gt;</code><a id="slavemachine"/></div></tr>
@@ -37,7 +37,7 @@ The difference of this tag compared to the [`<machine>`](Recipe-XML-Format#wiki-
 
 ### 1.1 Machine parameters
 
-This tag is very similar to the machine [`<params>`](Recipe-XML-Format#wiki-params_machine) tag in the `<lnstrecipe>`, but it's mandatory to provide one parameter with name **hostname**. The value of this parameter is IP address or a hostname that will be used for remote test execution on the target test system.
+This tag is very similar to the host [`<params>`](Recipe-XML-Format#wiki-params_host) tag in the `<lnstrecipe>`, but it's mandatory to provide one parameter with name **hostname**. The value of this parameter is an IP address or a hostname that will be used to connect to the test machine.
 
 There are more predefined parameters described below. LNST framework allows you to use your own parameters that match your needs. This way you can save the information about operating system, architecture, available memory, etc. See an example below.
 
@@ -148,7 +148,7 @@ The last one shows you that you can define your own parameters that you can matc
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
       <td>[<u>string</u>] <strong>id</strong>: unique identifier of the interface <br>
-      [<u>string</u>] <strong>network</strong>: the network segment this network device is connected to
+      [<u>string</u>] <strong>label</strong>: an interface label indicating which interfaces can talk to each other
   <tr><td>Optional:<td><i>None</i></td></tr>
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><a href='#params_iface'><code>&lt;params&gt;</code></a>
@@ -193,17 +193,17 @@ The last one shows you that you can define your own parameters that you can matc
         <param name="hostname" value="192.168.100.2"/>                         
     </params>                                                                   
     <interfaces>                                                                
-        <eth id="nic1" network="testnet">                                       
+        <eth id="nic1" label="testnet">                                       
             <params>                                                            
                 <param name="hwaddr" value="52:54:00:12:ad:01"/>                
             </params>                                                           
         </eth>                                                                  
-        <eth id="nic2" network="testnet">                                       
+        <eth id="nic2" label="testnet">                                       
             <params>                                                            
                 <param name="hwaddr" value="52:54:00:12:ad:02"/>                
             </params>                                                           
         </eth>                                                                  
-        <eth id="nic3" network="testnet">                                       
+        <eth id="nic3" label="testnet">                                       
             <params>                                                            
                 <param name="hwaddr" value="52:54:00:12:ad:03"/>                
             </params>                                                           
