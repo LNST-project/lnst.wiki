@@ -50,7 +50,7 @@ After you've installed lnst-slave you will need to configure a few things on the
 
 2. stop **iptables** if you're not running firewalld: `systemctl stop iptables.service` and again you can disable the service completely: `systemctl stop iptables.service`
 
-3. if you're running NetworkManager on your slave machines, you need to configure it so that it doesn't automatically try to connect unused interfaces. To do this, add line `no-auto-default=*` to the file `/etc/NetworkManager/NetworkManager.conf`
+3. if you're running NetworkManager on your slave machines, you need to configure it so that it doesn't automatically try to connect unused interfaces. To do this, add line `no-auto-default=*` to the file `/etc/NetworkManager/NetworkManager.conf` under section `[main]`
 
 Please bear in mind that disabling firewalls is a potential security risk and running `lnst-slave` on a machine is in itself a **BIG** security risk since it allows execution of code with root privileges without any authentication. For this reason we **STRONGLY RECOMEND** that you use lnst in a secure test environment and not on publicly reachable machines.
 
