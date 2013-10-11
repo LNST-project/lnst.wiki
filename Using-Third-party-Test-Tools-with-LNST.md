@@ -30,7 +30,7 @@ The main purpose of Test Tools is to be able to run commands that are not, by de
 For example, suppose you have a Test Tool named `MyTestTool` which contains a binary called **run_test** and you want to use this tool on machine **machine1**. In order to do so you add the following line to the command sequence in your recipe file:
 
 ```xml
-<run command="./run_test" from="MyTestTool" machine="machine1">
+<run command="./run_test" from="MyTestTool" host="machine1">
 ```
 
 When the test execution reaches this point what happens is that the following commands are executed:
