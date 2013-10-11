@@ -23,7 +23,15 @@ and on the slave machines run this:
 yum install lnst-slave
 ```
 
-You will also probably want to temporarily disable firewalls on the slave machines, since they block lnst communication: `systemctl stop firewalld.service` or `systemctl stop iptables.service` depending on the distribution you're running.
+You will also probably want to temporarily disable firewalls on the slave machines, since they block lnst communication:
+```bash
+systemctl stop firewalld.service
+```
+or
+```bash
+systemctl stop iptables.service
+```
+depending on the distribution you're running.
 
 Alternatively, if you are not running Fedora 18+ or if you want any further information regarding the installation, please refer to the [[Installation Guide]].
 
