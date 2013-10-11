@@ -12,25 +12,25 @@ Let's assume that your Python program you're using for the task execution is cal
 
 ```xml
 <lnstrecipe>
-    <machines>
-        <machine id="1">
+    <network>
+        <host id="1">
             <interfaces>
-                <eth network="ttnet" id="testiface">
+                <eth label="ttnet" id="testiface">
                     <addresses>
                         <address value="192.168.100.240/24"/>
                     </addresses>
                 </eth>
             </interfaces>
-        </machine>
-        <machine id="2">
+        </host>
+        <host id="2">
             <interfaces>
-                <eth network="ttnet" id="testiface">
+                <eth label="ttnet" id="testiface">
                     <addresses>
                         <address value="192.168.100.215/24"/>
                     </addresses>
                 </eth>
             </interfaces>
-        </machine>
+        </host>
     </machines> 
 
     <!-- This is it! -->
@@ -83,7 +83,7 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_machine(self, machine_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
+  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_machine(self, host_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
   <tr><td><code>get_module(self, name, **kwargs)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
   <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
 </table>
