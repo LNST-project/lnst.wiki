@@ -44,6 +44,16 @@ In the second step, you need to install `lnst-slave` package to all your _slave_
 
 Both packages will require installation of `lnst`, which contains things shared between controller and slave implementations. This package will be installed automatically in Fedora as a dependency of both `lnst-ctl` and `lnst-slave`.
 
+After you've installed lnst-slave you will need to configure a few things on the slave machine so that everything works properly:
+
+1. stop **firewalld** if you're running Fedora 19+: `systemctl stop firewalld.service` you can also disable it permanently: `systemctl disable firewalld.service`
+
+2. stop **iptables** if you're not running firewalld `systemctl stop iptables.service` and again you can disable the service completely: `systemctl stop iptables.service`
+
+3. if you're running NetworkManager on your slave machines, you need to configure it so that it doesn't automatically try to connect unused interfaces. To do this, add line `no-auto-default=*` to the file `/etc/NetworkManager/NetworkManager.conf`
+
+Please bear in mind that disabling firewalls is a potential security risk and running `lnst-slave` on a machine is in itself a **BIG** security risk since it allows execution of code with root privileges without any authentication. For this reason we **STRONGLY RECOMEND** that you use lnst in a secure test environment and not on publicly reachable machines.
+
 This is basically everything you need to do. To start up the `lnst-slave` daemon directly you can use the following command:
 
 
