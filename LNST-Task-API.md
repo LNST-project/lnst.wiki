@@ -83,12 +83,12 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_machine(self, host_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
+  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
   <tr><td><code>get_module(self, name, **kwargs)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
   <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
 </table>
 
-The `get_machine()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Machine API](#machine-api) for details on how to do that or look at the examples below.
+The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Machine API](#machine-api) for details on how to do that or look at the examples below.
 
 The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional keyword argument list to initialize the Test Module.
 
@@ -96,11 +96,11 @@ Finally the `wait()` method is an equivalent for the `<ctl_wait>` tag in the rec
 
 #### Examples
 
-##### Controller API's `get_machine()` example
+##### Controller API's `get_host()` example
 
 ```python
-   m1 = ctl.get_machine("1")
-   m2 = ctl.get_machine("2")
+   m1 = ctl.get_host("1")
+   m2 = ctl.get_host("2")
 
    ifc_ip = m2.get_ip("testiface")
    ifc_hwaddr = m2.get_hwaddr("testiface")
@@ -114,8 +114,8 @@ Finally the `wait()` method is an equivalent for the `<ctl_wait>` tag in the rec
 Following example shows the IcmpPing module initialization and it's execution on the test machine.
 
 ```python
-   m1 = ctl.get_machine("1")
-   m2 = ctl.get_machine("2")
+   m1 = ctl.get_host("1")
+   m2 = ctl.get_host("2")
 
    ping_module = ctl.get_module("IcmpPing", addr=m2.get_ip("testiface", 0),
                               count=40, interval=0.2, limit_rate=95)
@@ -161,7 +161,7 @@ Last three methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to get i
 ##### Machine API's `config()` example
 
 ```python
-    m1 = ctl.get_machine("1")
+    m1 = ctl.get_host("1")
 
     m1.config("/proc/sys/net/ipv4/conf/all/forwarding", "0", True)
 ```
@@ -171,7 +171,7 @@ Last three methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to get i
 First example shows how to run the **netcat** tool on a test machine's command line. 
 
 ```python
-    m1 = ctl.get_machine("1")
+    m1 = ctl.get_host("1")
 
     ifc_ipaddr = m1.get_ip("testiface")
     m1.run("nc -l %s" % ifc_ipaddr)
@@ -181,7 +181,7 @@ As you could note the example above is not very useful since it would block the 
 following example modifies it a bit so the program is run in the background.
 
 ```python
-    m1 = ctl.get_machine("1")
+    m1 = ctl.get_host("1")
 
     ifc_ipaddr = m1.get_ip("testiface")
     nc_cmd = m1.run("nc -l %s" % ifc_ipaddr, bg=True)
@@ -194,8 +194,8 @@ following example modifies it a bit so the program is run in the background.
 Still not very useful, right? So, next example further extends the previous example and shows how to run a Test Module from the LNST Test Module library, in this example it is NetCat module as the client counterpart wrapper to the **netcat** tool
 
 ```python
-    m1 = ctl.get_machine("1")
-    m2 = ctl.get_machine("2")
+    m1 = ctl.get_host("1")
+    m2 = ctl.get_host("2")
 
     listen_port = 1234
 
@@ -211,8 +211,8 @@ Still not very useful, right? So, next example further extends the previous exam
 The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools-with-LNST). We'll be using the **tcp_conn** tool packaged within LNST.
 
 ```python
-    m1 = ctl.get_machine("1")
-    m2 = ctl.get_machine("2")
+    m1 = ctl.get_host("1")
+    m2 = ctl.get_host("2")
 
     port_range="10000-10050"
     ifc_addr = m2.get_ip("testiface")
@@ -232,7 +232,7 @@ The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools
 Following example shows how to use `get_devname()` method and use the `config()` method and device name to set it's forwarding state.
 
 ```python
-    m1 = ctl.get_machine("1")
+    m1 = ctl.get_host("1")
     devname = m1.get_devname("testiface")
 
     logging.info("enabling forwarding on interface %s" % devname) 
@@ -244,8 +244,8 @@ Following example shows how to use `get_devname()` method and use the `config()`
 In the following example `get_hwaddr()` method is used to check that hardware address of the **testiface** gets into the arp cache.
 
 ```python
-   m1 = ctl.get_machine("1")
-   m2 = ctl.get_machine("2")
+   m1 = ctl.get_host("1")
+   m2 = ctl.get_host("2")
 
    ifc_ip = m2.get_ip("testiface")
    ifc_hwaddr = m2.get_hwaddr("testiface")
@@ -259,7 +259,7 @@ In the following example `get_hwaddr()` method is used to check that hardware ad
 This example demonstrates `get_ip()` method used to get the IP address of **testiface** interface and use it as the parameter to the **NetCat** program.
 
 ```python
-    m1 = ctl.get_machine("1")
+    m1 = ctl.get_host("1")
 
     ifc_ipaddr = m1.get_ip("testiface")
     m1.run("nc -l %s" % ifc_ipaddr)
@@ -291,8 +291,8 @@ Keep in mind that after issuing the `kill()` method the command results are disp
 ##### Process API's `wait()` example
 
 ```python
-    m1 = ctl.get_machine("1")
-    m2 = ctl.get_machine("2")
+    m1 = ctl.get_host("1")
+    m2 = ctl.get_host("2")
 
     listen_port = 1234
 
@@ -308,8 +308,8 @@ Keep in mind that after issuing the `kill()` method the command results are disp
 ##### Process API's `intr()` example
 
 ```python
-    m1 = ctl.get_machine("1")
-    m2 = ctl.get_machine("2")
+    m1 = ctl.get_host("1")
+    m2 = ctl.get_host("2")
 
     port_range="10000-10050"
     ifc_addr = m2.get_ip("testiface")
@@ -329,7 +329,7 @@ Keep in mind that after issuing the `kill()` method the command results are disp
 Following example shows the usage of the `kill()` method. This example will start **stress** program in the background, keeps it running for one minute and finally kills the **stress** program. 
 
 ```python
-    m1 = ctl.get_machine("1")
+    m1 = ctl.get_host("1")
 
     stress_bg = m1.run("stress -m 20 -c 4", bg=True)
     ctl.wait(60)
