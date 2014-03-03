@@ -45,8 +45,8 @@ Let's assume that your Python program you're using for the task execution is cal
     from lnst.Controller.Task import ctl
 
     # Get handles for the machines
-    m1 = ctl.get_machine("1")
-    m2 = ctl.get_machine("2")
+    m1 = ctl.get_host("1")
+    m2 = ctl.get_host("2")
 
     # Set a config option (persistent=True)
     m1.config("/proc/sys/net/ipv4/conf/all/forwarding", "0", True)
