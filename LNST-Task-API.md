@@ -83,12 +83,12 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_machine(self, host_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
+  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
   <tr><td><code>get_module(self, name, **kwargs)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
   <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
 </table>
 
-The `get_machine()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Machine API](#machine-api) for details on how to do that or look at the examples below.
+The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Machine API](#machine-api) for details on how to do that or look at the examples below.
 
 The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional keyword argument list to initialize the Test Module.
 
@@ -96,11 +96,11 @@ Finally the `wait()` method is an equivalent for the `<ctl_wait>` tag in the rec
 
 #### Examples
 
-##### Controller API's `get_machine()` example
+##### Controller API's `get_host()` example
 
 ```python
-   m1 = ctl.get_machine("1")
-   m2 = ctl.get_machine("2")
+   m1 = ctl.get_host("1")
+   m2 = ctl.get_host("2")
 
    ifc_ip = m2.get_ip("testiface")
    ifc_hwaddr = m2.get_hwaddr("testiface")
@@ -114,8 +114,8 @@ Finally the `wait()` method is an equivalent for the `<ctl_wait>` tag in the rec
 Following example shows the IcmpPing module initialization and it's execution on the test machine.
 
 ```python
-   m1 = ctl.get_machine("1")
-   m2 = ctl.get_machine("2")
+   m1 = ctl.get_host("1")
+   m2 = ctl.get_host("2")
 
    ping_module = ctl.get_module("IcmpPing", addr=m2.get_ip("testiface", 0),
                               count=40, interval=0.2, limit_rate=95)
