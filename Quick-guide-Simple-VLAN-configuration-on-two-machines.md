@@ -116,7 +116,7 @@ For that you first need to create a pool with the two test machines that you wil
 And after you've created the pool just run the controller (on the controller machine) like this:
 
 ```bash
-$ lnst-ctl -c recipe.xml run
+$ lnst-ctl run recipe.xml
 ```
 
 ## References
