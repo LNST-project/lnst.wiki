@@ -872,11 +872,17 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
-  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td>
+      [<u>string</u>] <strong>python</strong>: path to python script, defines that this is a python task and it doesn't allow any children tags<br>
+      [<u>boolean</u>] <strong>quit_on_fail</strong>: accepts values yes/no/true/false; default is false; when enabled if this task fails the controller will not execute any more commands or tasks from this recipe<br>
+      [<u>string</u>] <strong>module_dir</strong>: path to directory that should be searched for module resources before execution of this task<br>
+      [<u>string</u>] <strong>tools_dir</strong>: path to directory that should be searched for tool resources before execution of this task<br>
+  </tr>
 
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td>
+      These children are only allowed if the <strong>python attribute is NOT DEFINED</strong><br>
       <a href='#run'><code>&lt;run&gt;</code></a><br>
       <a href='#ctl_wait'><code>&lt;ctl_wait&gt;</code></a><br>
       <a href='#config'><code>&lt;config&gt;</code></a><br>
@@ -886,7 +892,7 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
   </tr>
 </table>
 
-##### Task Example 
+##### XML Task Example
 
 ```xml
 
@@ -911,6 +917,12 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
     <ctl_wait seconds="5"/>
     <intr host="1" bg_id="1"/>
 </task>
+```
+
+##### Python Task Example
+
+```xml
+<task python="task_check_ping.py"/>
 ```
 
 ## 4. Task commands
