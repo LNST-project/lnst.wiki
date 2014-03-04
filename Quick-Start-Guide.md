@@ -79,7 +79,7 @@ Inside it create two files **slave1.xml** and **slave2.xml** with these contents
 </slavemachine>
 ```
 
-In both files replace **HOSTNAME** with hostnames or IP addresses of the slave machines and **HWADDR** with MAC addresses of the network interfaces that are used for the connection between the slaves. The fact that both interfaces have the same network attribute indicates they are both connected to the same physical network segment (e.g. they are connected to the same switch, bridge, or possibly directly to each other).
+In both files replace **HOSTNAME** with hostnames or IP addresses of the slave machines and **HWADDR** with MAC addresses of the network interfaces that are used for the connection between the slaves. The fact that both interfaces have the same label attribute indicates they are both connected to the same physical network segment (e.g. they are connected to the same switch, bridge, or possibly directly to each other).
 
 At this point the machine pool is ready. Detailed documentation on setting up machine pools can be found in the document [Setup your MachinePool](Set-up-Your-Machine-Pool).
 
@@ -127,7 +127,7 @@ Now all that you need to run a test with LNST is a recipe. An LNST recipe is an 
 Copy it and put it into a file named, for example, **recipe.xml**.
 
 The recipe consists of two parts:
-* **environment description** seen in the contents of the tag **machines** specifies two slave machines, each with one network interface connected to the same network **A**, we also configure these interfaces to have specific IP addresses.
+* **environment description** seen in the contents of the tag **network** specifies two slave machines, each with one network interface connected to the same network, labeled **A**, we also configure these interfaces to have specific IP addresses.
 * the **description of actions** can be seen in the tag **task** which tells LNST to run the test **IcmpPing** on machine **slave1** with the target being the network interface of machine **slave2**.
 
 This is a basic recipe performing a Ping check between two machines, for more information on creating your own recipes you can visit the page [How to structure LNST recipes](How-to-Structure-LNST-Recipes).
@@ -143,7 +143,7 @@ systemctl start lnst-slave.service
 And now, finally, run the test on the controller:
 
 ```bash
-lnst-ctl recipe.xml run
+lnst-ctl run recipe.xml
 ```
 For more information on running LNST visit the page [[LNST Invocation]].
 
@@ -152,7 +152,7 @@ If you've done everything correctly you should see the test being executed and g
 As an example, the results from this test should look something like this:
 
 ```
-$ lnst-ctl recipe.xml run
+$ lnst-ctl run recipe.xml
 2013-09-20 12:33:23        (127.0.0.1)     INFO: Checking machine pool availability.
 2013-09-20 12:33:23        (127.0.0.1)     INFO: Processing pool dir '/root/.lnst/pool'
 2013-09-20 12:33:23        (127.0.0.1)     INFO: f1 [UP] 
