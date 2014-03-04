@@ -22,7 +22,7 @@ $ ./lnst-slave
 After that you need to start lnst-ctl on the controller to run the tests
 in a recipe file which is as simple as running the following command:
 ```sh
-$ ./lnst-ctl my_recipe.xml run
+$ ./lnst-ctl run my_recipe.xml
 ```
 
 ## 3. Using LNST controller to configure interfaces only
@@ -31,13 +31,21 @@ You can also use LNST to do just the network configuration of the test machines.
 
 To do this pass **config_only** instead of the **run** argument to the lnst-ctl script. When LNST is run this way the current configuration of slave machines (e.g. from previous config_only run) will be discarded and new configuration will replace it. Contrary to how **run** works the machines will not be deconfigured after lnst-ctl finishes. Use this when you want to configure the machines automatically and then manually work with them.
 ```sh
-$ ./lnst-ctl my_recipe.xml config_only
+$ ./lnst-ctl config_only my_recipe.xml
 ```
+
+### 3.1 Deconfiguration of previous config_only run
+
+As was mentioned previously if you run the LNST controller again, with the action **config_only** or **run** the configuration of the previous config_only run will be discarded. However you might want to deconfigure slave machines without configuring them again or running an entire test. This can be done by using the **deconfigure** action. This action doesn't need any recipe specified.
+```sh
+$ ./lnst-ctl deconfigure
+```
+
 ## 4. Checking the match for current recipe
 
 Another way to invoke the controller is to check which machines from the user's slave pool would controller match based on provided recipe. The action target is **match_setup**.
 ```sh
-$ ./lnst-ctl my_recipe.xml match_setup
+$ ./lnst-ctl match_setup my_recipe.xml
 ```
 
 ## 4.1 Turning off connectivity check to test machines
@@ -45,13 +53,13 @@ $ ./lnst-ctl my_recipe.xml match_setup
 By default, the controller omits all machines that are not reachable over the network during the process of matching the recipe to the user's slave pool. This behaviour can be turned off with option **--disable-pool-checks** (or short version **-o**) so the connectivity check is skipped and all machines are considered as available for the matching phase.
 
 ```sh
-$ ./lnst-ctl --disable-pool-checks my_recipe.xml match_setup
+$ ./lnst-ctl --disable-pool-checks match_setup my_recipe.xml
 ```
 
 or
 
 ```sh
-$ ./lnst-ctl -o my_recipe.xml match_setup
+$ ./lnst-ctl -o match_setup my_recipe.xml
 ```
 
 ## 6. Other command-line options of lnst-ctl
@@ -62,9 +70,9 @@ You can always read the manual page, or use the **-h** command line argument to 
 ```sh
 $ man lnst-ctl
 $ ./lnst-ctl -h
-Usage: lnst-ctl [OPTION...] [RECIPE...] ACTION
+Usage: lnst-ctl [OPTION...] ACTION [RECIPES...]
 
-ACTION = [run | config_only | match_setup]
+ACTION = [run | config_only | deconfigure | match_setup]
 
 OPTIONS
   -d, --debug                     emit debugging messages
