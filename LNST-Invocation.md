@@ -33,7 +33,6 @@ To do this pass **config_only** instead of the **run** argument to the lnst-ctl 
 ```sh
 $ ./lnst-ctl my_recipe.xml config_only
 ```
-
 ## 4. Checking the match for current recipe
 
 Another way to invoke the controller is to check which machines from the user's slave pool would controller match based on provided recipe. The action target is **match_setup**.
@@ -78,6 +77,7 @@ OPTIONS
                                   machines in the pool
   -c, --config=FILE               load additional config file
   -x, --result=FILE               file to write xml_result
+  -r, --reduce-sync               reduces resource synchronization for python tasks
 ```
 
 Option **-o** was explained earlier, and the options **-h** and **-m** are self explanatory.
@@ -86,6 +86,7 @@ Option **-o** was explained earlier, and the options **-h** and **-m** are self 
 * **-p** will enable packet capture on all machines via the use of **tcpdump**, the captured packets are stored in a file and transmitted to the controller machines and you will be able to find them in the log directory for the specific test. This is useful when you want to know exactly what happened in the network.
 * **-c** accepts a filename as an argument. The provided file will be loaded as an additional configuration file after the standard configuration files have been read. The file **MUST** exist. This option is useful when automatizing the lnst-ctl runs which sometimes need different configurations. Read more about lnst configuration [here](https://github.com/jpirko/lnst/wiki/Configure-LNST)
 * **-x** will make LNST create an xml file containing structured result data created from the recipe execution. The option accepts a target filename as an argument. This can be useful for storing the data or using it in other applications.
+* **-r** will disable synchronization of module and tool resources to slave machines, when **python tasks** are used in the recipe. Instead the user can manually synchronize resources from the python task itself. This option has no effect if the recipe only contains xml tasks.
 
 ## 7. Test results
 
