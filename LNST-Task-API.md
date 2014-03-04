@@ -83,12 +83,12 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#machine-api">machine API handle</a> for the machine from the recipe spec with a specific id</tr>
+  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#host-api">host API handle</a> for the machine from the recipe spec with a specific id</tr>
   <tr><td><code>get_module(self, name, **kwargs)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
   <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
 </table>
 
-The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Machine API](#machine-api) for details on how to do that or look at the examples below.
+The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Host API](#host-api) for details on how to do that or look at the examples below.
 
 The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional keyword argument list to initialize the Test Module.
 
@@ -129,22 +129,23 @@ Following example shows the IcmpPing module initialization and it's execution on
    logging.info("Task execution continues ...")
 ```
 
-## 3. Machine API
-<a id="machine-api"/>
+## 3. Host API
+<a id="host-api"/>
 
-Machine API provides following methods
+Host API provides following methods
 
 <table>
-  <tr><td rowspan="5"><strong>MachineAPI</strong><td><code>config(self, option, value, persistent=False)</code> to configure values under /proc or /sys directories</tr>
+  <tr><td rowspan="6"><strong>HostAPI</strong><td><code>config(self, option, value, persistent=False)</code> to configure values under /proc or /sys directories</tr>
   <tr><td><code>run(self, what, **kwargs)</code> to run commands or test modules on the test machines</tr>
   <tr><td><code>get_devname(self, interface_id)</code> to get the name of the interface on the test machine, e.g. eth0</tr>
   <tr><td><code>get_hwaddr(self, interface_id)</code> to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF</tr>
   <tr><td><code>get_ip(self, interface_id, addr_number=0)</code> to get the IP address of the interface, e.g. 192.168.1.10</tr>
+  <tr><td><code>sync_resources(self, modules=[], tools=[])</code> to manually synchronize resources to the test machine</tr>
 </table>
 
 The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config) command used in the recipe xml. It takes three parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks.
 
-The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run) command used in the recipe xml. The parameter **what** is used to pass either Test Module handle obtained thorugh the Machine API's `get_module()` method or string containing a command to be run on the command line. This method takes following keyword arguments that modify its behaviour. For the usage see the examples section below.
+The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run) command used in the recipe xml. The parameter **what** is used to pass either Test Module handle obtained thorugh the Host API's `get_module()` method or string containing a command to be run on the command line. This method takes following keyword arguments that modify its behaviour. For the usage see the examples section below.
 
 <table>
   <tr><td rowspan="5"><strong><code>run()</code></strong><td colspan="3" align="center"><strong>**kwargs</strong></tr>
@@ -154,11 +155,13 @@ The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wi
   <tr><td><strong>tool</strong><td>string<td>run from a tool (the same as <a href="https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run"><strong>from</strong></a> in recipe xml)</tr>
 </table>
 
-Last three methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to get information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Method `get_ip()` takes an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
+The methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to get information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Method `get_ip()` takes an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
+
+The last method `sync_resources()` can be used when the controller is run with the option -r (--reduce-sync) is enabled. In this case the controller will skip resource synchronization for the specific python task and instead the user is expected to manually synchronize required resources by calling this method.
 
 #### Examples
 
-##### Machine API's `config()` example
+##### Host API's `config()` example
 
 ```python
     m1 = ctl.get_host("1")
@@ -166,7 +169,7 @@ Last three methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to get i
     m1.config("/proc/sys/net/ipv4/conf/all/forwarding", "0", True)
 ```
 
-##### Machine API's `run()` examples
+##### Host API's `run()` examples
 
 First example shows how to run the **netcat** tool on a test machine's command line. 
 
@@ -227,7 +230,7 @@ The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools
     server.intr()
 ```
 
-##### Machine API's `get_devname()` example
+##### Host API's `get_devname()` example
 
 Following example shows how to use `get_devname()` method and use the `config()` method and device name to set it's forwarding state.
 
@@ -239,7 +242,7 @@ Following example shows how to use `get_devname()` method and use the `config()`
     m1.config(option="/proc/sys/net/ipv4/conf/%s/forwarding" % devname, 1)
 ```
 
-##### Machine API's `get_hwaddr()` example
+##### Host API's `get_hwaddr()` example
 
 In the following example `get_hwaddr()` method is used to check that hardware address of the **testiface** gets into the arp cache.
 
@@ -254,7 +257,7 @@ In the following example `get_hwaddr()` method is used to check that hardware ad
    m1.run("arp -n | grep -i " + ifc_hwaddr)
 ```
 
-##### Machine API's `get_ip()` example
+##### Host API's `get_ip()` example
 
 This example demonstrates `get_ip()` method used to get the IP address of **testiface** interface and use it as the parameter to the **NetCat** program.
 
@@ -265,10 +268,19 @@ This example demonstrates `get_ip()` method used to get the IP address of **test
     m1.run("nc -l %s" % ifc_ipaddr)
 ```
 
+##### Host API's `sync_resources()` example
+
+This example demonstrates `sync_resources()` method used to synchronize the **IcmpPing** and **multicast** resources with the slave machine with id **1**.
+
+```python
+    m1 = ctl.get_host("1")
+    m1.sync_resources(modules=["IcmpPing"], tools=["multicast"])
+```
+
 ## 4. Module API
 <a id="module-api"/>
 
-Module API does not provide any methods that can be directly used. It's only API class representing a module. Instance of this class is passed as a parameter to `run()` method from the [MachineAPI](#machine-api).
+Module API does not provide any methods that can be directly used. It's only API class representing a module. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api).
 
 ## 5. Process API
 <a id="process-api"/>
