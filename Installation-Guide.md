@@ -17,7 +17,8 @@ Slave machines also require following packages for deploying test tools:
  * tcpdump
  * nc (netcat)
  * iperf
- * iptables when using virtualization iptables are used on the host machine to create isolated networks
+ * iptables
+ * libvirt if you want support for dynamically created test networks
  * [libteam](https://github.com/jpirko/libteam) if you want lnst to be able to configure team devices
 
 These are either used by optional framework features or are required by tests modules distributed with LNST.
