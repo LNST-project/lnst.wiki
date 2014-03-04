@@ -882,7 +882,7 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td>
-      These children are only allowed if the <strong>python attribute is NOT DEFINED</strong><br>
+      These child elements are only allowed if the <strong>python attribute is NOT DEFINED</strong><br>
       <a href='#run'><code>&lt;run&gt;</code></a><br>
       <a href='#ctl_wait'><code>&lt;ctl_wait&gt;</code></a><br>
       <a href='#config'><code>&lt;config&gt;</code></a><br>
