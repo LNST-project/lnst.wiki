@@ -13,7 +13,7 @@ Let's assume that your Python program you're using for the task execution is cal
 ```xml
 <lnstrecipe>
     <network>
-        <host id="1">
+        <host "1">
             <interfaces>
                 <eth label="ttnet" id="testiface">
                     <addresses>
@@ -129,8 +129,7 @@ Following example shows the IcmpPing module initialization and it's execution on
    logging.info("Task execution continues ...")
 ```
 
-## 3. Host API
-<a id="host-api"/>
+## 3. Host API<a name="host-api"></a>
 
 Host API provides following methods
 
@@ -277,13 +276,11 @@ This example demonstrates `sync_resources()` method used to synchronize the **Ic
     m1.sync_resources(modules=["IcmpPing"], tools=["multicast"])
 ```
 
-## 4. Module API
-<a id="module-api"/>
+## 4. Module API<a name="module-api"/>
 
 Module API does not provide any methods that can be directly used. It's only API class representing a module. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api).
 
-## 5. Process API
-<a id="process-api"/>
+## 5. Process API<a name="process-api"/>
 
 ProcessAPI provides following methods for handling executed commands on the test machines
 
