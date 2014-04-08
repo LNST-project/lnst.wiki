@@ -123,5 +123,5 @@ $ lnst-ctl run recipe.xml
 
 ## References
 
-* [IcmpPing](TestICMPPing) test description and options
-* [Function {ip()}](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#521-ipmachine_id-interface_id--address_id)
+* [IcmpPing](ICMPPing) test description and options
+* [Function {ip()}](Recipe-XML-Format#ip)
