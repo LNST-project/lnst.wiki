@@ -1198,18 +1198,18 @@ Alias definition's area of effect is within the tag it was defined in and in all
 
 Template functions are conceptually quite similar to aliases, but instead of an assigned value, they represent an action that will be executed when the recipe is parsed. They can be used the same way as aliases - inside of curly braces. Currently, there are three template functions available in LNST:
 
-<a name="#ip"></a>
 #### 5.2.1 `ip(host_id, interface_id [, address_id])`
+<a name="ip"></a>
 
 Returns an IP address for a specific machine and interface. Third argument is optional and can be used when there are multiple IP addresses associated with a single interface.
 
-<a name="#hwaddr"></a>
 #### 5.2.3 `hwaddr(host_id, interface_id)`
+<a name="hwaddr"></a>
 
 Returns hardware address of specified interface.
 
-<a name="#devname"></a>
 #### 5.2.2 `devname(host_id, interface_id)`
+<a name="devname"></a>
 
 Returns the device name of a specified interface.
 
