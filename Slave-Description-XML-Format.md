@@ -11,7 +11,7 @@ This is the parent tag of the entire machine configuration.
 The difference of this tag compared to the [`<host>`](Recipe-XML-Format#wiki-host) tag in `<lnstrecipe>` is that here the children elements are required so that LNST can use the machine properly.
 
 <table>
-  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;slavemachine&gt;</code><a id="slavemachine"/></div></tr>
+  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;slavemachine&gt;</code><a name="slavemachine"/></div></tr>
   <tr><td colspan=3>Parent tag of the machine configuration</tr>
   <tr>
      <td rowspan="2"><strong>Attributes</strong>
@@ -42,7 +42,7 @@ This tag is very similar to the host [`<params>`](Recipe-XML-Format#wiki-params_
 There are more predefined parameters described below. LNST framework allows you to use your own parameters that match your needs. This way you can save the information about operating system, architecture, available memory, etc. See an example below.
 
 <table>
-  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;params&gt;</code><a id="machine_params"/></div></tr>
+  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;params&gt;</code><a name="machine_params"/></div></tr>
   <tr><td colspan="3">Machine parameter list</tr>
   <tr><td rowspan="2"><strong>Attributes</strong>
       <td><strong>Required:</strong><td><i>None</i>
@@ -61,7 +61,7 @@ There are more predefined parameters described below. LNST framework allows you 
 </table>
 
 <table>
-  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;param&gt;</code><a id="machine_param"/></div></tr>
+  <tr><td colspan="3"><div class="highlight"><strong class="nb">ELEMENT:</strong> <code>&lt;param&gt;</code><a name="machine_param"/></div></tr>
   <tr><td colspan="3">Machine parameter definition</tr>
   <tr><td rowspan="2"><strong>Attributes</strong>
       <td><strong>Required:</strong>
@@ -130,7 +130,7 @@ The last one shows you that you can define your own parameters that you can matc
 ### 1.2 Interfaces
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;interfaces&gt;</code><a id="interfaces"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;interfaces&gt;</code><a name="interfaces"></a></div></tr>
   <tr><td colspan=3>List of available test interfaces
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
@@ -143,7 +143,7 @@ The last one shows you that you can define your own parameters that you can matc
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code><a id="interface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code><a name="interface"></a></div></tr>
   <tr><td colspan=3>Test interface description
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -159,7 +159,7 @@ The last one shows you that you can define your own parameters that you can matc
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_iface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a name="params_iface"></a></div></tr>
   <tr><td colspan=3>The parameters of an interface.</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
@@ -172,7 +172,7 @@ The last one shows you that you can define your own parameters that you can matc
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_iface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a name="param_iface"></a></div></tr>
   <tr><td colspan=3>A single parameter of an interface.</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
