@@ -1,4 +1,4 @@
-This document describes the format of recipe XML files accepted by **lnst-ctl**. This is more of a reference guide than a manual or how-to. If you want to know how to structure your very first recipe, please refer to [How to Structure LNST Recipe](/wiki:Documentation/Recipes/).
+This document describes the format of recipe XML files accepted by **lnst-ctl**. This is more of a reference guide than a manual or how-to. If you want to know how to structure your very first recipe, please refer to [How to Structure LNST Recipe](How to Structure LNST Recipes).
 
 ## 0. Index
 Here is a map of the XML format. To get a description of a tag, click on its name.
@@ -289,7 +289,7 @@ You need to provide information about the _machines_ required for the test. All 
 Each task is enclosed in a `<task>` tag. Think of tasks as **test cases**.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;lnstrecipe&gt;</code><a id="lnstrecipe"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;lnstrecipe&gt;</code><a name="lnstrecipe"></a></div></tr>
   <tr><td colspan=3>Root element required in every valid LNST recipe.</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td><td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
@@ -301,7 +301,7 @@ Each task is enclosed in a `<task>` tag. Think of tasks as **test cases**.
 There must be exactly one `<network>` tag provided in every valid LNST recipe. The tag contains an enumeration of machine details (in the form of `<host>` tags) required to perform the test.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;network&gt;</code><a id="network"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;network&gt;</code><a name="network"></a></div></tr>
   <tr><td colspan=3>Contains a list of machines required to perform the test. 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
@@ -327,7 +327,7 @@ There must be exactly one `<network>` tag provided in every valid LNST recipe. T
 Each host tag can contains two sections, parameters within the `<params>` tag and enumeration of the its interfaces (`<interfaces>` tag). The former is optional, the latter mandatory. You can request a number of parameters for the machine to have, such as a type and version of the operating system, even some hardware details.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;host&gt;</code><a id="host"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;host&gt;</code><a name="host"></a></div></tr>
   <tr><td colspan=3>Specification of a machine that is required to perform the test. 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td> [<u>string</u>] <strong>id</strong>: An unique identifier of the machine
@@ -338,12 +338,12 @@ Each host tag can contains two sections, parameters within the `<params>` tag an
       <td><a href='#interfaces'><code>&lt;interfaces&gt;</code></a>
   </tr>
   <tr><td>Optional:
-      <td><a href='#params_machine'><code>&lt;params&gt;</code></a>
+      <td><a href='#params_host'><code>&lt;params&gt;</code></a>
   </tr>
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_host"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a name="params_host"></a></div></tr>
   <tr><td colspan=3>The parameters of a machine.
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
@@ -356,7 +356,7 @@ Each host tag can contains two sections, parameters within the `<params>` tag an
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_host"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a name="param_host"></a></div></tr>
   <tr><td colspan=3>A single parameter of a machine. 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -387,7 +387,7 @@ Each host tag can contains two sections, parameters within the `<params>` tag an
 The second (and far more complicated) part of machine specification is the **network configuration**. In this section of the recipe, you need to specify what interfaces you would like for the machine to have and how they should be configured. You will be able to refer to the herein configured devices from the tasks.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;interfaces&gt;</code><a id="interfaces"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;interfaces&gt;</code><a name="interfaces"></a></div></tr>
   <tr><td colspan=3>List of interfaces of a machine with their configuration
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
@@ -406,7 +406,7 @@ The second (and far more complicated) part of machine specification is the **net
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code> <a id="interface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code> <a name="interface"></a></div></tr>
   <tr><td colspan=3>Test interface configuration
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -429,7 +429,7 @@ The second (and far more complicated) part of machine specification is the **net
 Address can be assigned to all interface types.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;addresses&gt;</code><a id="addresses"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;addresses&gt;</code><a name="addresses"></a></div></tr>
 
   <tr><td colspan=3>A list of addresses to be assigned to this interface</tr>
 
@@ -444,7 +444,7 @@ Address can be assigned to all interface types.
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;address&gt;</code><a id="address"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;address&gt;</code><a name="address"></a></div></tr>
   <tr><td colspan=3>An address</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -462,7 +462,7 @@ Address can be assigned to all interface types.
 Some interface types have configurable options. Use the option child tag to set them.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="options"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a name="options"></a></div></tr>
 
   <tr><td colspan=3>A list of configuration options</tr>
 
@@ -477,7 +477,7 @@ Some interface types have configurable options. Use the option child tag to set 
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="option"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a name="option"></a></div></tr>
   <tr><td colspan=3>An option</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -496,7 +496,7 @@ Some interface types have configurable options. Use the option child tag to set 
 The parameters tag allows you to request specific details about the interface, such as the driver, NIC model, etc.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a id="params_iface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;params&gt;</code><a name="params_iface"></a></div></tr>
   <tr><td colspan=3>The parameters of an interface.</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
@@ -509,7 +509,7 @@ The parameters tag allows you to request specific details about the interface, s
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a id="param_iface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;param&gt;</code><a name="param_iface"></a></div></tr>
   <tr><td colspan=3>A single parameter of an interface.</tr>
 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
@@ -528,7 +528,7 @@ The parameters tag allows you to request specific details about the interface, s
 Interfaces that are not associated with any physical device (all except `<eth>`) usually have slave interfaces assigned.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;slaves&gt;</code><a id="slaves"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;slaves&gt;</code><a name="slaves"></a></div></tr>
   <tr><td colspan=3>A list of slave interfaces</tr>
 
   <tr><td rowspan=2><strong>Attributes:</strong></td>
@@ -542,7 +542,7 @@ Interfaces that are not associated with any physical device (all except `<eth>`)
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;slave&gt;</code><a id="slave"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;slave&gt;</code><a name="slave"></a></div></tr>
   <tr><td colspan=3>Slave interface</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -700,7 +700,7 @@ First you need to initialize the underlying interface which will be used to conf
 <eth id="test_if1" label="net1"/>
 ```
 
-The interface is "enslaved" under the newly created MAC-VLAN interface using the [`<slaves>`](slaves) tag:
+The interface is "enslaved" under the newly created MAC-VLAN interface using the [`<slaves>`](#slaves) tag:
 
 ```xml
 <slaves>
@@ -754,7 +754,7 @@ First you need to initialize the interfaces which will be used to configure the 
 <eth id="3" label="net1"/>
 ```
 
-The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
+The interfaces are "enslaved" under the newly created team interface using the [`<slaves>`](#slaves) tag:
 
 ```xml
 <slaves>
@@ -823,7 +823,7 @@ First you need to initialize the interfaces which will be used to configure the 
 <eth id="2" label="net2"/>
 ```
 
-The interfaces are "enslaved" under the newly created team interface using the [#element:slaves <slaves>] tag:
+The interfaces are "enslaved" under the newly created team interface using the [`<slaves>`](#slaves) tag:
 
 ```xml
 <slaves>
@@ -866,7 +866,7 @@ In case of the bridge the addresses are configured directly on the interfaces.
 Tasks can be thought of as test cases. There should be one task for one case. There may be one or more tasks in each recipe.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;task&gt;</code><a id="task"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;task&gt;</code><a name="task"></a></div></tr>
 
   <tr><td colspan=3>A sequence of commands forming a single test case 
 
@@ -886,9 +886,9 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
       <a href='#run'><code>&lt;run&gt;</code></a><br>
       <a href='#ctl_wait'><code>&lt;ctl_wait&gt;</code></a><br>
       <a href='#config'><code>&lt;config&gt;</code></a><br>
-      <a href='#wait'><code>&lt;wait&gt;</code></a><br>
-      <a href='#intr'><code>&lt;intr&gt;</code></a><br>
-      <a href='#kill'><code>&lt;kill&gt;</code></a>
+      <a href='#kill-intr-wait'><code>&lt;wait&gt;</code></a><br>
+      <a href='#kill-intr-wait'><code>&lt;intr&gt;</code></a><br>
+      <a href='#kill-intr-wait'><code>&lt;kill&gt;</code></a>
   </tr>
 </table>
 
@@ -928,16 +928,15 @@ Tasks can be thought of as test cases. There should be one task for one case. Th
 ## 4. Task commands
 
 ### 4.1 Run
-<a id="#run"/>
 Run element provides three types of running a code depending on specified attributes.
 
 You can execute shell commands on slave machines directly from the recipe. Needless to say, this type of command is intended to be used sporadically for short commands (such as a bash script or third party tool execution). Please do not write programs or scripts using this type of command. Also, if you need to configure a system property using **/proc** or **/sys**, please use [`<config>`](#config) instead. It will take care of the clean-up at the end of the recipe. It is a good idea to set a timeout, because the command could hang, currently the default timeout is 60 seconds.
 
-This tag also provides ability to run test modules of LNST. Some modules, such as [IcmpPing](ICMPPing), [Iperf](Iperf), or [Multicast](Multicast) are directly a part of LNST distribution, but you can [add more of your custom](Creating-Your-Own-Test-Module) or any other [third-party modules](Using-Third-party-Test-Tools-with-LNST) as well. Each module can accept a different set of options through the [`<options>`](#test_options) tag. Please refer to the documentation of the respective module for more information. It is also a good idea to provide a **timeout**, because there could be a bug in the module. See the example of **IcmpPing** below, other test modules are documented [here](Test-Modules):
+This tag also provides ability to run test modules of LNST. Some modules, such as [IcmpPing](ICMPPing), [Iperf](Iperf), or [Multicast](Multicast) are directly a part of LNST distribution, but you can [add more of your custom](Creating-Your-Own-Test-Modules) or any other [third-party modules](Using-Third-party-Test-Tools-with-LNST) as well. Each module can accept a different set of options through the [`<options>`](#test_options) tag. Please refer to the documentation of the respective module for more information. It is also a good idea to provide a **timeout**, because there could be a bug in the module. See the example of **IcmpPing** below, other test modules are documented [here](Test-Modules):
 
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;run&gt;</code><a id="run"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;run&gt;</code><a name="run"></a></div></tr>
   <tr><td colspan=3>Run command,test module or 3rd party tool
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -957,7 +956,7 @@ This tag also provides ability to run test modules of LNST. Some modules, such a
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="test_options"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a name="test_options"></a></div></tr>
 
   <tr><td colspan=3>Set of command options 
 
@@ -973,7 +972,7 @@ This tag also provides ability to run test modules of LNST. Some modules, such a
 </table>
  
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="test_option"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a name="test_option"></a></div></tr>
 
   <tr><td colspan=3>Option assignment 
 
@@ -1022,7 +1021,7 @@ If you have any [third-party tools](Using-Third-party-Test-Tools-with-LNST) set 
 Commands execute in sequential order from the controller's perspective, unless you specify any of them to run in the background. To do so, you need to add a **bg_id** attribute to the command you want to run in the background. After doing so, you need to match the background command with one of the **termination commands** -- `<kill>`, `<intr>` (interrupt), or `<wait>`.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;kill&gt;</code>, <code>&lt;intr&gt;</code>, <code>&lt;wait&gt;</code><a id="kill-intr-wait"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;kill&gt;</code>, <code>&lt;intr&gt;</code>, <code>&lt;wait&gt;</code><a name="kill-intr-wait"></a></div></tr>
   <tr><td colspan=3>Terminate or wait for a command running on background
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -1069,11 +1068,10 @@ Wait will not signal the background process, but instead it will wait for it to 
 ```
 
 ### 4.3 ctl_wait
-<a id="ctl_wait"/>
 This command is exceptional in the sense that it is not executed on any of the slaves. Instead it is run on the controller machine itself. Therefore it does not require a **machine**. This command can be used to make the controller wait for some time while the slaves are executing commands in the background.
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;ctl_wait&gt;</code><a id="kill-intr-wait"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;ctl_wait&gt;</code><a name="ctl_wait"></a></div></tr>
   <tr><td colspan=3>Wait specified amount of time on the controller
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -1098,7 +1096,7 @@ This command is exceptional in the sense that it is not executed on any of the s
 System config is the native way for making changes in system configuration through **/proc/** or **/sys/** interface. There are two versions of the command. One-line or multi-line command that will allow you to set more options at once. Both versions are demonstrated in the following example:
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;config&gt;</code><a id="config"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;config&gt;</code><a name="config"></a></div></tr>
   <tr><td colspan=3>Sets and restores system configuration variables in /proc filesystem
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -1114,7 +1112,7 @@ System config is the native way for making changes in system configuration throu
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a id="config_options"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;options&gt;</code><a name="config_options"></a></div></tr>
 
   <tr><td colspan=3>A list of configuration options</tr>
 
@@ -1129,7 +1127,7 @@ System config is the native way for making changes in system configuration throu
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a id="config_option"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;option&gt;</code><a name="config_option"></a></div></tr>
   <tr><td colspan=3>An option</tr>
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -1200,17 +1198,17 @@ Alias definition's area of effect is within the tag it was defined in and in all
 
 Template functions are conceptually quite similar to aliases, but instead of an assigned value, they represent an action that will be executed when the recipe is parsed. They can be used the same way as aliases - inside of curly braces. Currently, there are three template functions available in LNST:
 
-<a id="#ip"/>
+<a name="#ip"></a>
 #### 5.2.1 `ip(host_id, interface_id [, address_id])`
 
 Returns an IP address for a specific machine and interface. Third argument is optional and can be used when there are multiple IP addresses associated with a single interface.
 
-<a id="#hwaddr"/>
+<a name="#hwaddr"></a>
 #### 5.2.3 `hwaddr(host_id, interface_id)`
 
 Returns hardware address of specified interface.
 
-<a id="#devname"/>
+<a name="#devname"></a>
 #### 5.2.2 `devname(host_id, interface_id)`
 
 Returns the device name of a specified interface.
