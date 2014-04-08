@@ -79,7 +79,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                         <td>
                                                                             <a href="#interface">
                                                                                 <div>
-                                                                                    &lt;eth&gt;<br>&lt;bond&gt;<br>&lt;vlan&gt;<br>&lt;team&gt;<br>&lt;bridge&gt;<br>&lt;macvlan&gt;
+                                                                                    <a href="#eth">&lt;eth&gt;</a><br><a href="#bonding">&lt;bond&gt;</a><br><a href="#vlan">&lt;vlan&gt;</a><br><a href="#team">&lt;team&gt;</a><br><a href="#bridge">&lt;bridge&gt;</a><br><a href="#mac-vlan">&lt;macvlan&gt;</a>
                                                                                 </div>
                                                                             </a>
                                                                         </td>
@@ -560,7 +560,7 @@ LNST is even able to configure multiple network devices into **bonds** and **tea
 
 We will have a closer look at the configuration of different interface types in the following sections.
 
-#### 2.4.1 Simple Ethernet Interface
+#### 2.4.1 Simple Ethernet Interface<a name="eth"></a>
 
 When setting up a plain Ethernet interface you need to specify it with the `<eth>` tag and set it's attributes **id** and **label**. The **label** attribute tells LNST which interfaces can talk to each other. You also need to configure an address using the **addresses** tag. See the example below:
 
@@ -581,7 +581,7 @@ When setting up a plain Ethernet interface you need to specify it with the `<eth
 </interfaces>
 ```
 
-#### 2.4.2 Bonding
+#### 2.4.2 Bonding<a name="bonding"></a>
 
 ##### Slaves 
 
@@ -640,7 +640,7 @@ Let's summarize all snippets sketched above into one bond interface configuratio
 </host>
 ```
 
-#### 2.4.3 Vlan
+#### 2.4.3 Vlan<a name="vlan"></a>
 
 ##### Slaves 
 
@@ -690,7 +690,7 @@ Let's summarize all snippets sketched above into one VLAN interface configuratio
 </host>
 ```
 
-#### 2.4.4 MAC-VLAN
+#### 2.4.4 MAC-VLAN<a name="mac-vlan"></a>
 
 ##### Slave 
 
@@ -742,7 +742,7 @@ Let's summarize all snippets sketched above into one macvlan interface configura
 </host>
 ```
 
-#### 2.4.5 Team
+#### 2.4.5 Team<a name="team"></a>
 
 ##### Slaves 
 
@@ -812,7 +812,7 @@ Let's summarize all snippets sketched above into one team interface configuratio
 </host>
 ```
 
-#### 2.4.6 Bridge
+#### 2.4.6 Bridge<a name="bridge"></a>
 
 ##### Slaves 
 
