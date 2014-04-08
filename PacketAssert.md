@@ -38,7 +38,7 @@ This test can only be run as a **background command**. This is because the tcpdu
 <intr host="testmachine2" bg_id="test"/>
 ```
 
-For this demonstration I decided to use an additional ping command that will create some traffic for us. The option **filter** of the PacketAssert command is set to filter only **icmp** packets and additionally we are interested in **echo request**s so we added this to the option **grep_for**.
+For this demonstration I decided to use an additional ping command that will create some traffic for us. The option **filter** of the PacketAssert command is set to filter only **icmp** packets and additionally we are interested in **echo requests** so we added this to the option **grep_for**.
 
 ## 4. Results
 
