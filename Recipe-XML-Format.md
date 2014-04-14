@@ -79,7 +79,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                         <td>
                                                                             <a href="#interface">
                                                                                 <div>
-                                                                                    <a href="#eth">&lt;eth&gt;</a><br><a href="#bonding">&lt;bond&gt;</a><br><a href="#vlan">&lt;vlan&gt;</a><br><a href="#team">&lt;team&gt;</a><br><a href="#bridge">&lt;bridge&gt;</a><br><a href="#mac-vlan">&lt;macvlan&gt;</a>
+                                                                                    <a href="#eth">&lt;eth&gt;</a><br><a href="#bonding">&lt;bond&gt;</a><br><a href="#vlan">&lt;vlan&gt;</a><br><a href="#team">&lt;team&gt;</a><br><a href="#bridge">&lt;bridge&gt;</a><br><a href="#mac-vlan">&lt;macvlan&gt;</a><br><a href="#ovs_bridge">&lt;ovs_bridge&gt;</a>
                                                                                 </div>
                                                                             </a>
                                                                         </td>
@@ -400,13 +400,14 @@ The second (and far more complicated) part of machine specification is the **net
            <a href="#interface"><code>&lt;team&gt;</code></a><br>
            <a href="#interface"><code>&lt;vlan&gt;</code></a><br>
            <a href="#interface"><code>&lt;bridge&gt;</code></a><br>
-           <a href="#interface"><code>&lt;macvlan&gt;</code></a>
+           <a href="#interface"><code>&lt;macvlan&gt;</code></a><br>
+           <a href="#interface"><code>&lt;ovs_bridge&gt;</code></a>
   </tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code> <a name="interface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code>, <code>&lt;ovs_bridge&gt;</code> <a name="interface"></a></div></tr>
   <tr><td colspan=3>Test interface configuration
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -420,7 +421,9 @@ The second (and far more complicated) part of machine specification is the **net
         <a href='#addresses'><code>&lt;addresses&gt;</code></a><br>
         <a href='#options'><code>&lt;options&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code><br>
         <a href='#params_iface'><code>&lt;params&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;eth&gt;</code> only <br>
-        <a href='#slaves'><code>&lt;slaves&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code>
+        <a href='#slaves'><code>&lt;slaves&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code> <br>
+        <a href='#vlan_ovs_bridge'><code>&lt;vlan&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;ovs_bridge&gt;</code> only <br>
+        <a href='#bond_ovs_bridge'><code>&lt;bond&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;ovs_bridge&gt;</code> only
   </tr>
 </table>
 
@@ -859,6 +862,72 @@ In case of the bridge the addresses are configured directly on the interfaces.
         </bridge>
     </interfaces>
 </host>
+```
+
+#### 2.4.7 Open vSwitch Bridge<a name="ovs_bridge"></a>
+
+The Open vSwitch bridge configuration resembles the configuration of a normal bridge - you specify the bridge ports in the same way, by using the ```<slaves>``` tag. However, on top of the normal bridge functionality the Open vSwitch allows for additional features:
+
+##### VLANs<a name="vlan_ovs_bridge"></a>
+
+The ```<vlan>``` tags define VLANs in the Open vSwitch. The semantics of this tag are different from the vlan tag that defines a device, here it takes the more traditional meaning of a VLAN. A single port can be a part of multiple VLANs, this device is then configured as a trunk device.
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;vlan&gt;</code></div></tr>
+  <tr><td colspan=3>VLAN on the Open vSwitch Bridge</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>integer</u>] <strong>tag</strong>: VLAN tag
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:</td>
+         <td>
+            <a href='#slaves'><code>&lt;slaves&gt;</code>
+         </td>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+##### Bonds<a name="bond_ovs_bridge"></a>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;bond&gt;</code></div></tr>
+  <tr><td colspan=3>Bond on the Open vSwitch Bridge</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>string</u>] <strong>id</strong>: bond id
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:</td>
+         <td>
+            <a href='#slaves'><code>&lt;slaves&gt;</code>
+         </td>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+##### Bridge Example
+
+```xml
+<ovs_bridge id="ovs1">
+    <slaves>
+        <slave id="if1"/>
+        <slave id="if2"/>
+        <slave id="if3"/>
+    </slaves>
+    <vlan tag="1">
+        <slaves>
+            <slave id="if1"/>
+        </slaves>
+    </vlan>
+    <vlan tag="2">
+        <slaves>
+            <slave id="if2"/>
+        </slaves>
+    </vlan>
+</ovs_bridge>
 ```
 
 ## 3. Task
