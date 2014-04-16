@@ -83,16 +83,19 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="3"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#host-api">host API handle</a> for the machine from the recipe spec with a specific id</tr>
+  <tr><td rowspan="4"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#host-api">host API handle</a> for the machine from the recipe spec with a specific id</tr>
   <tr><td><code>get_module(self, name, **kwargs)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
   <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
+  <tr><td><code>get_alias(self, alias)</code><td>gets the value of a previously defined alias</tr>
 </table>
 
 The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Host API](#host-api) for details on how to do that or look at the examples below.
 
 The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional keyword argument list to initialize the Test Module.
 
-Finally the `wait()` method is an equivalent for the `<ctl_wait>` tag in the recipe xml. It takes one parameter **seconds** and it's value tells the controller how long it should wait before it continues in the task execution.
+The `wait()` method is an equivalent for the `<ctl_wait>` tag in the recipe xml. It takes one parameter **seconds** and it's value tells the controller how long it should wait before it continues in the task execution.
+
+Finally the `get_alias()` method can be used to access aliases defined in the highest namespace of the recipe -- `<lnstrecipe>`.
 
 #### Examples
 
@@ -127,6 +130,20 @@ Following example shows the IcmpPing module initialization and it's execution on
    logging.info("I'll wait for 10 seconds")
    ctl.wait(10)
    logging.info("Task execution continues ...")
+```
+
+##### Controller API's `get_alias()` example
+```python
+   my_value = ctl.get_alias("my_alias")
+```
+Will return the value of *my_alias* defined like this:
+```xml
+<lnstrecipe>
+    <define>
+        <alias name="my_alias" value="my_value"/>
+    </define>
+    ...
+</lnstrecipe>
 ```
 
 ## 3. Host API<a name="host-api"></a>
