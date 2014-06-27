@@ -151,11 +151,12 @@ Will return the value of *my_alias* defined like this:
 Host API provides following methods
 
 <table>
-  <tr><td rowspan="6"><strong>HostAPI</strong><td><code>config(self, option, value, persistent=False)</code> to configure values under /proc or /sys directories</tr>
+  <tr><td rowspan="7"><strong>HostAPI</strong><td><code>config(self, option, value, persistent=False)</code> to configure values under /proc or /sys directories</tr>
   <tr><td><code>run(self, what, **kwargs)</code> to run commands or test modules on the test machines</tr>
   <tr><td><code>get_devname(self, interface_id)</code> to get the name of the interface on the test machine, e.g. eth0</tr>
   <tr><td><code>get_hwaddr(self, interface_id)</code> to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF</tr>
-  <tr><td><code>get_ip(self, interface_id, addr_number=0)</code> to get the IP address of the interface, e.g. 192.168.1.10</tr>
+  <tr><td><code>get_ip(self, interface_id, addr_number=0)</code> to get the IP address of the interface, e.g. 192.168.1.10; note that the netmask is stripped, you can get it using <code>get_prefix()</code></tr>
+  <tr><td><code>get_prefix(self, interface_id, addr_number=0)</code> to get the netmask part of the IP address of an interface, e.g. 24 for address 192.168.1.10/24</tr>
   <tr><td><code>sync_resources(self, modules=[], tools=[])</code> to manually synchronize resources to the test machine</tr>
 </table>
 
@@ -171,7 +172,7 @@ The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wi
   <tr><td><strong>tool</strong><td>string<td>run from a tool (the same as <a href="https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run"><strong>from</strong></a> in recipe xml)</tr>
 </table>
 
-The methods `get_devname()`, `get_hwaddr()`, `get_ip()` are used to get information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Method `get_ip()` takes an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
+The methods `get_devname()`, `get_hwaddr()`, `get_ip()` and `get_prefix()` are used to get information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Methods `get_ip()` and `get_prefix()` take an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
 
 The last method `sync_resources()` can be used when the controller is run with the option -r (--reduce-sync) is enabled. In this case the controller will skip resource synchronization for the specific python task and instead the user is expected to manually synchronize required resources by calling this method.
 
@@ -282,6 +283,18 @@ This example demonstrates `get_ip()` method used to get the IP address of **test
 
     ifc_ipaddr = m1.get_ip("testiface")
     m1.run("nc -l %s" % ifc_ipaddr)
+```
+
+##### Host API's `get_prefix()` example
+
+This example demonstrates `get_prefix()` method used to get the netmask part of an address of **testiface** interface.
+
+```python
+    m1 = ctl.get_host("1")
+
+    ifc_addr = m1.get_ip("testiface")
+    ifc_addr_netmask = m1.get_prefix("testiface")
+    m1.run("ip route add %s/%s dev gre0" % (ifc_addr, ifc_addr_netmask))
 ```
 
 ##### Host API's `sync_resources()` example
