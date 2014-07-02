@@ -1269,17 +1269,21 @@ Template functions are conceptually quite similar to aliases, but instead of an 
 
 #### 5.2.1 `ip(host_id, interface_id [, address_id])`<a name="ip"></a>
 
-Returns an IP address for a specific machine and interface. Third argument is optional and can be used when there are multiple IP addresses associated with a single interface.
+Returns an IP address for a specific machine and interface. Third argument is optional and can be used when there are multiple IP addresses associated with a single interface. Be aware that the function returns the address with netmask stripped. To get the netmask use the `prefix()` function as described below.
+
+#### 5.2.2 `prefix(host_id, interface_id [, address_id])`<a name="prefix"></a>
+
+Returns the prefix (netmask) of an IP address for a specific machine and interface. Third argument is optional and can be used when there are multiple IP addresses associated with a single interface.
 
 #### 5.2.3 `hwaddr(host_id, interface_id)`<a name="hwaddr"></a>
 
 Returns hardware address of specified interface.
 
-#### 5.2.2 `devname(host_id, interface_id)`<a name="devname"></a>
+#### 5.2.4 `devname(host_id, interface_id)`<a name="devname"></a>
 
 Returns the device name of a specified interface.
 
-All three above mentioned functions can be used for retrieving information from machine configs, therefore calling them is only valid within a task. See the following example on how this template can be used:
+All four above mentioned functions can be used for retrieving information from machine configs, therefore calling them is only valid within a task. See the following example on how this template can be used:
 
 ```xml
 <config option="/proc/sys/net/ipv4/conf/{devname(1,1)}/forwarding" value="1" host="1" />
