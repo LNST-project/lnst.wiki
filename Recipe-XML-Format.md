@@ -1016,7 +1016,8 @@ This tag also provides ability to run test modules of LNST. Some modules, such a
   <tr><td>Optional:<td>
            [<u>string</u>] <strong>bg_id</strong>: execute command or test in background with a specific <strong>bg_id</strong> (it will be used later to interrupt or kill it)<br>
            [<u>int</u>] <strong>timeout</strong>: failsafe timeout to terminate command execution in case it hangs<br>
-           [<u>string</u>] <strong>from</strong>: specifies a 3rd party tool to run the command from; <strong>Note</strong>: applicable with <strong>command</strong> attribute only
+           [<u>string</u>] <strong>from</strong>: specifies a 3rd party tool to run the command from; <strong>Note</strong>: applicable with <strong>command</strong> attribute only<br>
+           [<u>"pass"|"fail"</u>] <strong>expect</strong>: specifies whether the tester expects the command to <strong>fail</strong> or <strong>pass</strong>; default is <strong>pass</strong>
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td>
