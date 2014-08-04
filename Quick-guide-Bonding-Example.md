@@ -73,7 +73,7 @@ Save the following code in file recipe.xml to your controller machine.
     <task>
         <run module="IcmpPing" host="testmachine1">
             <options>
-                <option name="addr" value="{ip(testmachine2,test_bond)}"/>
+                <option name="addr" value="{ip(testmachine2, test_if3)}"/>
                 <option name="count" value="5"/>
             </options>
         </run>
