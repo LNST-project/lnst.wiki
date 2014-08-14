@@ -1145,9 +1145,7 @@ This command is exceptional in the sense that it is not executed on any of the s
   <tr><td colspan=3>Wait specified amount of time on the controller
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
-      <td> [<u>string</u>] <strong>machine</strong>: machine to run this command on<br>
-           one of following:<br>
-           [<u>int</u>] <strong>seconds</strong>: specifies number of seconds to wait
+      <td> [<u>int</u>] <strong>seconds</strong>: specifies number of seconds to wait
   <tr><td>Optional:<td><i>None</i></td></tr>
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
