@@ -47,7 +47,7 @@ Save the following code in file recipe.xml to your controller machine.
                 <eth label="test_net" id="test_if2"/>
                 <bond id="test_bond">
                     <options>
-                        <option name="mode" value="0"/>
+                        <option name="mode" value="balance-rr"/>
                         <option name="miimon" value="100"/>
                     </options>
                     <slaves>
