@@ -4,9 +4,9 @@ In the following documents we describe test modules that are distributed with th
  * [[Icmp6Ping]] - Basic IPv6 ping test
  * [[IcmpPing]] - Basic IPv4 ping test
  * [[Iperf]] - A module encapsulating the [iperf](http://sourceforge.net/projects/iperf/) test tools for measuring TCP/UDP performance
- * [[Netperf]] - A module encapsulating the [netperf](http://www.netperf.org/netperf/) test tools for measuring TCP/UDP performance 
  * [[Multicast]] - Set of tools to assess the implementation of IP multicast in Linux
  * [[NetCat]]
+ * [[Netperf]] - A module encapsulating the [netperf](http://www.netperf.org/netperf/) test tools for measuring TCP/UDP performance 
  * [[PacketAssert]] - Listen for packets with specific properties using [tcpdump](http://www.tcpdump.org/), count and evaluate them
  * [[PktCounter]] - Count incoming packets using **iptables**. This is much faster, although also less configurable than TestPacketAssert.
  * [[PktgenTx]] - Generate packets using the kernel **pktgen** module
