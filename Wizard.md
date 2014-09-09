@@ -1,0 +1,34 @@
+On this page we will learn how to use machine pool generation wizard. You have two ways of setting up your machine pool, either manually or via Wizard. For manual setting, you can use [this](https://github.com/jpirko/lnst/wiki/Set-up-Your-Machine-Pool/) tutorial. If you want to use wizard, continue reading this page.
+
+## 1. Installing Wizard
+Wizard should be already part of latest lnst release, if you are using git version, you can check if Wizard is a part of package by switching to directory where lnst is extracted and typing ```./lnst-wizard --help```. If you installed lnst via yum repository, try ```lnst-wizard --help```. Output should look like this:
+```
+Usage:
+ lnst-wizard [mode] [hostname[:port]]
+
+Modes:
+ -h, --help                display this help text and exit
+ -i, --interactive         start wizard in interactive mode (this is default mode)
+ -n, --noninteractive      start wizard in non-interactive mode
+Examples:
+ lnst-wizard --interactive
+ lnst-wizard --noninteractive 192.168.122.2
+ lnst-wizard -n 192.168.122.2:8888 192.168.122.3:9999 192.168.122.4
+```
+If no output is shown, make sure you have installed latest version of **lnst**.
+
+**REMINDER:** Don't forget to check **lnst** on slave machines as well, you should have same **lnst** version on all slaves and controller.
+
+## 2. Running Wizard
+First, make sure you have running **lnst-slave** service on machines you want to add to the machine pool. Wizard currently supports two modes, interactive and non-interactive.
+
+### 2.1 Interactive mode
+Interactive mode lets you choose machine pool directory and interfaces you wish to add on current machine as well as name of each output file. It guides you step-by-step through the whole process and is recommended for less experienced users.
+
+### 2.2 Non-interactive mode
+This mode requires list of host names, separated by space, as arguments. Each host name can also have specified port on which is **lnst** listening. This mode will automatically create machine pool directory in your home directory, at ```~/.lnst/pool/```. It cycles through all hosts, creates .xml files named after entered host names and adds all viable interfaces without asking.
+
+## 3. Notes
+As viable interface (both in interactive and non-interactive mode) is considered only **ethernet** interface in  **down** state.
+
+If no viable interface is detected, no output file will be generated. If that occurs, check host's interfaces manually, for examply with ```ip a``` utility and take corresponding actions.
