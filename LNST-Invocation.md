@@ -85,7 +85,7 @@ OPTIONS
   -p, --packet-capture            capture and log all ongoing network communication during the test
   -x, --result=FILE               file to write xml_result
   -t, --html=FILE                 generate a formatted result html
-  -s, --xslt-url=URL              URL to a XSLT document that the result xml will reference, only usefull when -x is used as well
+  -s, --xslt-url=URL              URL to a XSLT document that will be used when transforming the xml result file, only usefull when -t is used as well
   -r, --reduce-sync               reduces resource synchronization for python tasks, see documentation
 ```
 
