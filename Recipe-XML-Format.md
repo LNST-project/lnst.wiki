@@ -56,7 +56,7 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                                 </div>
                                                                             </a>
                                                                         </td>
-                                                                   </tr>
+                                                                    </tr>
                                                                 </table>
                                                             </div>
                                                         </td>
@@ -79,7 +79,15 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                         <td>
                                                                             <a href="#interface">
                                                                                 <div>
-                                                                                    <a href="#eth">&lt;eth&gt;</a><br><a href="#bonding">&lt;bond&gt;</a><br><a href="#vlan">&lt;vlan&gt;</a><br><a href="#team">&lt;team&gt;</a><br><a href="#bridge">&lt;bridge&gt;</a><br><a href="#mac-vlan">&lt;macvlan&gt;</a><br><a href="#ovs_bridge">&lt;ovs_bridge&gt;</a>
+                                                                                    <a href="#eth">&lt;eth&gt;</a><br>
+                                                                                    <a href="#bonding">&lt;bond&gt;</a><br>
+                                                                                    <a href="#vlan">&lt;vlan&gt;</a><br>
+                                                                                    <a href="#team">&lt;team&gt;</a><br>
+                                                                                    <a href="#bridge">&lt;bridge&gt;</a><br>
+                                                                                    <a href="#mac-vlan">&lt;macvlan&gt;</a><br>
+                                                                                    <a href="#ovs_bridge">&lt;ovs_bridge&gt;</a><br>
+                                                                                    <a href="#lo">&lt;lo&gt;</a><br>
+                                                                                    <a href="#vti">&lt;vti&gt;</a><br>
                                                                                 </div>
                                                                             </a>
                                                                         </td>
@@ -105,13 +113,14 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                   </tr>
+                                                                                                    </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </table>
-                                                                                <div></div>
+                                                                            </div>
+                                                                            <div>
                                                                                 <table>
                                                                                     <tr>
                                                                                         <td>
@@ -132,13 +141,14 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                   </tr>
+                                                                                                    </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </table>
-                                                                                <div></div>
+                                                                            </div>
+                                                                            <div>
                                                                                 <table>
                                                                                     <tr>
                                                                                         <td>
@@ -159,13 +169,13 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                   </tr>
+                                                                                                    </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
                                                                                     </tr>
                                                                                 </table>
-                                                                                <div></div>
+                                                                            </div><div>
                                                                                 <table>
                                                                                     <tr>
                                                                                         <td>
@@ -186,7 +196,89 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                                                                                                 </div>
                                                                                                             </a>
                                                                                                         </td>
-                                                                                                   </tr>
+                                                                                                    </tr>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                </table>
+                                                                            </div>
+                                                                        </td>
+                                                                    </tr>
+                                                                </table>
+                                                            </div>
+                                                            <div>
+                                                                <table>
+                                                                    <tr>
+                                                                        <td>
+                                                                            <div>
+                                                                                <a href="#veth_pair">&lt;veth_pair&gt;</a>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div>
+                                                                                <table>
+                                                                                    <tr>
+                                                                                        <td>
+                                                                                            <div>
+                                                                                                <a href="#veth">&lt;veth&gt;</a>
+                                                                                            </div>
+                                                                                        </td>
+                                                                                        <td>
+                                                                                            <div>
+                                                                                                <table>
+                                                                                                    <tr>
+                                                                                                        <td>
+                                                                                                            <a href="#addresses">
+                                                                                                                <div>
+                                                                                                                    &lt;addresses&gt;
+                                                                                                                </div>
+                                                                                                            </a>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div>
+                                                                                                                <table>
+                                                                                                                    <tr>
+                                                                                                                        <td>
+                                                                                                                            <a href="#address">
+                                                                                                                                <div>
+                                                                                                                                    &lt;address&gt;
+                                                                                                                                </div>
+                                                                                                                            </a>
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                </table>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                    </tr>
+                                                                                                </table>
+                                                                                            </div>
+                                                                                            <div>
+                                                                                                <table>
+                                                                                                    <tr>
+                                                                                                        <td>
+                                                                                                            <a href="#options">
+                                                                                                                <div>
+                                                                                                                    &lt;options&gt;
+                                                                                                                </div>
+                                                                                                            </a>
+                                                                                                        </td>
+                                                                                                        <td>
+                                                                                                            <div>
+                                                                                                                <table>
+                                                                                                                    <tr>
+                                                                                                                        <td>
+                                                                                                                            <a href="#option">
+                                                                                                                                <div>
+                                                                                                                                    &lt;option&gt;
+                                                                                                                                </div>
+                                                                                                                            </a>
+                                                                                                                        </td>
+                                                                                                                    </tr>
+                                                                                                                </table>
+                                                                                                            </div>
+                                                                                                        </td>
+                                                                                                    </tr>
                                                                                                 </table>
                                                                                             </div>
                                                                                         </td>
@@ -223,51 +315,56 @@ Here is a map of the XML format. To get a description of a tag, click on its nam
                                 <table>
                                     <tr>
                                         <td>
-                                         
-                                                <div>
-                                                    <a href="#run">&lt;run&gt;</a><br><a href="#ctl_wait">&lt;ctl_wait&gt;</a><br><a href="#kill-intr-wait">&lt;wait&gt;</a><br><a href="#kill-intr-wait">&lt;kill&gt;</a><br><a href="#kill-intr-wait">&lt;intr&gt;</a><br><a href="#config">&lt;config&gt;</a><br>
-                                                </div>
-                                            </a>
-                                        </td>
-                                        <td>
+
                                             <div>
-                                                <table>
-                                                    <tr>
-                                                        <td>
-                                                            <a href="#test_options">
-                                                                <div>
-                                                                    &lt;options&gt;
-                                                                </div>
-                                                            </a>
-                                                        </td>
-                                                        <td>
-                                                            <div>
-                                                                <table>
-                                                                    <tr>
-                                                                        <td>
-                                                                            <a href="#test_option">
-                                                                                <div>
-                                                                                    &lt;option&gt;
-                                                                                </div>
-                                                                            </a>
-                                                                        </td>
-                                                                   </tr>
-                                                                </table>
-                                                            </div>
-                                                        </td>
-                                                    </tr>
-                                                </table>
+                                                <a href="#run">&lt;run&gt;</a><br>
+                                                <a href="#ctl_wait">&lt;ctl_wait&gt;</a><br>
+                                                <a href="#kill-intr-wait">&lt;wait&gt;</a><br>
+                                                <a href="#kill-intr-wait">&lt;kill&gt;</a><br>
+                                                <a href="#kill-intr-wait">&lt;intr&gt;</a><br>
+                                                <a href="#config">&lt;config&gt;</a>
                                             </div>
-                                        </td>
-                                    </tr>
-                                </table>
-                            </div>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </td>
-    </tr>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <table>
+                                                <tr>
+                                                    <td>
+                                                        <a href="#test_options">
+                                                            <div>
+                                                                &lt;options&gt;
+                                                            </div>
+                                                        </a>
+                                                    </td>
+                                                    <td>
+                                                        <div>
+                                                            <table>
+                                                                <tr>
+                                                                    <td>
+                                                                        <a href="#test_option">
+                                                                            <div>
+                                                                                &lt;option&gt;
+                                                                            </div>
+                                                                        </a>
+                                                                    </td>
+                                                                </tr>
+                                                            </table>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </td>
+</tr>
 </table>
 
 ## 1. Recipe Structure
@@ -401,19 +498,38 @@ The second (and far more complicated) part of machine specification is the **net
            <a href="#interface"><code>&lt;vlan&gt;</code></a><br>
            <a href="#interface"><code>&lt;bridge&gt;</code></a><br>
            <a href="#interface"><code>&lt;macvlan&gt;</code></a><br>
-           <a href="#interface"><code>&lt;ovs_bridge&gt;</code></a>
+           <a href="#interface"><code>&lt;ovs_bridge&gt;</code></a><br>
+           <a href="#interface"><code>&lt;lo&gt;</code></a><br>
+           <a href="#interface"><code>&lt;vti&gt;</code></a><br>
+           <a href="#veth_pair"><code>&lt;veth_pair&gt;</code></a>
   </tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code>, <code>&lt;ovs_bridge&gt;</code> <a name="interface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;veth_pair&gt;</code><a name="veth_pair"></a></div></tr>
+  <tr><td colspan=3>Tag containing a pair of <code>&lt;veth&gt;</code> tags
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:<td><i>None</i></td></tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:
+      <td>
+           <a href="#interface"><code>&lt;veth&gt;</code></a> <strong>Note</strong>: the <code>&lt;veth&gt;</code> tag needs to be specified twice<br>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+</table>
+
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code>, <code>&lt;ovs_bridge&gt;</code>, <code>&lt;lo&gt;</code>, <code>&lt;vti&gt;</code>, <code>&lt;veth&gt;</code> <a name="interface"></a></div></tr>
   <tr><td colspan=3>Test interface configuration
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
       <td>[<u>string</u>] <strong>id</strong>: unique identifier of the interface <br>
       [<u>string</u>] <strong>label</strong>: an interface label indicating which interfaces can talk to each other; <strong>Note</strong>: applicable to <code>&lt;eth&gt;</code> only
-  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td>Optional:
+      <td>[<u>string</u>] <strong>netns</strong>: specifies which network namespace should the interface be moved to or created in
+      </td></tr>
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:
@@ -421,7 +537,7 @@ The second (and far more complicated) part of machine specification is the **net
         <a href='#addresses'><code>&lt;addresses&gt;</code></a><br>
         <a href='#options'><code>&lt;options&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code><br>
         <a href='#params_iface'><code>&lt;params&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;eth&gt;</code> only <br>
-        <a href='#slaves'><code>&lt;slaves&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code> <br>
+        <a href='#slaves'><code>&lt;slaves&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code>, <code>&lt;lo&gt;</code>, <code>&lt;vti&gt;</code> and <code>&lt;veth&gt;</code><br>
         <a href='#vlan_ovs_bridge'><code>&lt;vlan&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;ovs_bridge&gt;</code> only <br>
         <a href='#bond_ovs_bridge'><code>&lt;bond&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;ovs_bridge&gt;</code> only
   </tr>
@@ -908,7 +1024,7 @@ The ```<vlan>``` tags define VLANs in the Open vSwitch. The semantics of this ta
   <tr><td>Optional:<td><i>None</i></td></tr>
 </table>
 
-##### Bridge Example
+##### Open vSwitch Bridge Example
 
 ```xml
 <ovs_bridge id="ovs1">
@@ -928,6 +1044,56 @@ The ```<vlan>``` tags define VLANs in the Open vSwitch. The semantics of this ta
         </slaves>
     </vlan>
 </ovs_bridge>
+```
+#### 2.4.8 Loopback<a name="lo"></a>
+The ``<lo>`` tag can be used for only basic configuration of the loopback device - setting IP addresses. The more important use of the tag is to associate it with an ID that the user can use later in the recipe if he needs to work with the loopback device.
+
+There is one more specific property that the loopback has - there can only be one loopback device present, per network namespace. If this rule is broken LNST will not execute the recipe.
+
+##### Loopback Example
+```xml
+<lo id="loopback">
+    <addresses>
+        <address>192.168.2.2/24</address>
+    </addresses>
+</lo>
+```
+
+#### 2.4.9 Virtual Tunnel Interface (VTI)<a name="vti"></a>
+The virtual tunnel interface can be used to create IPSec tunnels over normal connections.
+
+##### Options
+The vti interface accepts 3 options:
+* ***key*** the only ***mandatory*** option that is used to identify the device with regards to xfrm IPSec policies
+* ***local*** specifies IP address that is used as the local endpoint for the IPSec tunnel
+* ***remote*** specifies IP address that is used as the remote endpoint for the IPSec tunnel
+
+##### VTI Example
+```xml
+<vti id="vti">
+    <options>
+        <option name="local" value="1.1.1.1"/>
+        <option name="remote" value="1.1.1.2"/>
+        <option name="key" value="1"/>
+    </options>
+</vti>
+```
+
+#### 2.4.9 Virtual Ethernet (veth)<a name="veth"></a>
+The main use case for virtual ethernet interfaces is in combination with network namespaces where they can be used to connect two namespaces as two machines would be by an ethernet cable. VEth interfaces are always created in pairs which is why we use a parent tag ```<veth_pair>``` which contains ***exactly*** two ```<veth>``` tags.
+
+VEth configuration itself is very similar to basic ethernet interfaces except that you don't specify the ***label*** attribute.
+
+##### VEth example
+```xml
+<veth_pair>
+    <veth id="veth1" netns="secure">
+        <addresses>
+            <address>192.168.1.1/24</address>
+        </addresses>
+    </veth>
+    <veth id="veth2"/>
+</veth_pair>
 ```
 
 ## 3. Task
@@ -1017,7 +1183,8 @@ This tag also provides ability to run test modules of LNST. Some modules, such a
            [<u>string</u>] <strong>bg_id</strong>: execute command or test in background with a specific <strong>bg_id</strong> (it will be used later to interrupt or kill it)<br>
            [<u>int</u>] <strong>timeout</strong>: failsafe timeout to terminate command execution in case it hangs<br>
            [<u>string</u>] <strong>from</strong>: specifies a 3rd party tool to run the command from; <strong>Note</strong>: applicable with <strong>command</strong> attribute only<br>
-           [<u>"pass"|"fail"</u>] <strong>expect</strong>: specifies whether the tester expects the command to <strong>fail</strong> or <strong>pass</strong>; default is <strong>pass</strong>
+           [<u>"pass"|"fail"</u>] <strong>expect</strong>: specifies whether the tester expects the command to <strong>fail</strong> or <strong>pass</strong>; default is <strong>pass</strong><br>
+           [<u>string</u>] <strong>netns</strong>: specifies which network namespace should the command be run in
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
   <tr><td>Optional:<td>
@@ -1171,7 +1338,9 @@ System config is the native way for making changes in system configuration throu
       <td> [<u>string</u>] <strong>host</strong>: machine to run this command on<br>
            [<u>string</u>] <strong>option</strong>: specifies a path to variable in /proc fs<br>
            [<u>string</u>] <strong>value</strong>: specifies a value to set for the variable set in option attribute
-  <tr><td>Optional:<td> [<u>string</u>] <strong>persistent</strong>: if set to true variable's value will not be restored after the task is finished
+  <tr><td>Optional:
+      <td> [<u>string</u>] <strong>persistent</strong>: if set to true variable's value will not be restored after the task is finished<br>
+           [<u>string</u>] <strong>netns</strong>: specifies which network namespace should be configured
   </tr>
   <tr><td rowspan=2><strong>Children:</strong></td>
       <td>Required:<td><i>None</i></td></tr>
