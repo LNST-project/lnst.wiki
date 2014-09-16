@@ -151,7 +151,7 @@ Will return the value of *my_alias* defined like this:
 Host API provides following methods
 
 <table>
-  <tr><td rowspan="7"><strong>HostAPI</strong><td><code>config(self, option, value, persistent=False)</code> to configure values under /proc or /sys directories</tr>
+  <tr><td rowspan="7"><strong>HostAPI</strong><td><code>config(self, option, value, persistent=False, netns=None)</code> to configure values under /proc or /sys directories</tr>
   <tr><td><code>run(self, what, **kwargs)</code> to run commands or test modules on the test machines</tr>
   <tr><td><code>get_devname(self, interface_id)</code> to get the name of the interface on the test machine, e.g. eth0</tr>
   <tr><td><code>get_hwaddr(self, interface_id)</code> to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF</tr>
@@ -160,16 +160,17 @@ Host API provides following methods
   <tr><td><code>sync_resources(self, modules=[], tools=[])</code> to manually synchronize resources to the test machine</tr>
 </table>
 
-The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config) command used in the recipe xml. It takes three parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks.
+The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config) command used in the recipe xml. It takes optional parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks. The optional **netns** parameter controls which network namespace should be configured.
 
 The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run) command used in the recipe xml. The parameter **what** is used to pass either Test Module handle obtained thorugh the Host API's `get_module()` method or string containing a command to be run on the command line. This method takes following keyword arguments that modify its behaviour. For the usage see the examples section below.
 
 <table>
-  <tr><td rowspan="5"><strong><code>run()</code></strong><td colspan="3" align="center"><strong>**kwargs</strong></tr>
+  <tr><td rowspan="6"><strong><code>run()</code></strong><td colspan="3" align="center"><strong>**kwargs</strong></tr>
   <tr><td><strong>bg</strong><td>boolean<td>if set to True the command will be run in background</tr>
   <tr><td><strong>expect</strong><td>["pass"|"fail"]<td>if set to "fail" the command is expected to fail - in other words if it succeeds this is considered as the testcase failed </tr>
   <tr><td><strong>timeout</strong><td>integer<td>time limit in seconds</tr>
   <tr><td><strong>tool</strong><td>string<td>run from a tool (the same as <a href="https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run"><strong>from</strong></a> in recipe xml)</tr>
+  <tr><td><strong>netns</strong><td>string<td>run the command in a specified network namespace</tr>
 </table>
 
 The methods `get_devname()`, `get_hwaddr()`, `get_ip()` and `get_prefix()` are used to get information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Methods `get_ip()` and `get_prefix()` take an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
