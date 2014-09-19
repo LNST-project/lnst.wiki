@@ -1,19 +1,19 @@
 On this page we will learn how to use the machine pool generation wizard. You have two ways of setting up your machine pool, either manually or via Wizard. For manual setting, you can use [this](https://github.com/jpirko/lnst/wiki/Set-up-Your-Machine-Pool/) tutorial. If you want to use wizard, continue reading this page.
 
 ## 1. Installing Wizard
-Wizard should be already part of the latest lnst release, if you are using the git version, you can check if the Wizard is a part of the package by switching to the directory where the lnst is extracted and typing ```./lnst-wizard --help```. If you installed lnst via the yum repository, try ```lnst-wizard --help```. Output should look like this:
+Wizard should be already part of the latest lnst release, if you are using the git version, you can check if the Wizard is a part of the package by switching to the directory where the lnst is extracted and typing ```./lnst-pool-wizard --help```. If you installed lnst via the yum repository, try ```lnst-pool-wizard --help```. Output should look like this:
 ```
 Usage:
- lnst-wizard [mode] [hostname[:port]]
+ lnst-pool-wizard [mode] [hostname[:port]]
 
 Modes:
  -h, --help                display this help text and exit
  -i, --interactive         start wizard in interactive mode (this is default mode)
  -n, --noninteractive      start wizard in non-interactive mode
 Examples:
- lnst-wizard --interactive
- lnst-wizard --noninteractive 192.168.122.2
- lnst-wizard -n 192.168.122.2:8888 192.168.122.3:9999 192.168.122.4
+ lnst-pool-wizard --interactive
+ lnst-pool-wizard --noninteractive 192.168.122.2
+ lnst-pool-wizard -n 192.168.122.2:8888 192.168.122.3:9999 192.168.122.4
 ```
 If no output is shown, make sure you have installed the latest version of **lnst**.
 
