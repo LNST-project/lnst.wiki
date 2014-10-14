@@ -10,7 +10,7 @@ This test module accepts these options:
 
 <table>
     <tr><td><code>role</code><td>accepted values are: <strong>client</strong> or <strong>server</strong>. This option is <strong>mandatory</strong> and determines the role of the slave machine this test is being run on.</tr>
- <tr><td><code>duration</code><td> in seconds, specifies how long will the test be running. By default it is set to 60 seconds for the client, and unlimited for the server.</tr>
+ <tr><td><code>duration</code><td> in seconds, specifies how long will the test be running. By default it is set to 10 seconds for the client, and unlimited for the server.</tr>
  <tr><td><code>threshold</code><td> in <strong>[kMGT]bits/sec</strong> or <strong>[kMGT]bytes/sec</strong> ( e.g. 1.2 Mbits/sec or 1.2 Mbytes/sec) determines the lowest network performance throughput needed for the test to succeed. The default value is <strong>0 bits/sec</strong>.</tr>
  <tr><td><code>netperf_opts</code><td> gives you the ability to provide any additional arguments that should be passed to the <strong>netperf</strong> or <strong>netserver</strong> command.</tr>
  <tr><td><code>netperf_server</code><td> expects an IP address or the hostname of the machine where a <strong>netserver</strong> command is running. This option is <strong>mandatory</strong> when <strong>role=client</strong>.</tr>
