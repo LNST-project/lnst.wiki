@@ -56,8 +56,11 @@ Let's assume that your Python program you're using for the task execution is cal
     m1.run("echo %s" % devname, timeout=30)
 
     # prepare a module for execution
-    ping_mod = ctl.get_module("IcmpPing", addr=m2.get_ip("testiface", 0),
-                              count=40, interval=0.2, limit_rate=95)
+    ping_mod = ctl.get_module("IcmpPing", options={
+                                  "addr": m2.get_ip("testiface", 0),
+                                  "count": 40,
+                                  "interval": 0.2,
+                                  "limit_rate": 95})
 
     # run the module twice on machine one
     ping_test = m1.run(ping_mod, timeout=30)
@@ -84,14 +87,14 @@ The controller handle provides following methods
 
 <table>
   <tr><td rowspan="4"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#host-api">host API handle</a> for the machine from the recipe spec with a specific id</tr>
-  <tr><td><code>get_module(self, name, **kwargs)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
+  <tr><td><code>get_module(self, name, options)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
   <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
   <tr><td><code>get_alias(self, alias)</code><td>gets the value of a previously defined alias</tr>
 </table>
 
 The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Host API](#host-api) for details on how to do that or look at the examples below.
 
-The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional keyword argument list to initialize the Test Module.
+The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional **options** dictionary to initialize the Test Module.
 
 The `wait()` method is an equivalent for the `<ctl_wait>` tag in the recipe xml. It takes one parameter **seconds** and it's value tells the controller how long it should wait before it continues in the task execution.
 
@@ -120,8 +123,11 @@ Following example shows the IcmpPing module initialization and it's execution on
    m1 = ctl.get_host("1")
    m2 = ctl.get_host("2")
 
-   ping_module = ctl.get_module("IcmpPing", addr=m2.get_ip("testiface", 0),
-                              count=40, interval=0.2, limit_rate=95)
+   ping_module = ctl.get_module("IcmpPing", options={
+                                  "addr": m2.get_ip("testiface", 0),
+                                  "count": 40,
+                                  "interval": 0.2,
+                                  "limit_rate": 95})
    m1.run(ping_module)
 ```
 
@@ -223,7 +229,10 @@ Still not very useful, right? So, next example further extends the previous exam
     ifc_ipaddr = m1.get_ip("testiface")
     nc_cmd = m1.run("nc -l %s %s" % (ifc_ipaddr, listen_port), bg=True)
 
-    nc_module = ctl.get_module("NetCat", addr=ifc_ipaddr, port=listen_port, duration=30)
+    nc_module = ctl.get_module("NetCat", options={
+                                   "addr": ifc_ipaddr,
+                                   "port": listen_port,
+                                   "duration": 30})
     m2.run(nc_module)
 
     nc_cmd.wait()
@@ -339,7 +348,10 @@ Keep in mind that after issuing the `kill()` method the command results are disp
     ifc_ipaddr = m1.get_ip("testiface")
     nc_cmd = m1.run("nc -l %s %s" % (ifc_ipaddr, listen_port), bg=True)
 
-    nc_module = ctl.get_module("NetCat", addr=ifc_ipaddr, port=listen_port, duration=30)
+    nc_module = ctl.get_module("NetCat", options={
+                                   "addr": ifc_ipaddr,
+                                   "port": listen_port,
+                                   "duration": 30})
     m2.run(nc_module)
 
     nc_cmd.wait()
