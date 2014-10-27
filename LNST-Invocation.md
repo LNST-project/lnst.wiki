@@ -138,7 +138,7 @@ We also store logs on slave machines so that in case something goes wrong there 
 
 The **debug** files contain more in-depth information about what is happening, which is useful when testing out new features or figuring out what is going wrong. The **info** files contain a "filtered" output containing only the most important information about the recipe execution.
 
-For example, suppose that you ran a recipe called **recipe1.xml** that runs a test on two machines with IP addresses **192.168.122.109** and **192.168.122.30**. This is how the results from this recipe will be structured on the controller machine:
+For example, suppose that you ran a recipe called **recipe1.xml** that runs a test on two machines with ids **slave1** and **slave2**. This is how the results from this recipe will be structured on the controller machine:
 ```
 $ ls -R ~/.lnst/logs/
 ~/.lnst/logs/:
