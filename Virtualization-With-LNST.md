@@ -10,6 +10,7 @@ To set LNST up with virtual machines, there are several conditions you will need
 * Each VM must have a controller interface configured properly
 * Each slave must be marked as virtual using the `libvirt_domain` parameter
 * **lnst-ctl** must be run as root
+* **allow_virtual** option must be enabled for lnst-ctl
 
 The most important part is marking the machines as virtual in slavemachine config files in the pool. Here is an example of such a configuration:
 ```xml
