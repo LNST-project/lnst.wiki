@@ -28,6 +28,7 @@ test_tool_dirs = ./test_tools
 test_module_dirs = ./test_modules
 log_dir = ./Logs
 resource_dir =
+allow_virtual = false
 ```
 
 This page will only cover the **[environment]** section, the **[colour]** section, that configures terminal output colouring, is covered [here](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring). The environment section contains these options:
@@ -38,6 +39,7 @@ This page will only cover the **[environment]** section, the **[colour]** sectio
 * **test_module_dirs** again accepts a list of directories separated by white-spaces. These directories will be searched when looking up test modules.
 * **log_dir** option can be used to redirect where the logs should be written. The accepted value is a directory path, the directory will be created if it doesn't exist yet.
 * **resource_dir** option specifies, where are the generic resources for LNST (such as XML schemas) installed. This option is set during the installation and generally doesn't need to be changed (unless you know what you're doing!).
+* **allow_virtual** option accepts a boolean value which controlls whether or not the LNST controller is allowed to match against virtual configurations where the network topology will be created dynamically through libvirt.
 
 ## 3. Slave configuration
 
