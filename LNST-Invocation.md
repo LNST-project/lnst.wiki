@@ -75,18 +75,19 @@ Usage: ./lnst-ctl [OPTIONS...] ACTION [RECIPES...]
 ACTION = [ run | config_only | deconfigure | match_setup ]
 
 OPTIONS
-  -a, --define-alias name=value   define top-level alias
   -A, --override-alias name=value define top-level alias that will override any other definitions in the recipe
+  -a, --define-alias name=value   define top-level alias
   -c, --config=FILE               load additional config file
   -d, --debug                     emit debugging messages
   -h, --help                      print this message
   -m, --no-colours                disable coloured terminal output
   -o, --disable-pool-checks       don't check the availability of machines in the pool
   -p, --packet-capture            capture and log all ongoing network communication during the test
-  -x, --result=FILE               file to write xml_result
-  -t, --html=FILE                 generate a formatted result html
-  -s, --xslt-url=URL              URL to a XSLT document that will be used when transforming the xml result file, only usefull when -t is used as well
   -r, --reduce-sync               reduces resource synchronization for python tasks, see documentation
+  -s, --xslt-url=URL              URL to a XSLT document that will be used when transforming the xml result file, only useful when -t is used as well
+  -t, --html=FILE                 generate a formatted result html
+  -u, --multi-match               run each recipe with every pool match possible
+  -x, --result=FILE               file to write xml_result
 ```
 
 Option **-o** was explained earlier, and the options **-h** and **-m** are self explanatory.
@@ -95,10 +96,11 @@ Option **-o** was explained earlier, and the options **-h** and **-m** are self 
 * **-c** accepts a filename as an argument. The provided file will be loaded as an additional configuration file after the standard configuration files have been read. The file **MUST** exist. This option is useful when automatizing the lnst-ctl runs which sometimes need different configurations. Read more about lnst configuration [here](https://github.com/jpirko/lnst/wiki/Configure-LNST)
 * **-d** as was mentioned before will enable debugging messages that will give you greater insight into what is LNST doing at the moment, which makes it very useful when things go wrong with LNST.
 * **-p** will enable packet capture on all machines via the use of **tcpdump**, the captured packets are stored in a file and transmitted to the controller machines and you will be able to find them in the log directory for the specific test. This is useful when you want to know exactly what happened in the network.
-* **-x** will make LNST create an xml file containing structured result data created from the recipe execution. The option accepts a target filename as an argument. This can be useful for storing the data or using it in other applications.
-* **-t** will create a formatted html file of result data created during this controller run. To do this the xml file from the ```-x``` option is created as an internal structure and trasformed using an XSLT document.
-* **-s** can be used to set which XSLT document should be used for the transformation. The default is http://www.lnst-project.org/files/result_xslt/xml_to_html.xsl
 * **-r** will disable synchronization of module and tool resources to slave machines, when **python tasks** are used in the recipe. Instead the user can manually synchronize resources from the python task itself. This option has no effect if the recipe only contains xml tasks.
+* **-s** can be used to set which XSLT document should be used for the transformation. The default is http://www.lnst-project.org/files/result_xslt/xml_to_html.xsl
+* **-t** will create a formatted html file of result data created during this controller run. To do this the xml file from the ```-x``` option is created as an internal structure and trasformed using an XSLT document.
+* **-u** enables multi-matching of recipes. This means that each specified recipe will be run with each possible match in the current pool. This is usefull when writing generic recipes that are very portable.
+* **-x** will make LNST create an xml file containing structured result data created from the recipe execution. The option accepts a target filename as an argument. This can be useful for storing the data or using it in other applications.
 
 ## 7. Test results
 
@@ -111,11 +113,11 @@ LNST keeps all the logs that are created during test execution. You can find the
     debug
     info                                          summary logs from one controller run, contains PASS/FAIL results for all recipes
 
-[<log_dir>/<timestamp>/<recipe>/]                 logs related to one specific recipe
+[<log_dir>/<timestamp>/<recipe>_match_N/]         logs related to N-th match of a specific recipe
     debug
     info                                          these files contain a union of all the slave and controller logs of this recipe
 
-[<log_dir>/<timestamp>/<recipe>/<hostname>/]
+[<log_dir>/<timestamp>/<recipe>_match_N/<host_id>/]
     debug
     info                                          these files contain logs only from individual slave machines
 ```
@@ -145,13 +147,13 @@ $ ls -R ~/.lnst/logs/
 ~/.lnst/logs/2013-01-10_10:40:23:
 debug  info  recipe1
 
-~/.lnst/logs/2013-01-10_10:40:23/recipe1:
+~/.lnst/logs/2013-01-10_10:40:23/recipe1_match_1:
 192.168.122.109  192.168.122.30  debug  info
 
-~/.lnst/logs/2013-01-10_10:40:23/recipe1/192.168.122.109:
+~/.lnst/logs/2013-01-10_10:40:23/recipe1_match_1/slave1:
 debug  info
 
-~/.lnst/logs/2013-01-10_10:40:23/recipe1/192.168.122.30:
+~/.lnst/logs/2013-01-10_10:40:23/recipe1_match_1/slave2:
 debug  info
 ```
 
