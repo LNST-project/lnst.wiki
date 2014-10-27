@@ -86,13 +86,32 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="4"><strong>ControllerAPI</strong><td><code>get_host(self, host_id)</code><td>to get a <a href="#host-api">host API handle</a> for the machine from the recipe spec with a specific id</tr>
-  <tr><td><code>get_module(self, name, options)</code><td>to get a <a href="#module-api">test module API handle</a></tr>
-  <tr><td><code>wait(self, seconds)</code><td>to make controller wait for a specific amount of seconds</tr>
-  <tr><td><code>get_alias(self, alias)</code><td>gets the value of a previously defined alias</tr>
+  <tr><td rowspan="6"><strong>ControllerAPI</strong></td></tr>
+  <tr>
+      <td><code>get_host(self, host_id)</code>
+      <td>to get a <a href="#host-api">HostAPI handle</a> for the machine from the recipe spec with a specific id</td>
+  </tr>
+  <tr>
+      <td><code>get_hosts(self)</code>
+      <td>returns a dictionary that maps host_ids to HostAPI objects</td>
+  </tr>
+  <tr>
+      <td><code>get_module(self, name, options)</code>
+      <td>to get a <a href="#module-api">test module API handle</a>
+  </tr>
+  <tr>
+      <td><code>wait(self, seconds)</code>
+      <td>to make controller wait for a specific amount of seconds
+  </tr>
+  <tr>
+      <td><code>get_alias(self, alias)</code>
+      <td>gets the value of a previously defined alias
+  </tr>
 </table>
 
 The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Host API](#host-api) for details on how to do that or look at the examples below.
+
+The `get_hosts()` method returns a dictionary that maps host_ids of all configured hosts to a HostAPI object.
 
 The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional **options** dictionary to initialize the Test Module.
 
@@ -157,13 +176,45 @@ Will return the value of *my_alias* defined like this:
 Host API provides following methods
 
 <table>
-  <tr><td rowspan="7"><strong>HostAPI</strong><td><code>config(self, option, value, persistent=False, netns=None)</code> to configure values under /proc or /sys directories</tr>
-  <tr><td><code>run(self, what, **kwargs)</code> to run commands or test modules on the test machines</tr>
-  <tr><td><code>get_devname(self, interface_id)</code> to get the name of the interface on the test machine, e.g. eth0</tr>
-  <tr><td><code>get_hwaddr(self, interface_id)</code> to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF</tr>
-  <tr><td><code>get_ip(self, interface_id, addr_number=0)</code> to get the IP address of the interface, e.g. 192.168.1.10; note that the netmask is stripped, you can get it using <code>get_prefix()</code></tr>
-  <tr><td><code>get_prefix(self, interface_id, addr_number=0)</code> to get the netmask part of the IP address of an interface, e.g. 24 for address 192.168.1.10/24</tr>
-  <tr><td><code>sync_resources(self, modules=[], tools=[])</code> to manually synchronize resources to the test machine</tr>
+  <tr>
+      <td rowspan="8"><strong>HostAPI</strong>
+  </tr>
+  <tr>
+      <td><code>config(self, option, value, persistent=False, netns=None)</code>
+      <td>to configure values under /proc or /sys directories
+  </tr>
+  <tr>
+      <td><code>run(self, what, **kwargs)</code>
+      <td>to run commands or test modules on the test machines
+  </tr>
+  <tr>
+      <td><code>get_device(self, interface_id)</code>
+      <td>returns an InterfaceAPI object that can be used to access the specified interface
+  </tr>
+  <tr>
+      <td><code>get_devices(self)</code>
+      <td>returns a dictionary mapping interface_id to InterfaceAPI objects of all configured interfaces on the host
+  </tr>
+  <tr>
+      <td><code>get_devname(self, interface_id)</code>
+      <td>to get the name of the interface on the test machine, e.g. eth0
+  </tr>
+  <tr>
+      <td><code>get_hwaddr(self, interface_id)</code>
+      <td>to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF
+  </tr>
+  <tr>
+      <td><code>get_ip(self, interface_id, addr_number=0)</code>
+      <td>to get the IP address of the interface, e.g. 192.168.1.10; note that the netmask is stripped, you can get it using <code>get_prefix()</code>
+  </tr>
+  <tr>
+      <td><code>get_prefix(self, interface_id, addr_number=0)</code>
+      <td>to get the netmask part of the IP address of an interface, e.g. 24 for address 192.168.1.10/24
+  </tr>
+  <tr>
+      <td><code>sync_resources(self, modules=[], tools=[])</code>
+      <td>to manually synchronize resources to the test machine
+  </tr>
 </table>
 
 The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config) command used in the recipe xml. It takes optional parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks. The optional **netns** parameter controls which network namespace should be configured.
