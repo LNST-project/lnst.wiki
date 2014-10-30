@@ -177,7 +177,7 @@ Host API provides following methods
 
 <table>
   <tr>
-      <td rowspan="8"><strong>HostAPI</strong>
+      <td rowspan="10"><strong>HostAPI</strong>
   </tr>
   <tr>
       <td><code>config(self, option, value, persistent=False, netns=None)</code>
@@ -369,7 +369,7 @@ This example demonstrates `sync_resources()` method used to synchronize the **Ic
 
 ## 4. Module API<a name="module-api"/>
 
-Module API does not provide any methods that can be directly used. It's only API class representing a module. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api).
+Module API is an API class representing a module, other than that it doesn't do much, it's just a convenient way to store the module name and module options. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api), it can be used more than once and the method `set_options()` can be used to change the options.
 
 ## 5. Process API<a name="process-api"/>
 
@@ -438,3 +438,41 @@ Following example shows the usage of the `kill()` method. This example will star
     ctl.wait(60)
     stress_bg.kill()
 ```
+
+## 5. Interface API<a name="interface-api"/>
+
+InterfaceAPI instances provide an interface to access interface attributes such as hardware address or ip addresses. The class supports the following methods:
+
+<table>
+  <tr>
+    <td rowspan="8"><strong>InterfaceAPI</strong>
+  </tr>
+  <tr>
+    <td><code>get_id(self)</code>
+    <td>returns the id of the interface that was used in the recipe
+  </tr>
+  <tr>
+    <td><code>get_network(self)</code>
+    <td>returns the network label that was used in the recipe
+  </tr>
+  <tr>
+    <td><code>get_devname(self)</code>
+    <td>returns the device name of the interface
+  </tr>
+  <tr>
+    <td><code>get_hwaddr(self)</code>
+    <td>returns the hardware address of the interfaec
+  </tr>
+  <tr>
+    <td><code>get_ip_addr(self, ip_index)</code>
+    <td>returns an ip address specified by it's index, the value is just the address, without the network mask
+  </tr>
+  <tr>
+    <td><code>get_ip_addrs(self)</code>
+    <td>returns a list of all ip addresses of the interface, values are tuples of the address and the network mask
+  </tr>
+  <tr>
+    <td><code>get_ip_prefix(self, ip_index)</code>
+    <td>returns the network mask length of the ip address specified by the index
+  </tr>
+</table>
