@@ -8,7 +8,16 @@ Note that the **machine requirements** description still needs to be provided as
 
 ## 1. Usage in LNST recipe
 
-Let's assume that your Python program you're using for the task execution is called **task_check_ping.py**. To include it in the recipe use following code:
+Let's assume that your Python program you're using for the task execution is called **task_check_ping.py**
+and in your current directory there's a recipe **my_recipe.xml**:
+
+```shell
+$ ls .
+my_recipe.xml
+task_check_ping.py
+```
+
+To include the python script in your recipe use following code:
 
 ```xml
 <lnstrecipe>
@@ -37,6 +46,8 @@ Let's assume that your Python program you're using for the task execution is cal
     <task python="task_check_ping.py"/>
 </lnstrecipe>
 ```
+
+> NOTE: The python task pathnames are relative to the pathname of recipe that calls them
 
 ### 1.1 Content of the task_check_ping.py
 
