@@ -22,7 +22,7 @@ To include the python script in your recipe use following code:
 ```xml
 <lnstrecipe>
     <network>
-        <host "1">
+        <host id="1">
             <interfaces>
                 <eth label="ttnet" id="testiface">
                     <addresses>
