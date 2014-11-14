@@ -199,11 +199,11 @@ Host API provides following methods
       <td>to run commands or test modules on the test machines
   </tr>
   <tr>
-      <td><code>get_device(self, interface_id)</code>
+      <td><code>get_interface(self, interface_id)</code>
       <td>returns an InterfaceAPI object that can be used to access the specified interface
   </tr>
   <tr>
-      <td><code>get_devices(self)</code>
+      <td><code>get_interfaces(self)</code>
       <td>returns a dictionary mapping interface_id to InterfaceAPI objects of all configured interfaces on the host
   </tr>
   <tr>
