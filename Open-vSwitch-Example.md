@@ -164,6 +164,12 @@ As was specified before and is evident from the recipe, this test requires 6 mac
 
 First the test machines that will be configuring the Open vSwitch bridge need to have OvS installed and ready to be launched. Refer to the official OvS [website](http://openvswitch.org) for installation information. LNST will take care of loading the datapath kernel module and launching the database (the database must already be initialized) and openvswitch daemons.
 
+If you're using a Fedora/RHEL distribution and want to initialize the database you can use this command:
+
+```bash
+$ ovsdb-tool create /etc/openvswitch/conf.db
+```
+
 After that you need to make sure that the lnst-slave daemon is running on the specified slave machines. To do this you run:
 
 ```bash
