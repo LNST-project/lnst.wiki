@@ -21,7 +21,10 @@ Slave machines also require following packages for deploying test tools:
  * iptables
  * libvirt if you want support for dynamically created test networks
  * [libteam](https://github.com/jpirko/libteam) if you want lnst to be able to configure team devices
- * [Open vSwitch](http://openvswitch.org/) if you want support for configuration of Open vSwitch bridge devices
+ * [Open vSwitch](http://openvswitch.org/) if you want support for configuration of Open vSwitch bridge devices. If you have Open vSwitch installed you also need to have the database initialized otherwise LNST will fail during configuration. To do this refer to official [Open vSwitch web page](openvswitch.org) or if you're using a Fedora/RHEL distribution run this command:
+```bash
+$ ovsdb-tool create /etc/openvswitch/conf.db
+```
 
 These are either used by optional framework features or are required by tests modules distributed with LNST.
 
