@@ -733,7 +733,7 @@ In our example we will set only the bonding mode (0 or round-robin) and miimon l
 </options>
 ```
 
-Bond created inside an Open vSwitch also accept some options, full list of available options can be viewed in the Open vSwitch documentation for the [ovs-vsctl](http://openvswitch.org/support/dist-docs/ovs-vsctl.8.html) tool. Options for Open vSwitch bond, similar to the bonding options shown higher, would look like this:
+Bond created inside an Open vSwitch also accept some options, full list of available options can be viewed in the Open vSwitch documentation for the [ovs-vswitchd database](http://openvswitch.org/support/dist-docs/ovs-vswitchd.conf.db.5.html). Options for Open vSwitch bond, similar to the bonding options shown higher, would look like this:
 
 ```xml
 <options>
