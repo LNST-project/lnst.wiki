@@ -733,6 +733,15 @@ In our example we will set only the bonding mode (0 or round-robin) and miimon l
 </options>
 ```
 
+Bond created inside an Open vSwitch also accept some options, full list of available options can be viewed in the Open vSwitch documentation for the [ovs-vsctl](http://openvswitch.org/support/dist-docs/ovs-vsctl.8.html) tool. Options for Open vSwitch bond, similar to the bonding options shown higher, would look like this:
+
+```xml
+<options>
+    <option name="bond_mode" value="active-backup"/>
+    <option name="other_config:bond-miimon-interval" value="100"/>
+</options>
+```
+
 ##### Bond Example 
 
 Let's summarize all snippets sketched above into one bond interface configuration:
@@ -982,6 +991,11 @@ In case of the bridge the addresses are configured directly on the interfaces.
 
 #### 2.4.7 Open vSwitch Bridge<a name="ovs_bridge"></a>
 
+***NOTE:*** Open vSwitch needs to be properly installed before LNST tries to use it, this also includes having the databse initialised. To do this refer to the official [Open vSwitch website](openvswitch.org) or if you're using a Fedora/RHEL distribution, run this command:
+```bash
+$ ovsdb-tool create /etc/openvswitch/conf.db
+```
+
 The Open vSwitch bridge configuration resembles the configuration of a normal bridge - you specify the bridge ports in the same way, by using the ```<slaves>``` tag. However, on top of the normal bridge functionality the Open vSwitch allows for additional features:
 
 ##### VLANs<a name="vlan_ovs_bridge"></a>
@@ -1021,7 +1035,12 @@ The ```<vlan>``` tags define VLANs in the Open vSwitch. The semantics of this ta
             <a href='#slaves'><code>&lt;slaves&gt;</code>
          </td>
   </tr>
-  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr>
+      <td>Optional:</td>
+        <td>
+            <a href='#options'><code>&lt;options&gt;</code>
+        </td>
+  </tr>
 </table>
 
 ##### Open vSwitch Bridge Example
