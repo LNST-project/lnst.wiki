@@ -21,6 +21,7 @@ Slave machines also require following packages for deploying test tools:
  * iptables
  * libvirt if you want support for dynamically created test networks
  * [libteam](https://github.com/jpirko/libteam) if you want lnst to be able to configure team devices
+ * [Open vSwitch](http://openvswitch.org/) if you want support for configuration of Open vSwitch bridge devices
 
 These are either used by optional framework features or are required by tests modules distributed with LNST.
 
