@@ -59,3 +59,4 @@ The main advantage this tool gives to a developer is an ability to automatically
 * **Jan Tluka** (jtluka) – contributor, test development, Beaker integration, quality engineer
 * **Radek Pazdera** (rpazdera) - contributor, framework infrastructure implementation, test development, quality engineer
 * **Ondrej Lichtner** (olichtne) - contributor, framework infrastructure implementation, quality engineer
+* **Jiří Procházka** (jprochaz) - contributor, test development, quality engineer
