@@ -95,7 +95,7 @@ We can now put together the requirements with the configuration and finalize the
             <param name="os" value="Fedora18"/>
         </params>
         <interfaces>
-            <eth id="nic-1" label=test-seg">
+            <eth id="nic-1" label="test-seg">
                 <addresses>
                     <address value="192.168.100.215/24"/>
                 </addresses>
