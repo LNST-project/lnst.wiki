@@ -41,15 +41,15 @@ The main advantage this tool gives to a developer is an ability to automatically
 <a id="#download"/>
 ## Download
 * Current development snapshot
-  * [lnst-0.1 devel](https://git.fedorahosted.org/cgit/lnst.git/commit/?id=269de0a)
-* **RPM** packages for **Fedora 18**
-  * [lnst-ctl-0.1-0.6-20130717git.rpm](http://kojipkgs.fedoraproject.org//packages/lnst/0.1/0.6.20130717git.fc18/noarch/lnst-ctl-0.1-0.6.20130717git.fc18.noarch.rpm) - controller
-  * [lnst-slave-0.1-0.6-20130717git.rpm](http://kojipkgs.fedoraproject.org//packages/lnst/0.1/0.6.20130717git.fc18/noarch/lnst-slave-0.1-0.6.20130717git.fc18.noarch.rpm) - slave
-  * [lnst-0.1-0.6-20130717git.rpm](http://kojipkgs.fedoraproject.org//packages/lnst/0.1/0.6.20130717git.fc18/noarch/lnst-0.1-0.6.20130717git.fc18.noarch.rpm) - dependency for lnst-ctl and lnst-slave
-* **RPM** packages for **Fedora 19**
-  * [lnst-ctl-0.1-0.6-20130717git.rpm](http://kojipkgs.fedoraproject.org//packages/lnst/0.1/0.6.20130717git.fc19/noarch/lnst-ctl-0.1-0.6.20130717git.fc19.noarch.rpm) - controller
-  * [lnst-slave-0.1-0.6-20130717git.rpm](http://kojipkgs.fedoraproject.org//packages/lnst/0.1/0.6.20130717git.fc19/noarch/lnst-slave-0.1-0.6.20130717git.fc19.noarch.rpm) - slave
-  * [lnst-0.1-0.6-20130717git.rpm](http://kojipkgs.fedoraproject.org//packages/lnst/0.1/0.6.20130717git.fc19/noarch/lnst-0.1-0.6.20130717git.fc19.noarch.rpm) - dependency for lnst-ctl and lnst-slave
+  * [lnst-0.6 devel](https://git.fedorahosted.org/cgit/lnst.git/commit/?id=ece3397637ba688dac4e6dae9d7514c817662af2)
+* **RPM** packages for **Fedora 20**
+  * [lnst-ctl-6-1.fc20.noarch.rpm](http://kojipkgs.fedoraproject.org/packages/lnst/6/1.fc20/noarch/lnst-ctl-6-1.fc20.noarch.rpm) - controller
+  * [lnst-slave-6-1.fc20.noarch.rpm](http://kojipkgs.fedoraproject.org/packages/lnst/6/1.fc20/noarch/lnst-slave-6-1.fc20.noarch.rpm) - slave
+  * [lnst-ctl-6-1.fc20.noarch.rpm](http://kojipkgs.fedoraproject.org/packages/lnst/6/1.fc20/noarch/lnst-ctl-6-1.fc20.noarch.rpm) - dependency for lnst-ctl and lnst-slave
+* **RPM** packages for **Fedora 21**
+  * [lnst-ctl-6-1.fc21.noarch.rpm](http://kojipkgs.fedoraproject.org/packages/lnst/6/1.fc21/noarch/lnst-ctl-6-1.fc21.noarch.rpm) - controller
+  * [lnst-slave-6-1.fc21.noarch.rpm](http://kojipkgs.fedoraproject.org/packages/lnst/6/1.fc21/noarch/lnst-slave-6-1.fc21.noarch.rpm) - slave
+  * [lnst-6-1.fc21.noarch.rpm](http://kojipkgs.fedoraproject.org/packages/lnst/6/1.fc21/noarch/lnst-6-1.fc21.noarch.rpm) - dependency for lnst-ctl and lnst-slave
 * **Python Package Index**
   * [lnst-20130717git](https://pypi.python.org/pypi/lnst/git)
 
