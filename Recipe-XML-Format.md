@@ -855,12 +855,11 @@ Let's summarize all snippets sketched above into one macvlan interface configura
     <interfaces>
         <eth id="1" label="net1"/>
         <macvlan id="testifc1"/>
+            <options>
+                <option name="hwaddr" value="56:61:4f:7c:77:db">
+            </options>
             <slaves>
-                <slave id="1">
-                    <options>
-                        <option name="hwaddr" value="56:61:4f:7c:77:db">
-                    </options>
-                </slave>
+                <slave id="1"/>
             </slaves>
             <addresses>
                 <address value="192.168.200.2/24"/>
