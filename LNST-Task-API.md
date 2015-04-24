@@ -97,7 +97,7 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="6"><strong>ControllerAPI</strong></td></tr>
+  <tr><td rowspan="9"><strong>ControllerAPI</strong></td></tr>
   <tr>
       <td><code>get_host(self, host_id)</code>
       <td>to get a <a href="#host-api">HostAPI handle</a> for the machine from the recipe spec with a specific id</td>
@@ -118,6 +118,18 @@ The controller handle provides following methods
       <td><code>get_alias(self, alias)</code>
       <td>gets the value of a previously defined alias
   </tr>
+  <tr>
+      <td><code>connect_PerfRepo(self, url, username, password)</code>
+      <td>connects to a PerfRepo instance, returns a PerfRepoAPI object
+  </tr>
+  <tr>
+      <td><code>get_configuration(self)</code>
+      <td>returns the configuration parsed from the recipe file
+  </tr>
+  <tr>
+      <td><code>get_mapping(self)</code>
+      <td>returns the mapping of the recipe configuration to pool machines
+  </tr>
 </table>
 
 The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Host API](#host-api) for details on how to do that or look at the examples below.
@@ -128,7 +140,11 @@ The `get_module()` simply returns the Test Module handle that can be run on a te
 
 The `wait()` method is an equivalent for the `<ctl_wait>` tag in the recipe xml. It takes one parameter **seconds** and it's value tells the controller how long it should wait before it continues in the task execution.
 
-Finally the `get_alias()` method can be used to access aliases defined in the highest namespace of the recipe -- `<lnstrecipe>`.
+The `get_alias()` method can be used to access aliases defined in the highest namespace of the recipe -- `<lnstrecipe>`.
+
+The `connect_PerfRepo()` method is used to get an API object used to communicate with a PerfRepo instance. The first call will create the connection, consecutive calls will only return the already existing connection, if you want to connect to multiple PerfRepo instances you can create a new PerfRepoAPI object manually. Parameters `url`, `username`, `password` are optional and when not set the method will read them from your configuration file.
+
+The `get_configuration()` and `get_mapping()` methods are mostly helper functions used when preparing data to send to PerfRepo, but since they could be useful on they're own they were made public.
 
 #### Examples
 
@@ -487,3 +503,108 @@ InterfaceAPI instances provide an interface to access interface attributes such 
     <td>returns the network mask length of the ip address specified by the index
   </tr>
 </table>
+
+## 6. PerfRepo<a name="perfrepo"/>
+
+Recently we added a prototype support for talking to [PerfRepo](https://github.com/PerfRepo/PerfRepo) instances that can be used for storing results of performance tests. This section describes how to do that and how it works. As mentioned this is a very new feature so expect bugs.
+
+### Prepare PerfRepo
+
+To write a working task that talks to PerfRepo you first need to do some preparation on the PerfRepo side. All results (in PerfRepo called "TestExecutions") are bound to a "Test" therefore if you want to save a TestExecution you need to reference an existing Test object. You can easily create one through the web UI so that shouldn't be a problem. You also need to define "Metrics" for the Test. Here we define a simple convention:
+* for each value you want to store create 3 <etrics named: value_name, value_name_min, value_name_max
+* each TestExecution you save needs to define all the Metrics of the Test it is associated with
+
+PerfRepo is capable of more complex workflows, but for now we want to keep it simple while we figure out the details.
+
+Next we also have basic support for comparing results against baselines. Baselines in PerfRepo are bound to "Reports" so if you want to use this functionality you will need to create a "Metric history report" and define a new baseline. LNST will use the latest baseline defined to do the comparison.
+
+### PerfRepoAPI and PerfRepoResult
+
+Are the two classes you will be using. *PerfRepoAPI* is the API that simplifies talking to PerfRepo and *PerfRepoResult* simplifies the creation of TestExecution objects.
+
+<table>
+  <tr>
+    <td rowspan="8"><strong>PerfRepoAPI</strong>
+  </tr>
+  <tr>
+    <td><code>connected(self)</code>
+    <td>returns True if a connection to PerfRepo was established
+  </tr>
+  <tr>
+    <td><code>connect(self, url, username, password)</code>
+    <td>connects to a PerfRepo instance
+  </tr>
+  <tr>
+    <td><code>new_result(self, testUid, name)</code>
+    <td>creates a new PerfRepoResult object, testUid identifies a Test object stored in PerfRepo and name is the name of a newly created TestExecution object
+  </tr>
+  <tr>
+    <td><code>save_result(self, result)</code>
+    <td>creates a new TestExecution object in PerfRepo, result is a PerfRepoResult object
+  </tr>
+  <tr>
+    <td><code>get_baseline(self, report_id)</code>
+    <td>returns information about the newest baseline of the specified Report
+  </tr>
+  <tr>
+    <td><code>compare_to_baseline(self, result, report_id, metric_name)</code>
+    <td>gets the newest baseline from the specified report and uses it to compare it to the given result, only the specified metric (with '_min', and '_max') is compared based on the metric type (less/higher is better), returns True if the result is better than the baseline.
+  </tr>
+  <tr>
+    <td><code>compare_testExecutions(self, firs, second, metric_name)</code>
+    <td>compares two TestExecution objects, this is a helper function used by "compare_to_baseline"
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td rowspan="6"><strong>PerfRepoResult</strong>
+  </tr>
+  <tr>
+    <td><code>add_value(self, val_name, value)</code>
+    <td>adds a new value to the TestExecution being created, val_name specifies the Metric and value is a float number
+  </tr>
+  <tr>
+    <td><code>set_configuration(self, configuration=None)</code>
+    <td>when configuration is None, calls the HostAPI function get_configuration. The configuration dictionary is transformed into a list of (key, value) pairs where key is a dot separated string that describes the structure of the original dictionary. This method is called automatically during PerfRepoResult object initialization. This configuration is sent to PerfRepo as parameters of the TestExecution object and describes the measured result.
+  </tr>
+  <tr>
+    <td><code>set_mapping(self, mapping=None)</code>
+    <td>same as the previous method, but with recipe to pool match information. Also called automatically on object initialization.
+  </tr>
+  <tr>
+    <td><code>set_tags(self, tags)</code>
+    <td>adds a list of tags to the TestExecution object
+  </tr>
+  <tr>
+    <td><code>get_testExecution(self)</code>
+    <td>returns the created TestExecution object, used by PerfRepoAPI when sending data to PerfRepo
+  </tr>
+</table>
+
+***Example of use***
+```python
+#run some tests and get a result
+
+#first you connect to a PerfRepo instance
+perf_api = ctl.connect_PerfRepo(hostname, username, password)
+
+#you then create an object representing your new result, you need to
+#specify the TestName (TestUid) that the result will be associated with
+#and a name for this particular TestExecution
+result = perf_api.new_result(test_name, test_run_name)
+
+#you can now add the measure values
+result.add_value(metric_name, performance_result)
+#and set some tags
+result.set_tags(list_of_string_tags)
+
+#when you're finished you save_result sends the object to PerfRepo which
+#stores it in the database
+perf_api.save_result(result)
+
+#finally you can compare your result against a baseline, baselines are
+#associated with reports so you need to know it's id (user id's are not
+#supported yet but I expect we will have that in the future)
+perf_api.compare_to_baseline(result, report_id_with_a_baseline, metric_name)
+```
