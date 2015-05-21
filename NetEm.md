@@ -105,12 +105,12 @@ Using this option the chosen percent of packets is duplicated before queuing the
 ```XML
 <eth id="testiface" label="testnet">
     <netem>
-        <duplicate>
+        <duplication>
             <options>
                     <option name="percent" value="10%" />
                     <option name="correlation" value="50%" />
             </options>
-        </duplicate>
+        </duplication>
     </netem>
     <addresses>
         <address>192.168.101.10/24</address>
