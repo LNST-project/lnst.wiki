@@ -502,6 +502,14 @@ InterfaceAPI instances provide an interface to access interface attributes such 
     <td><code>get_ip_prefix(self, ip_index)</code>
     <td>returns the network mask length of the ip address specified by the index
   </tr>
+  <tr>
+    <td><code>get_mtu(self)</code>
+    <td>returns the MTU (Maximum Transmission Unit) value of the network device
+  </tr>
+  <tr>
+    <td><code>set_mtu(self, mtu)</code>
+    <td>configures the MTU (Maximum Transmission Unit) value of the network device
+  </tr>
 </table>
 
 ## 6. PerfRepo<a name="perfrepo"/>
