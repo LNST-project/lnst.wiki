@@ -10,6 +10,30 @@ NetEm parameters are configured on each individual interface. You can configure 
 
 You can set any combination of these parameters, but only 1 instance of each parameter per interface is allowed. For example, you can't set delay twice on one interface. Following sections are more detailed descriptions of each NetEm parameter, with basic usage example.
 
+### Checking system for netem support
+To use this feature you need to have netem support enabled in kernel and kernel module installed. To check this run:
+```
+# grep -i netem /boot/config-3.19.8-100.fc20.x86_64 
+CONFIG_NET_SCH_NETEM=m
+```
+This means that netem code has been compiled as kernel module. To check if netem driver is available run:
+```
+# modinfo sch_netem
+filename:       /lib/modules/3.19.8-100.fc20.x86_64/extra/net/sched/sch_netem.ko
+license:        GPL
+depends:        
+intree:         Y
+vermagic:       3.19.8-100.fc20.x86_64 SMP mod_unload 
+signer:         Fedora kernel signing key
+sig_key:        06:AF:36:EB:7B:28:A5:AD:E9:0B:02:1E:17:E6:AA:B2:B6:52:63:AA
+sig_hashalgo:   sha256
+```
+
+If you get an error that the module has not been found you have to install the kernel module or build it manually. For Fedora releases you can get the module by installing kernel-modules-extra package:
+```
+# yum install kernel-modules-extra
+```
+
 ## Packet delay
 Adds the chosen delay to the packets outgoing to chosen network interface. The optional parameters allows to introduce a delay variation and a correlation. Delay and jitter values are expressed in ms while correlation is percentage.
 ### Supported options:
