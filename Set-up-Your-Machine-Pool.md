@@ -63,7 +63,7 @@ These XML files contain a root **slavemachine** tag of the respective machine, u
 <slavemachine>
     <params>
         <param name="hostname" value="192.168.100.10"/>
-        <param name="rpcport" value="9999"/>
+        <param name="rpc_port" value="9999"/>
     </params>
     <interfaces>
         <eth label="A" id="1">
