@@ -85,7 +85,7 @@ LNST provides following parameters that modify the framework behaviour.
 
 <table>
   <tr><td>[<u>string</u>] <strong>libvirt_domain</strong>: specifies that this host is actually a virtual guest</tr>
-  <tr><td>[<u>int</u>] <strong>rpcport</strong>: specifies the RPC port that's used for controller-slave xmlrpc communication</tr>
+  <tr><td>[<u>int</u>] <strong>rpc_port</strong>: specifies the RPC port that's used for controller-slave xmlrpc communication</tr>
 </table>
 
 ##### Example
@@ -98,12 +98,12 @@ Following snippet is the minimum you need to provide.
 </params>
 ```
 
-In case you are using different port for xmlrpc, e.g. 12121 you have to add this inoformation as shown in the next example.
+In case you are using different port for RPC, e.g. 12121 you have to add this inoformation as shown in the next example.
 
 ```xml
 <params>
     <param name="hostname" value="192.168.100.2"/>
-    <param name="rpcport" value="12121"/>
+    <param name="rpc_port" value="12121"/>
 </params>
 ```
 
