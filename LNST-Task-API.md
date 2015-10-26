@@ -378,7 +378,15 @@ This example demonstrates `sync_resources()` method used to synchronize the **Ic
                                                                        
 ## 4. Module API<a name="module-api"/>
 
-Module API is an API class representing a module, other than that it doesn't do much, it's just a convenient way to store the module name and module options. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api), it can be used more than once and the method `set_options()` can be used to change the options.
+Module API is an API class representing a module, other than that it doesn't do much, it's just a convenient way to store the module name and module options. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api), it can be used more than once and provides following methods.
+
+<table>
+  <tr><td rowspan="5"><strong>ModuleAPI</strong></tr>
+  <tr><td><code>get_options(self)</code><td>returns key-value list of the module options</tr>
+  <tr><td><code>set_options(self, options)</code><td>appends the options to the module options, this will not overwrite already set options</tr>
+  <tr><td><code>update_options(self, options)</code><td>updates the options of the module, this will overwrite matching options</tr>
+  <tr><td><code>unset_option(self, option_name)</code><td>removes the option_name from the module options</tr>
+</table>
 
 ## 5. Process API<a name="process-api"/>
 
