@@ -63,12 +63,13 @@ To include the python script in your recipe use following code:
     m1.config("/proc/sys/net/ipv4/conf/all/forwarding", "0", True)
 
     # run a shell command
-    devname = m2.get_devname("testiface")
+    m2_if = m2.get_interface("testiface")
+    devname = m2_if.get_devname()
     m1.run("echo %s" % devname, timeout=30)
 
     # prepare a module for execution
     ping_mod = ctl.get_module("IcmpPing", options={
-                                  "addr": m2.get_ip("testiface", 0),
+                                  "addr": m2_if.get_ip(0),
                                   "count": 40,
                                   "interval": 0.2,
                                   "limit_rate": 95})
@@ -154,8 +155,9 @@ The `get_configuration()` and `get_mapping()` methods are mostly helper function
    m1 = ctl.get_host("1")
    m2 = ctl.get_host("2")
 
-   ifc_ip = m2.get_ip("testiface")
-   ifc_hwaddr = m2.get_hwaddr("testiface")
+   m2_if = m2.get_interface("testiface")
+   ifc_ip = m2_if.get_ip()
+   ifc_hwaddr = m2_if.get_hwaddr()
 
    m1.run("ping -c 5 " + ifc_ip)
    m1.run("arp -n | grep -i " + ifc_hwaddr)
@@ -169,8 +171,9 @@ Following example shows the IcmpPing module initialization and it's execution on
    m1 = ctl.get_host("1")
    m2 = ctl.get_host("2")
 
+   m2_if = m2.get_interface("testiface")
    ping_module = ctl.get_module("IcmpPing", options={
-                                  "addr": m2.get_ip("testiface", 0),
+                                  "addr": m2_if.get_ip(0),
                                   "count": 40,
                                   "interval": 0.2,
                                   "limit_rate": 95})
@@ -260,7 +263,8 @@ First example shows how to run the **netcat** tool on a test machine's command l
 ```python
     m1 = ctl.get_host("1")
 
-    ifc_ipaddr = m1.get_ip("testiface")
+    m1_if = m1.get_interface("testiface")
+    ifc_ipaddr = m1_if.get_ip()
     m1.run("nc -l %s" % ifc_ipaddr)
 ```
 
@@ -270,7 +274,8 @@ following example modifies it a bit so the program is run in the background.
 ```python
     m1 = ctl.get_host("1")
 
-    ifc_ipaddr = m1.get_ip("testiface")
+    m1_if = m1.get_interface("testiface")
+    ifc_ipaddr = m1_if.get_ip()
     nc_cmd = m1.run("nc -l %s" % ifc_ipaddr, bg=True)
 
     ctl.wait(30)
@@ -286,7 +291,8 @@ Still not very useful, right? So, next example further extends the previous exam
 
     listen_port = 1234
 
-    ifc_ipaddr = m1.get_ip("testiface")
+    m1_if = m1.get_interface("testiface")
+    ifc_ipaddr = m1_if.get_ip()
     nc_cmd = m1.run("nc -l %s %s" % (ifc_ipaddr, listen_port), bg=True)
 
     nc_module = ctl.get_module("NetCat", options={
@@ -305,7 +311,9 @@ The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools
     m2 = ctl.get_host("2")
 
     port_range="10000-10050"
-    ifc_addr = m2.get_ip("testiface")
+
+    m2_if = m2.get_interface("testiface")
+    ifc_addr = m2_if.get_ip()
 
     # running the 3rd party tool
     server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn", bg=True)
@@ -364,7 +372,8 @@ Keep in mind that after issuing the `kill()` method the command results are disp
 
     listen_port = 1234
 
-    ifc_ipaddr = m1.get_ip("testiface")
+    m1_if = m1.get_interface("testiface")
+    ifc_ipaddr = m1_if.get_ip()
     nc_cmd = m1.run("nc -l %s %s" % (ifc_ipaddr, listen_port), bg=True)
 
     nc_module = ctl.get_module("NetCat", options={
@@ -383,7 +392,9 @@ Keep in mind that after issuing the `kill()` method the command results are disp
     m2 = ctl.get_host("2")
 
     port_range="10000-10050"
-    ifc_addr = m2.get_ip("testiface")
+
+    m2_if = m2.get_interface("testiface")
+    ifc_addr = m2_if.get_ip()
 
     # running the 3rd party tool
     server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn", bg=True)
