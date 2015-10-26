@@ -503,7 +503,7 @@ InterfaceAPI instances provide an interface to access interface attributes such 
 </table>
 
 
-## 6. PerfRepo<a name="perfrepo"/>
+## 7. PerfRepo<a name="perfrepo"/>
 
 Recently we added a prototype support for talking to [PerfRepo](https://github.com/PerfRepo/PerfRepo) instances that can be used for storing results of performance tests. This section describes how to do that and how it works. As mentioned this is a very new feature so expect bugs.
 
