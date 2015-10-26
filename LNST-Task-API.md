@@ -317,56 +317,6 @@ The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools
     server.intr()
 ```
 
-##### Host API's `get_devname()` example
-
-Following example shows how to use `get_devname()` method and use the `config()` method and device name to set it's forwarding state.
-
-```python
-    m1 = ctl.get_host("1")
-    devname = m1.get_devname("testiface")
-
-    logging.info("enabling forwarding on interface %s" % devname) 
-    m1.config(option="/proc/sys/net/ipv4/conf/%s/forwarding" % devname, 1)
-```
-
-##### Host API's `get_hwaddr()` example
-
-In the following example `get_hwaddr()` method is used to check that hardware address of the **testiface** gets into the arp cache.
-
-```python
-   m1 = ctl.get_host("1")
-   m2 = ctl.get_host("2")
-
-   ifc_ip = m2.get_ip("testiface")
-   ifc_hwaddr = m2.get_hwaddr("testiface")
-
-   m1.run("ping -c 5 " + ifc_ip)
-   m1.run("arp -n | grep -i " + ifc_hwaddr)
-```
-
-##### Host API's `get_ip()` example
-
-This example demonstrates `get_ip()` method used to get the IP address of **testiface** interface and use it as the parameter to the **NetCat** program.
-
-```python
-    m1 = ctl.get_host("1")
-
-    ifc_ipaddr = m1.get_ip("testiface")
-    m1.run("nc -l %s" % ifc_ipaddr)
-```
-
-##### Host API's `get_prefix()` example
-
-This example demonstrates `get_prefix()` method used to get the netmask part of an address of **testiface** interface.
-
-```python
-    m1 = ctl.get_host("1")
-
-    ifc_addr = m1.get_ip("testiface")
-    ifc_addr_netmask = m1.get_prefix("testiface")
-    m1.run("ip route add %s/%s dev gre0" % (ifc_addr, ifc_addr_netmask))
-```
-
 ##### Host API's `sync_resources()` example
 
 This example demonstrates `sync_resources()` method used to synchronize the **IcmpPing** and **multicast** resources with the slave machine with id **1**.
@@ -509,6 +459,61 @@ InterfaceAPI instances provide an interface to access interface attributes such 
     <td>sets the link of the interface down
   </tr>
 </table>
+
+
+##### Interface API's `get_devname()` example
+
+Following example shows how to use `get_devname()` method and use the `config()` method and device name to set it's forwarding state.
+
+```python
+    m1 = ctl.get_host("1")
+    m1_if = m1.get_interface("testiface")
+    devname = m1_if.get_devname()
+
+    logging.info("enabling forwarding on interface %s" % devname) 
+    m1.config(option="/proc/sys/net/ipv4/conf/%s/forwarding" % devname, 1)
+```
+
+##### Interface API's `get_hwaddr()` example
+
+In the following example `get_hwaddr()` method is used to check that hardware address of the **testiface** gets into the arp cache.
+
+```python
+   m1 = ctl.get_host("1")
+   m2 = ctl.get_host("2")
+
+   m2_if = m2.get_interface("testiface")
+   ifc_ip = m2_if.get_ip(0)
+   ifc_hwaddr = m2_if.get_hwaddr()
+
+   m1.run("ping -c 5 " + ifc_ip)
+   m1.run("arp -n | grep -i " + ifc_hwaddr)
+```
+
+##### Interface API's `get_ip()` example
+
+This example demonstrates `get_ip()` method used to get the IP address of **testiface** interface and use it as the parameter to the **NetCat** program.
+
+```python
+    m1 = ctl.get_host("1")
+    m1_if = m1.get_interface("testiface")
+
+    ifc_ipaddr = m1_if.get_ip()
+    m1.run("nc -l %s" % ifc_ipaddr)
+```
+
+##### Interface API's `get_prefix()` example
+
+This example demonstrates `get_prefix()` method used to get the netmask part of an address of **testiface** interface.
+
+```python
+    m1 = ctl.get_host("1")
+    m1_if = m1.get_interface("testiface")
+
+    ifc_addr = m1_if.get_ip(0) # you can omit the ip_index parameter in these methods, 0 is the default
+    ifc_addr_netmask = m1_if.get_prefix(0)
+    m1.run("ip route add %s/%s dev gre0" % (ifc_addr, ifc_addr_netmask))
+```
 
 
 ## 7. PerfRepo<a name="perfrepo"/>
