@@ -119,7 +119,7 @@ The controller handle provides following methods
       <td>gets the value of a previously defined alias
   </tr>
   <tr>
-      <td><code>connect_PerfRepo(self, url, username, password)</code>
+      <td><code>connect_PerfRepo(self, mapping_file, url, username, password)</code>
       <td>connects to a PerfRepo instance, returns a PerfRepoAPI object
   </tr>
   <tr>
@@ -142,7 +142,7 @@ The `wait()` method is an equivalent for the `<ctl_wait>` tag in the recipe xml.
 
 The `get_alias()` method can be used to access aliases defined in the highest namespace of the recipe -- `<lnstrecipe>`.
 
-The `connect_PerfRepo()` method is used to get an API object used to communicate with a PerfRepo instance. The first call will create the connection, consecutive calls will only return the already existing connection, if you want to connect to multiple PerfRepo instances you can create a new PerfRepoAPI object manually. Parameters `url`, `username`, `password` are optional and when not set the method will read them from your configuration file.
+The `connect_PerfRepo()` method is used to get an API object used to communicate with a PerfRepo instance. The first call will create the connection, consecutive calls will only return the already existing connection, if you want to connect to multiple PerfRepo instances you can create a new PerfRepoAPI object manually. Parameter `mapping_file` specifies the file to read PerfRepo mapping data from. Parameters `url`, `username`, `password` are optional and when not set the method will read them from your configuration file.
 
 The `get_configuration()` and `get_mapping()` methods are mostly helper functions used when preparing data to send to PerfRepo, but since they could be useful on they're own they were made public.
 
