@@ -204,7 +204,7 @@ Host API provides following methods
 
 <table>
   <tr>
-      <td rowspan="10"><strong>HostAPI</strong>
+      <td rowspan="6"><strong>HostAPI</strong>
   </tr>
   <tr>
       <td><code>config(self, option, value, persistent=False, netns=None)</code>
@@ -221,22 +221,6 @@ Host API provides following methods
   <tr>
       <td><code>get_interfaces(self)</code>
       <td>returns a dictionary mapping interface_id to InterfaceAPI objects of all configured interfaces on the host
-  </tr>
-  <tr>
-      <td><code>get_devname(self, interface_id)</code>
-      <td>to get the name of the interface on the test machine, e.g. eth0
-  </tr>
-  <tr>
-      <td><code>get_hwaddr(self, interface_id)</code>
-      <td>to get the hardware address of the interface, e.g. 00:11:22:33:44:55:FF
-  </tr>
-  <tr>
-      <td><code>get_ip(self, interface_id, addr_number=0)</code>
-      <td>to get the IP address of the interface, e.g. 192.168.1.10; note that the netmask is stripped, you can get it using <code>get_prefix()</code>
-  </tr>
-  <tr>
-      <td><code>get_prefix(self, interface_id, addr_number=0)</code>
-      <td>to get the netmask part of the IP address of an interface, e.g. 24 for address 192.168.1.10/24
   </tr>
   <tr>
       <td><code>sync_resources(self, modules=[], tools=[])</code>
@@ -256,8 +240,6 @@ The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wi
   <tr><td><strong>tool</strong><td>string<td>run from a tool (the same as <a href="https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run"><strong>from</strong></a> in recipe xml)</tr>
   <tr><td><strong>netns</strong><td>string<td>run the command in a specified network namespace</tr>
 </table>
-
-The methods `get_devname()`, `get_hwaddr()`, `get_ip()` and `get_prefix()` are used to get information about configured test interfaces. All of them take one common parameter **interface_id** to identify the interface **id** that is set in the recipe xml. Methods `get_ip()` and `get_prefix()` take an optional parameter **addr_number** that is used as index to the address list if more than one address has been set for the interface.
 
 The last method `sync_resources()` can be used when the controller is run with the option -r (--reduce-sync) is enabled. In this case the controller will skip resource synchronization for the specific python task and instead the user is expected to manually synchronize required resources by calling this method.
 
@@ -393,7 +375,7 @@ This example demonstrates `sync_resources()` method used to synchronize the **Ic
     m1 = ctl.get_host("1")
     m1.sync_resources(modules=["IcmpPing"], tools=["multicast"])
 ```
-
+                                                                       
 ## 4. Module API<a name="module-api"/>
 
 Module API is an API class representing a module, other than that it doesn't do much, it's just a convenient way to store the module name and module options. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api), it can be used more than once and the method `set_options()` can be used to change the options.
@@ -404,7 +386,8 @@ ProcessAPI provides following methods for handling executed commands on the test
 
 <table>
   
-  <tr><td rowspan="6"><strong>ProcessAPI</strong><td><code>passed(self)</code><td>returns a boolean result of the process</tr>
+  <tr><td rowspan="6"><strong>ProcessAPI</strong></tr>
+  <tr><td><code>passed(self)</code><td>returns a boolean result of the process</tr>
   <tr><td><code>get_result</code><td>returns the whole command result</tr>
   <tr><td><code>wait(self)</code><td>blocking wait until the command returns</tr>
   <tr><td><code>intr(self)</code><td>interrupt the command sending SIG_INT signal</tr>
@@ -466,13 +449,13 @@ Following example shows the usage of the `kill()` method. This example will star
     stress_bg.kill()
 ```
 
-## 5. Interface API<a name="interface-api"/>
+## 6. Interface API<a name="interface-api"/>
 
 InterfaceAPI instances provide an interface to access interface attributes such as hardware address or ip addresses. The class supports the following methods:
 
 <table>
   <tr>
-    <td rowspan="8"><strong>InterfaceAPI</strong>
+    <td rowspan="12"><strong>InterfaceAPI</strong>
   </tr>
   <tr>
     <td><code>get_id(self)</code>
@@ -491,15 +474,15 @@ InterfaceAPI instances provide an interface to access interface attributes such 
     <td>returns the hardware address of the interfaec
   </tr>
   <tr>
-    <td><code>get_ip_addr(self, ip_index)</code>
+    <td><code>get_ip(self, ip_index)</code>
     <td>returns an ip address specified by it's index, the value is just the address, without the network mask
   </tr>
   <tr>
-    <td><code>get_ip_addrs(self)</code>
+    <td><code>get_ips(self)</code>
     <td>returns a list of all ip addresses of the interface, values are tuples of the address and the network mask
   </tr>
   <tr>
-    <td><code>get_ip_prefix(self, ip_index)</code>
+    <td><code>get_prefix(self, ip_index)</code>
     <td>returns the network mask length of the ip address specified by the index
   </tr>
   <tr>
@@ -510,7 +493,15 @@ InterfaceAPI instances provide an interface to access interface attributes such 
     <td><code>set_mtu(self, mtu)</code>
     <td>configures the MTU (Maximum Transmission Unit) value of the network device
   </tr>
+  <tr>
+    <td><code>set_link_up(self)</code>
+    <td>sets the link of the interface up</tr>
+  <tr>
+    <td><code>set_link_up(self)</code>
+    <td>sets the link of the interface down
+  </tr>
 </table>
+
 
 ## 6. PerfRepo<a name="perfrepo"/>
 
