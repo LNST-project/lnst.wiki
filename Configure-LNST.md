@@ -29,9 +29,17 @@ test_module_dirs = ./test_modules
 log_dir = ./Logs
 resource_dir =
 allow_virtual = false
+
+[perfrepo]
+url =
+username =
+password =
 ```
 
-This page will only cover the **[environment]** section, the **[colour]** section, that configures terminal output colouring, is covered [here](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring). The environment section contains these options:
+This page will only cover the **[environment]** and **[perfrepo]** sections, the **[colour]** section, that configures terminal output colouring, is covered [here](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring). 
+
+### Environment
+The environment section contains these options:
 * **mac_pool_range** accepts values in the format:`"<start_address> <end_address>"`, both addresses have to be specified and be in a valid MAC address format; they are separated using a space but you can use any white-space character you like.
 * **rpcport** accepts a single integer. It is used as the default port on which we assume the slaves are accepting RPC connections. This can always be overridden by specifying a different port directly in the recipe file.
 * **machine_pool_dirs** accepts a list of directories that are to be searched during the [Machine Pool](Set-up-Your-Machine-Pool) initialization. The directories need to be separated by white-spaces.
@@ -40,6 +48,10 @@ This page will only cover the **[environment]** section, the **[colour]** sectio
 * **log_dir** option can be used to redirect where the logs should be written. The accepted value is a directory path, the directory will be created if it doesn't exist yet.
 * **resource_dir** option specifies, where are the generic resources for LNST (such as XML schemas) installed. This option is set during the installation and generally doesn't need to be changed (unless you know what you're doing!).
 * **allow_virtual** option accepts a boolean value which controlls whether or not the LNST controller is allowed to match against virtual configurations where the network topology will be created dynamically through libvirt.
+
+### PerfRepo section
+
+The PerfRepo section contains the following options:
 
 ## 3. Slave configuration
 
