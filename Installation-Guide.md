@@ -6,21 +6,30 @@ LNST **dependencies** are:
  * python2.6 for the main application to work
  * [python-pyroute2](https://pypi.python.org/pypi/pyroute2) required on the slave machines
    * if your distro does not provide pyroute2 rpm use the following command to install it (requires python-setuptools package): `/bin/easy_install pyroute2`
+ * bzip2
+ * tar
+
+The controller also needs:
+ * python-lxml
+ * python-requests if you want to connect to PerfRepo
 
 Slave machines also require following packages for deploying test tools:
- * tar
- * bzip2
  * gcc
+ * make
+ * ethtool
+ * iproute
+ * bridge-utils
 
 **Optional dependencies** are:
- * make
  * tcpdump
  * nc (netcat)
  * iperf
  * netperf
  * iptables
+ * NetworkManager if you want LNST to use it for configuration
  * libvirt if you want support for dynamically created test networks
  * [libteam](https://github.com/jpirko/libteam) if you want lnst to be able to configure team devices
+ * NetworkManager-team if you want to configure team devices using NetworkManager (Fedora 22+)
  * [Open vSwitch](http://openvswitch.org/) if you want support for configuration of Open vSwitch bridge devices. If you have Open vSwitch installed you also need to have the database initialized otherwise LNST will fail during configuration. To do this refer to official [Open vSwitch web page](openvswitch.org) or if you're using a Fedora/RHEL distribution run this command:
 ```bash
 $ ovsdb-tool create /etc/openvswitch/conf.db
@@ -29,9 +38,12 @@ $ ovsdb-tool create /etc/openvswitch/conf.db
 These are either used by optional framework features or are required by tests modules distributed with LNST.
 
 ## 1. RPM for Fedora
-LNST is available in Fedora repositories. There are two packages `lnst-ctl` and `lnst-slave`.
+LNST is available in Fedora repositories. There are three main packages `lnst`, `lnst-ctl` and `lnst-slave`, and one optional package `lnst-recipes` that contains the set of testing recipes that we maintain in the upstream repository.
 
-### 1.1 lnst-ctl
+### 1.1 lnst
+The `lnst` package is a package used both by lnst-ctl and lnst-slave that contains common modules and functionality. It should be installed as a dependency of both the `lnst-ctl` and `lnst-slave` packages automatically.
+
+### 1.2 lnst-ctl
 Firstly it is necessary to install `lnst-ctl` to the _controller_ machine, i.e., your own computer (or possibly a dedicated machine), that will be used to command and control its slaves.
 
 
