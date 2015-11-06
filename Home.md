@@ -53,7 +53,7 @@ The main advantage this tool gives to a developer is an ability to automatically
   * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc22/noarch/lnst-slave-10-1.fc22.noarch.rpm)
   * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc22/noarch/lnst-recipes-10-1.fc22.noarch.rpm)
 * **RPM** packages for **Fedora 23**
-  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-10-1.fc23.noarch.rpm
+  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-10-1.fc23.noarch.rpm)
   * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-ctl-10-1.fc23.noarch.rpm)
   * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-slave-10-1.fc23.noarch.rpm)
   * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-recipes-10-1.fc23.noarch.rpm)
