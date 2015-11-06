@@ -41,7 +41,9 @@ For the purposes of this introduction we can use the default configuration of bo
 
 In order to be able to run a test, you need to set up a machine pool. Machine Pools are used by the controller to lookup machines suitable for your test. They need to be set up properly so that the controller can execute your recipes. There is no need to set up anything regarding the machine pool on the slave machines so everything in this section is done on the controller itself.
 
-First you need to tell LNST where it will find the pool we are going to create. For that, create a configuration file **lnst-ctl.conf** inside the directory **~/.lnst/** on your controller, if the directory doesn't exist create it as well:
+The easiest way to create your first pool is to use the [[Pool Wizard]] which is the recommended way for a new user.
+
+However you can also set up a basic pool manually. In case you decide not to use the pool wizard you first need to tell LNST where it will find the pool we are going to create. For that, create a configuration file **lnst-ctl.conf** inside the directory **~/.lnst/** on your controller, if the directory doesn't exist create it as well:
 
 ```bash
 mkdir ~/.lnst
