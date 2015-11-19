@@ -80,6 +80,17 @@ And here is an example how to run your test from the recipe.
 </run>
 ```
 
+Or from a Python Task:
+```python
+module = ctl.get_module("MyNetworkTest",
+                        options={
+                            "remote_ip": "192.168.100.10",
+                            "message_count": "50"
+                        })
+host1 = ctl.get_host("1")
+host1.run(module)
+```
+
 #### 1.2.2 Multi value handling - `get_multi_opt()` and `get_multi_mopt()`
 
 The **multi** class method variants let you specify <u>multi-value</u> options. Let's consider the following example. You'd like to specify multiple remote targets for your test. Without the **multi** method variant you would have to run the test multiple times from the recipe in the background. Using this method you can write the following command:
