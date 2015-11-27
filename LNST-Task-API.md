@@ -1,15 +1,24 @@
-After some time of writing LNST tasks in XML you probably keep repeating: 
+After some time of writing LNST tasks in XML you probably keep repeating:
 
-_"XML is such a bad language to write sequence of commands, it's so limited. This should be done differently!!"_
+_"XML is such a bad language to write sequence of commands, it's so limited.
+This should be done differently!!"_
 
-And you're quite right. We got tired of this, too. Therefore we've added a new feature that allows you to use **your own python program** that drives the **test execution** with ability to access all of the LNST infrastructure - machine properties, command execution, template functions, background execution - from the program. Besides the LNST infrastructure you can benefit from the Python language facilities as loops, conditional executions and whatever Python provides in it's library.
+And you're quite right. We got tired of this, too. Therefore we've added a new
+feature that allows you to use **your own python program** that drives the
+**test execution** with ability to access all of the LNST infrastructure -
+machine properties, command execution, template functions, background
+execution - from the program. Besides the LNST infrastructure you can benefit
+from the Python language facilities as loops, conditional executions and
+whatever Python provides in it's library.
 
-Note that the **machine requirements** description still needs to be provided as an XML code in the recipe.
+Note that the **machine requirements** description still needs to be provided
+as an XML code in the recipe.
 
 ## 1. Usage in LNST recipe
 
-Let's assume that your Python program you're using for the task execution is called **task_check_ping.py**
-and in your current directory there's a recipe **my_recipe.xml**:
+Let's assume that your Python program you're using for the task execution is
+called **task_check_ping.py** and in your current directory there's a recipe
+**my_recipe.xml**:
 
 ```shell
 $ ls .
@@ -40,14 +49,15 @@ To include the python script in your recipe use following code:
                 </eth>
             </interfaces>
         </host>
-    </machines> 
+    </machines>
 
     <!-- This is it! -->
     <task python="task_check_ping.py"/>
 </lnstrecipe>
 ```
 
-> NOTE: The python task pathnames are relative to the pathname of recipe that calls them
+> NOTE: The python task pathnames are relative to the pathname of recipe that
+> calls them
 
 ### 1.1 Content of the task_check_ping.py
 
@@ -85,7 +95,8 @@ To include the python script in your recipe use following code:
     ping_test.intr()
 ```
 
-As you can see all that you need to do to access the LNST API is simply importing the Controller handle
+As you can see all that you need to do to access the LNST API is simply
+importing the Controller handle
 
 ```python
    from lnst.Controller.Task import ctl
@@ -133,19 +144,38 @@ The controller handle provides following methods
   </tr>
 </table>
 
-The `get_host()` method returns a handle that is needed when you want to access the information about the interfaces or run a command on the machine. See the [Host API](#host-api) for details on how to do that or look at the examples below.
+The `get_host()` method returns a handle that is needed when you want to access
+the information about the interfaces or run a command on the machine. See the
+[Host API](#host-api) for details on how to do that or look at the examples
+below.
 
-The `get_hosts()` method returns a dictionary that maps host_ids of all configured hosts to a HostAPI object.
+The `get_hosts()` method returns a dictionary that maps host_ids of all
+configured hosts to a HostAPI object.
 
-The `get_module()` simply returns the Test Module handle that can be run on a test machine. This method takes an optional **options** dictionary to initialize the Test Module.
+The `get_module()` simply returns the Test Module handle that can be run on a
+test machine. This method takes an optional **options** dictionary to
+initialize the Test Module.
 
-The `wait()` method is an equivalent for the `<ctl_wait>` tag in the recipe xml. It takes one parameter **seconds** and it's value tells the controller how long it should wait before it continues in the task execution.
+The `wait()` method is an equivalent for the `<ctl_wait>` tag in the recipe
+xml. It takes one parameter **seconds** and it's value tells the controller how
+long it should wait before it continues in the task execution.
 
-The `get_alias()` method can be used to access aliases defined in the highest namespace of the recipe -- `<lnstrecipe>`.
+The `get_alias()` method can be used to access aliases defined in the highest
+namespace of the recipe -- `<lnstrecipe>`.
 
-The `connect_PerfRepo()` method is used to get an API object used to communicate with a PerfRepo instance. The first call will create the connection, consecutive calls will only return the already existing connection, if you want to connect to multiple PerfRepo instances you can create a new PerfRepoAPI object manually. Parameter `mapping_file` specifies the file to read PerfRepo mapping data from. Parameters `url`, `username`, `password` are optional and when not set the method will read them from your configuration file.
+The `connect_PerfRepo()` method is used to get an API object used to
+communicate with a PerfRepo instance. The first call will create the
+connection, consecutive calls will only return the already existing connection,
+if you want to connect to multiple PerfRepo instances you can create a new
+PerfRepoAPI object manually. Parameter `mapping_file` specifies a filepath to
+read PerfRepo mapping data from, it can be a relative or absolute path to a
+locally stored file or an http url to a remotely stored file. Parameters `url`,
+`username`, `password` are optional and when not set the method will read them
+from your configuration file.
 
-The `get_configuration()` and `get_mapping()` methods are mostly helper functions used when preparing data to send to PerfRepo, but since they could be useful on they're own they were made public.
+The `get_configuration()` and `get_mapping()` methods are mostly helper
+functions used when preparing data to send to PerfRepo, but since they could be
+useful on they're own they were made public.
 
 #### Examples
 
@@ -231,9 +261,21 @@ Host API provides following methods
   </tr>
 </table>
 
-The `config()` is the equivalent of the [`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config) command used in the recipe xml. It takes optional parameters, the **option** defining the path to the file under /proc or /sys directory, the **value** containing the value to set the **option** to and **persistent** flag to make the value persistent between individual tasks. The optional **netns** parameter controls which network namespace should be configured.
+The `config()` is the equivalent of the
+[`<config>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-config)
+command used in the recipe xml. It takes optional parameters, the **option**
+defining the path to the file under /proc or /sys directory, the **value**
+containing the value to set the **option** to and **persistent** flag to make
+the value persistent between individual tasks. The optional **netns** parameter
+controls which network namespace should be configured.
 
-The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run) command used in the recipe xml. The parameter **what** is used to pass either Test Module handle obtained thorugh the Host API's `get_module()` method or string containing a command to be run on the command line. This method takes following keyword arguments that modify its behaviour. For the usage see the examples section below.
+The `run()` is the equivalent of the
+[`<run>`](https://github.com/jpirko/lnst/wiki/Recipe-XML-Format#wiki-run)
+command used in the recipe xml. The parameter **what** is used to pass either
+Test Module handle obtained thorugh the Host API's `get_module()` method or
+string containing a command to be run on the command line. This method takes
+following keyword arguments that modify its behaviour. For the usage see the
+examples section below.
 
 <table>
   <tr><td rowspan="6"><strong><code>run()</code></strong><td colspan="3" align="center"><strong>**kwargs</strong></tr>
@@ -244,7 +286,10 @@ The `run()` is the equivalent of the [`<run>`](https://github.com/jpirko/lnst/wi
   <tr><td><strong>netns</strong><td>string<td>run the command in a specified network namespace</tr>
 </table>
 
-The last method `sync_resources()` can be used when the controller is run with the option -r (--reduce-sync) is enabled. In this case the controller will skip resource synchronization for the specific python task and instead the user is expected to manually synchronize required resources by calling this method.
+The last method `sync_resources()` can be used when the controller is run with
+the option -r (--reduce-sync) is enabled. In this case the controller will skip
+resource synchronization for the specific python task and instead the user is
+expected to manually synchronize required resources by calling this method.
 
 #### Examples
 
@@ -258,7 +303,8 @@ The last method `sync_resources()` can be used when the controller is run with t
 
 ##### Host API's `run()` examples
 
-First example shows how to run the **netcat** tool on a test machine's command line. 
+First example shows how to run the **netcat** tool on a test machine's command
+line.
 
 ```python
     m1 = ctl.get_host("1")
@@ -268,8 +314,9 @@ First example shows how to run the **netcat** tool on a test machine's command l
     m1.run("nc -l %s" % ifc_ipaddr)
 ```
 
-As you could note the example above is not very useful since it would block the task execution so the
-following example modifies it a bit so the program is run in the background.
+As you could note the example above is not very useful since it would block the
+task execution so the following example modifies it a bit so the program is run
+in the background.
 
 ```python
     m1 = ctl.get_host("1")
@@ -283,7 +330,10 @@ following example modifies it a bit so the program is run in the background.
     nc_cmd.kill()
 ```
 
-Still not very useful, right? So, next example further extends the previous example and shows how to run a Test Module from the LNST Test Module library, in this example it is NetCat module as the client counterpart wrapper to the **netcat** tool
+Still not very useful, right? So, next example further extends the previous
+example and shows how to run a Test Module from the LNST Test Module library, in
+this example it is NetCat module as the client counterpart wrapper to the
+**netcat** tool
 
 ```python
     m1 = ctl.get_host("1")
@@ -304,7 +354,9 @@ Still not very useful, right? So, next example further extends the previous exam
     nc_cmd.wait()
 ```
 
-The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools-with-LNST). We'll be using the **tcp_conn** tool packaged within LNST.
+The last example shows how to run [3rd party
+tools](Using-Third-party-Test-Tools-with-LNST). We'll be using the **tcp_conn**
+tool packaged within LNST.
 
 ```python
     m1 = ctl.get_host("1")
@@ -321,22 +373,27 @@ The last example shows how to run [3rd party tools](Using-Third-party-Test-Tools
 
     # wait one minute and interrupt the tcp_conn tools
     ctl.wait(60)
-    client.intr()    
+    client.intr()
     server.intr()
 ```
 
 ##### Host API's `sync_resources()` example
 
-This example demonstrates `sync_resources()` method used to synchronize the **IcmpPing** and **multicast** resources with the slave machine with id **1**.
+This example demonstrates `sync_resources()` method used to synchronize the
+**IcmpPing** and **multicast** resources with the slave machine with id **1**.
 
 ```python
     m1 = ctl.get_host("1")
     m1.sync_resources(modules=["IcmpPing"], tools=["multicast"])
 ```
-                                                                       
+
 ## 4. Module API<a name="module-api"/>
 
-Module API is an API class representing a module, other than that it doesn't do much, it's just a convenient way to store the module name and module options. Instance of this class is passed as a parameter to `run()` method from the [HostAPI](#host-api), it can be used more than once and provides following methods.
+Module API is an API class representing a module, other than that it doesn't do
+much, it's just a convenient way to store the module name and module options.
+Instance of this class is passed as a parameter to `run()` method from the
+[HostAPI](#host-api), it can be used more than once and provides following
+methods.
 
 <table>
   <tr><td rowspan="5"><strong>ModuleAPI</strong></tr>
@@ -348,10 +405,10 @@ Module API is an API class representing a module, other than that it doesn't do 
 
 ## 5. Process API<a name="process-api"/>
 
-ProcessAPI provides following methods for handling executed commands on the test machines
+ProcessAPI provides following methods for handling executed commands on the test
+machines
 
 <table>
-  
   <tr><td rowspan="6"><strong>ProcessAPI</strong></tr>
   <tr><td><code>passed(self)</code><td>returns a boolean result of the process</tr>
   <tr><td><code>get_result</code><td>returns the whole command result</tr>
@@ -360,9 +417,12 @@ ProcessAPI provides following methods for handling executed commands on the test
   <tr><td><code>kill(self)</code><td>kill the command sending SIG_KILL signal</tr>
 </table>
 
-Methods `wait()`, `intr()` and `kill() are used when a user runs any command or test module in the background. 
+Methods `wait()`, `intr()` and `kill()` are used when a user runs any command or
+test module in the background.
 
-Keep in mind that after issuing the `kill()` method the command results are disposed since it's considered an intentional termination of the process. That also means that LNST sets command's result as **passed**.
+Keep in mind that after issuing the `kill()` method the command results are
+disposed since it's considered an intentional termination of the process. That
+also means that LNST sets command's result as **passed**.
 
 ##### Process API's `wait()` example
 
@@ -402,13 +462,15 @@ Keep in mind that after issuing the `kill()` method the command results are disp
 
     # wait one minute and interrupt the tcp_conn tools
     ctl.wait(60)
-    client.intr()    
+    client.intr()
     server.intr()
 ```
 
 ##### Process API's `kill()` example
 
-Following example shows the usage of the `kill()` method. This example will start **stress** program in the background, keeps it running for one minute and finally kills the **stress** program. 
+Following example shows the usage of the `kill()` method. This example will
+start **stress** program in the background, keeps it running for one minute and
+finally kills the **stress** program.
 
 ```python
     m1 = ctl.get_host("1")
@@ -420,7 +482,8 @@ Following example shows the usage of the `kill()` method. This example will star
 
 ## 6. Interface API<a name="interface-api"/>
 
-InterfaceAPI instances provide an interface to access interface attributes such as hardware address or ip addresses. The class supports the following methods:
+InterfaceAPI instances provide an interface to access interface attributes such
+as hardware address or ip addresses. The class supports the following methods:
 
 <table>
   <tr>
@@ -474,20 +537,22 @@ InterfaceAPI instances provide an interface to access interface attributes such 
 
 ##### Interface API's `get_devname()` example
 
-Following example shows how to use `get_devname()` method and use the `config()` method and device name to set it's forwarding state.
+Following example shows how to use `get_devname()` method and use the `config()`
+method and device name to set it's forwarding state.
 
 ```python
     m1 = ctl.get_host("1")
     m1_if = m1.get_interface("testiface")
     devname = m1_if.get_devname()
 
-    logging.info("enabling forwarding on interface %s" % devname) 
+    logging.info("enabling forwarding on interface %s" % devname)
     m1.config(option="/proc/sys/net/ipv4/conf/%s/forwarding" % devname, 1)
 ```
 
 ##### Interface API's `get_hwaddr()` example
 
-In the following example `get_hwaddr()` method is used to check that hardware address of the **testiface** gets into the arp cache.
+In the following example `get_hwaddr()` method is used to check that hardware
+address of the **testiface** gets into the arp cache.
 
 ```python
    m1 = ctl.get_host("1")
@@ -503,7 +568,8 @@ In the following example `get_hwaddr()` method is used to check that hardware ad
 
 ##### Interface API's `get_ip()` example
 
-This example demonstrates `get_ip()` method used to get the IP address of **testiface** interface and use it as the parameter to the **NetCat** program.
+This example demonstrates `get_ip()` method used to get the IP address of
+**testiface** interface and use it as the parameter to the **NetCat** program.
 
 ```python
     m1 = ctl.get_host("1")
@@ -515,7 +581,8 @@ This example demonstrates `get_ip()` method used to get the IP address of **test
 
 ##### Interface API's `get_prefix()` example
 
-This example demonstrates `get_prefix()` method used to get the netmask part of an address of **testiface** interface.
+This example demonstrates `get_prefix()` method used to get the netmask part of
+an address of **testiface** interface.
 
 ```python
     m1 = ctl.get_host("1")
@@ -529,25 +596,61 @@ This example demonstrates `get_prefix()` method used to get the netmask part of 
 
 ## 7. PerfRepo<a name="perfrepo"/>
 
-Recently we added a prototype support for talking to [PerfRepo](https://github.com/PerfRepo/PerfRepo) instances that can be used for storing results of performance tests. This section describes how to do that and how it works. As mentioned this is a very new feature so expect bugs.
+Recently we added support for talking to
+[PerfRepo](https://github.com/PerfRepo/PerfRepo) instances that can be used for
+storing results of performance tests. We use PerfRepo to store results reported
+by the [[Netperf|Netperf]] test module. This section describes how we do this
+and how it works.
 
 ### Prepare PerfRepo
 
-To write a working task that talks to PerfRepo you first need to do some preparation on the PerfRepo side. All results (in PerfRepo called "TestExecutions") are bound to a "Test" therefore if you want to save a TestExecution you need to reference an existing Test object. You can easily create one through the web UI so that shouldn't be a problem. You also need to define "Metrics" for the Test. Here we define a simple convention:
-* for each value you want to store create 3 <etrics named: value_name, value_name_min, value_name_max
-* each TestExecution you save needs to define all the Metrics of the Test it is associated with
+To write a working task that talks to PerfRepo you first need to do some
+preparation on the PerfRepo side. All results (in PerfRepo called
+"TestExecutions") are bound to a "Test" therefore if you want to save a
+TestExecution you need to reference an existing Test object. You can easily
+create one through the web UI so that shouldn't be a problem. You also need to
+define "Metrics" for the Test. Here we define a simple convention:
+* for each value we want to store we created 4 metrics named: value_name,
+    value_name_min, value_name_max, value_name_deviation
+* each TestExecution you save needs to define all the Metrics of the Test it is
+    associated with
 
-PerfRepo is capable of more complex workflows, but for now we want to keep it simple while we figure out the details.
+PerfRepo is capable of more complex workflows, but for now we want to keep it
+simple while we figure out the details.
 
-Next we also have basic support for comparing results against baselines. Baselines in PerfRepo are bound to "Reports" so if you want to use this functionality you will need to create a "Metric history report" and define a new baseline. LNST will use the latest baseline defined to do the comparison.
+Next we also have basic support for comparing results against baselines.
+Baselines in PerfRepo are bound to "Reports" so if you want to use this
+functionality you will need to create a "Metric history report" and define a new
+baseline. LNST will use the latest baseline defined for the comparison. LNST
+automatically tags all the results it creates with a **hash** value created from
+all the tags, parameters and parameter values that are part of the TestExecution
+object. This can be used to identify results from the same setup which is
+required for proper comparison of performance results.
 
-### PerfRepoAPI and PerfRepoResult
+Now that we have created the necessary object in PerfRepo we need to somehow
+pass this information to LNST. To do this we use *mapping* files. These are
+simple ``key = value`` mapping files that map a key that is used in the LNST
+Task to an Id of a *Test* or *Report* object in PerfRepo. You write both into
+the same file, for Test mappings you can choose any key that you like, for
+Reports you need to use the hash value of a TestExecution object.
 
-Are the two classes you will be using. *PerfRepoAPI* is the API that simplifies talking to PerfRepo and *PerfRepoResult* simplifies the creation of TestExecution objects.
+### PerfRepoAPI, PerfRepoResult and PerfRepoBaseline
+
+Are the two classes you will be using. *PerfRepoAPI* is the API that simplifies
+talking to PerfRepo and *PerfRepoResult* simplifies the creation of
+TestExecution objects.
 
 <table>
   <tr>
-    <td rowspan="8"><strong>PerfRepoAPI</strong>
+    <td rowspan="11"><strong>PerfRepoAPI</strong>
+  </tr>
+  <tr>
+    <td><code>load_mapping(self, file_path)</code>
+    <td>tries to load mapping information from the specified file
+  </tr>
+  <tr>
+    <td><code>get_mapping(self)</code>
+    <td>returns the currently loaded mapping
   </tr>
   <tr>
     <td><code>connected(self)</code>
@@ -558,50 +661,103 @@ Are the two classes you will be using. *PerfRepoAPI* is the API that simplifies 
     <td>connects to a PerfRepo instance
   </tr>
   <tr>
-    <td><code>new_result(self, testUid, name)</code>
-    <td>creates a new PerfRepoResult object, testUid identifies a Test object stored in PerfRepo and name is the name of a newly created TestExecution object
+    <td><code>new_result(self, mapping_key, name, hash_ignore=[])</code>
+    <td>creates a new PerfRepoResult object, <em>mapping_key</em> should map to
+    a TestId or TestUid that identifies a Test object stored in PerfRepo,
+    <em>name</em> is the name of a newly created TestExecution object and
+    <em>hash_ignore</em> is a list of regular expressions defining which tags
+    and parameters should be skipped during hash generation. The result is a
+    PerfRepoResult object
   </tr>
   <tr>
     <td><code>save_result(self, result)</code>
-    <td>creates a new TestExecution object in PerfRepo, result is a PerfRepoResult object
+    <td>creates a new TestExecution object in PerfRepo, <em>result</em> is a
+    PerfRepoResult object
   </tr>
   <tr>
     <td><code>get_baseline(self, report_id)</code>
-    <td>returns information about the newest baseline of the specified Report
+    <td>returns information about the newest baseline of the specified Report,
+    returns a PerfRepoBaseline object
+  </tr>
+  <tr>
+    <td><code>get_baseline_of_result(self, result)</code>
+    <td>returns information about the newest baseline relevant for the given
+    PerfRepoResult object. This automatically generates the hash of the result
+    object and uses it as a key in the mapping file to search for a report_id
+    after which it calls the <em>get_baseline</em> method
   </tr>
   <tr>
     <td><code>compare_to_baseline(self, result, report_id, metric_name)</code>
-    <td>gets the newest baseline from the specified report and uses it to compare it to the given result, only the specified metric (with '_min', and '_max') is compared based on the metric type (less/higher is better), returns True if the result is better than the baseline.
+    <td>gets the newest baseline from the specified report and uses it to
+    compare it to the given result, only the specified metric (with '_min', and
+    '_max') is compared based on the metric type (less/higher is better),
+    returns True if the result is better than the baseline.
   </tr>
   <tr>
     <td><code>compare_testExecutions(self, firs, second, metric_name)</code>
-    <td>compares two TestExecution objects, this is a helper function used by "compare_to_baseline"
+    <td>compares two TestExecution objects, this is a helper function used by
+    "compare_to_baseline"
   </tr>
 </table>
 
 <table>
   <tr>
-    <td rowspan="6"><strong>PerfRepoResult</strong>
+    <td rowspan="8"><strong>PerfRepoResult</strong>
   </tr>
   <tr>
     <td><code>add_value(self, val_name, value)</code>
-    <td>adds a new value to the TestExecution being created, val_name specifies the Metric and value is a float number
+    <td>adds a new value to the TestExecution being created, val_name specifies
+    the Metric and value is a float number
   </tr>
   <tr>
     <td><code>set_configuration(self, configuration=None)</code>
-    <td>when configuration is None, calls the HostAPI function get_configuration. The configuration dictionary is transformed into a list of (key, value) pairs where key is a dot separated string that describes the structure of the original dictionary. This method is called automatically during PerfRepoResult object initialization. This configuration is sent to PerfRepo as parameters of the TestExecution object and describes the measured result.
+    <td>when configuration is None, calls the HostAPI function
+    get_configuration. The configuration dictionary is transformed into a list
+    of (key, value) pairs where key is a dot separated string that describes the
+    structure of the original dictionary. This method is called automatically
+    during PerfRepoResult object initialization. This configuration is sent to
+    PerfRepo as parameters of the TestExecution object and describes the
+    measured result.
   </tr>
   <tr>
     <td><code>set_mapping(self, mapping=None)</code>
-    <td>same as the previous method, but with recipe to pool match information. Also called automatically on object initialization.
+    <td>same as the previous method, but with recipe to pool match information.
+    Also called automatically on object initialization.
   </tr>
   <tr>
-    <td><code>set_tags(self, tags)</code>
-    <td>adds a list of tags to the TestExecution object
+    <td><code>set_tags, add_tags, set_tag, add_tag, set_parameter,
+    set_parameters</code>
+    <td>adds one or more tags or parameters
+  </tr>
+  <tr>
+    <td><code>set_hash_ignore(self, hash_ignore)</code>
+    <td>changes what tags and parameters should be ignored during hash
+    generation
+  </tr>
+  <tr>
+    <td><code>generate_hash(self, ignore=[])</code>
+    <td>generates an sha1 hash of all the tags and parameters, excluding the
+    ones that match at least one pattern from the specified hash ignore list
   </tr>
   <tr>
     <td><code>get_testExecution(self)</code>
-    <td>returns the created TestExecution object, used by PerfRepoAPI when sending data to PerfRepo
+    <td>returns the created TestExecution object, used by PerfRepoAPI when
+    sending data to PerfRepo
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td rowspan="3"><strong>PerfRepoBaseline</strong>
+  </tr>
+  <tr>
+    <td><code>get_value(self, val_name)</code>
+    <td>returns the value named <em>val_name</em> from the associated
+    TestExecution object
+  </tr>
+  <tr>
+    <td><code>get_texec(self)</code>
+    <td>returns the associated TestExecution object
   </tr>
 </table>
 
@@ -615,7 +771,7 @@ perf_api = ctl.connect_PerfRepo(hostname, username, password)
 #you then create an object representing your new result, you need to
 #specify the TestName (TestUid) that the result will be associated with
 #and a name for this particular TestExecution
-result = perf_api.new_result(test_name, test_run_name)
+result = perf_api.new_result(test_mapping_key, test_run_name)
 
 #you can now add the measure values
 result.add_value(metric_name, performance_result)
