@@ -529,7 +529,7 @@ as hardware address or ip addresses. The class supports the following methods:
     <td><code>set_link_up(self)</code>
     <td>sets the link of the interface up</tr>
   <tr>
-    <td><code>set_link_up(self)</code>
+    <td><code>set_link_down(self)</code>
     <td>sets the link of the interface down
   </tr>
 </table>
