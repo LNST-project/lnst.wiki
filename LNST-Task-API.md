@@ -368,8 +368,8 @@ tool packaged within LNST.
     ifc_addr = m2_if.get_ip()
 
     # running the 3rd party tool
-    server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn", bg=True)
-    client = m1.run("./tcp_connect -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn")
+    server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), tool="tcp_conn", bg=True)
+    client = m1.run("./tcp_connect -p %s -a %s -c" % (port_range, ifc_addr), tool="tcp_conn")
 
     # wait one minute and interrupt the tcp_conn tools
     ctl.wait(60)
@@ -457,8 +457,8 @@ also means that LNST sets command's result as **passed**.
     ifc_addr = m2_if.get_ip()
 
     # running the 3rd party tool
-    server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn", bg=True)
-    client = m1.run("./tcp_connect -p %s -a %s -c" % (port_range, ifc_addr), from="tcp_conn")
+    server = m2.run("./tcp_listen -p %s -a %s -c" % (port_range, ifc_addr), tool="tcp_conn", bg=True)
+    client = m1.run("./tcp_connect -p %s -a %s -c" % (port_range, ifc_addr), tool="tcp_conn")
 
     # wait one minute and interrupt the tcp_conn tools
     ctl.wait(60)
