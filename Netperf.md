@@ -83,6 +83,12 @@ This test module accepts these options:
         The default value is <strong>TCP_STREAM</strong>
     </tr>
     <tr>
+        <td><code>testoptions</code>
+        <td>optional
+        <td>that specifies any test options for the test, e.g. message size. Anything
+        that is specified after '--' in netperf command.
+    </tr>
+    <tr>
         <td><code>confidence</code>
         <td>optional
         <td>represents the argument <strong>-I</strong> of the netperf utility.
