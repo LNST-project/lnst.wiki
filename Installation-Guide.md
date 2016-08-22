@@ -19,6 +19,7 @@ Slave machines also require following packages for deploying test tools:
  * ethtool
  * iproute
  * bridge-utils
+ * dbus-python
 
 **Optional dependencies** are:
  * tcpdump
