@@ -65,7 +65,7 @@ The main advantage this tool gives to a developer is an ability to automatically
 * **Python Package Index** **OUTDATED**
   * [lnst-20130717git](https://pypi.python.org/pypi/lnst/git)
 * **Latest tarball**
-  * [lnst-latext.tar.gz](http://lnst-project.org/files/lnst-latest.tar.gz)
+  * [lnst-latest.tar.gz](http://lnst-project.org/files/lnst-latest.tar.gz)
 
 # People
 * **Jiří Pírko** (jpirko) – author of the project, kernel developer
