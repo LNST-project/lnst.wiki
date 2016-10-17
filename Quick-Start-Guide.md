@@ -1,29 +1,36 @@
-If this is your first visit to this Wiki and you are not sure what LNST is yet, we suggest you first take a look at the [[Introductory Guide]] where you will find the basic information about our project and what it can do.
+If this is your first visit to this Wiki and you are not sure what LNST is yet,
+we suggest you first take a look at the [[Introductory Guide]] where you will
+find the basic information about our project and what it can do.
 
-This document will very quickly guide you through all the steps you need to take in order to successfully run a single LNST recipe. It is intended to demonstrate the functionality so that you can determine if this is something you are looking for or not. For that reason we won't be going into many details on how some parts work, though we will provide links to more in-depth pages.
+This document will very quickly guide you through all the steps you need to
+take in order to successfully run a single LNST recipe. It is intended to
+demonstrate the functionality so that you can determine if this is something
+you are looking for or not. For that reason we won't be going into many details
+on how some parts work, though we will provide links to more in-depth pages.
 
 **Requirements for this guide are:**
- * two slave machines that are connected to the same network segment
+ * two test (slave) machines that are connected to the same L2 network
  * controller machine that has a separate connection to both slave machines
 
-We recommend running Fedora 19+ on all of the machines.
+We recommend running Fedora 23+ on all of the machines.
 
 ## 1. Installation
 
-If you are running Fedora 18+ run this command to install LNST on the controller:
-
-
-```bash
-yum install lnst-ctl
-```
-
-and on the slave machines run this:
+To install the LNST Controller run the following command on your controller
+machine:
 
 ```bash
-yum install lnst-slave
+dnf install lnst-ctl
 ```
 
-You will also probably want to temporarily disable firewalls on the slave machines, since they block lnst communication:
+To install the LNST Slaves run the following command on your test machines:
+
+```bash
+dnf install lnst-slave
+```
+
+You will also probably want to temporarily disable firewalls on the slave
+machines, since they block lnst communication:
 ```bash
 systemctl stop firewalld.service
 ```
@@ -33,17 +40,31 @@ systemctl stop iptables.service
 ```
 depending on the distribution you're running.
 
-Alternatively, if you are not running Fedora 18+ or if you want any further information regarding the installation, please refer to the [[Installation Guide]].
+Alternatively, if you are not running Fedora or if you want any further
+information regarding the installation, please refer to the [[Installation
+Guide]].
 
-For the purposes of this introduction we can use the default configuration of both the slaves and the controller, therefore we will not be discussing configuration. However if you want to see how to configure LNST, take a look at the document [Configure LNST](Configure-LNST).
+For the purposes of this introduction we can use the default configuration of
+both the slaves and the controller, therefore we will not be discussing
+configuration. However if you want to see how to configure LNST, take a look at
+the document [Configure LNST](Configure-LNST).
 
 ## 2. Create a Machine Pool
 
-In order to be able to run a test, you need to set up a machine pool. Machine Pools are used by the controller to lookup machines suitable for your test. They need to be set up properly so that the controller can execute your recipes. There is no need to set up anything regarding the machine pool on the slave machines so everything in this section is done on the controller itself.
+In order to be able to run a test, you need to set up a machine pool. Machine
+Pools are used by the controller to lookup machines suitable for your test.
+They need to be set up properly so that the controller can execute your
+recipes. There is no need to set up anything regarding the machine pool on the
+slave machines so everything in this section is done on the controller itself.
 
-The easiest way to create your first pool is to use the [[Pool Wizard]] which is the recommended way for a new user.
+The easiest way to create your first pool is to use the [[Pool Wizard]] which
+is the recommended way for a new user.
 
-However you can also set up a basic pool manually. In case you decide not to use the pool wizard you first need to tell LNST where it will find the pool we are going to create. For that, create a configuration file **lnst-ctl.conf** inside the directory **~/.lnst/** on your controller, if the directory doesn't exist create it as well:
+However you can also set up a basic pool manually. In case you decide not to
+use the pool wizard you first need to tell LNST where it will find the pool we
+are going to create. For that, create a configuration file **lnst-ctl.conf**
+inside the directory **~/.lnst/** on your controller, if the directory doesn't
+exist create it as well:
 
 ```bash
 mkdir ~/.lnst
@@ -51,11 +72,12 @@ cd ~/.lnst/
 touch lnst-ctl.conf
 ```
 
-After that tell LNST to use the directory `~/.lnst/pool/` as a pool directory, by placing this inside the configuration file:
+After that tell LNST to use the directory `~/.lnst/pool/` as a pool directory,
+by placing this inside the configuration file:
 
 ```ini
-[environment]
-machine_pool_dirs = ~/.lnst/pool/
+[pools]
+pool = ~/.lnst/pool/
 ```
 
 Now to create the pool itself, start by creating the pool directory, on the controller machine:
@@ -81,13 +103,22 @@ Inside it create two files **slave1.xml** and **slave2.xml** with these contents
 </slavemachine>
 ```
 
-In both files replace **HOSTNAME** with hostnames or IP addresses of the slave machines and **HWADDR** with MAC addresses of the network interfaces that are used for the connection between the slaves. The fact that both interfaces have the same label attribute indicates they are both connected to the same physical network segment (e.g. they are connected to the same switch, bridge, or possibly directly to each other).
+In both files replace **HOSTNAME** with hostnames or IP addresses of the slave
+machines and **HWADDR** with MAC addresses of the network interfaces that are
+used for the connection between the slaves. The fact that both interfaces have
+the same label attribute indicates they are both connected to the same L2
+network segment (e.g. they are connected to the same switch, bridge, or
+possibly directly to each other).
 
-At this point the machine pool is ready. Detailed documentation on setting up machine pools can be found in the document [Setup your MachinePool](Set-up-Your-Machine-Pool).
+At this point the machine pool is ready. Detailed documentation on setting up
+machine pools can be found in the document [Setup your
+MachinePool](Set-up-Your-Machine-Pool).
 
 ## 3. Create a recipe
 
-Now all that you need to run a test with LNST is a recipe. An LNST recipe is an XML file describing the test that LNST should run. For the purposes of this guide we will be using this recipe:
+Now all that you need to run a test with LNST is a recipe. An LNST recipe is an
+XML file describing the test topology requirements and the Test Tasks that LNST
+should run. For the purposes of this guide we will be using this recipe:
 
 ```xml
 <lnstrecipe>
@@ -129,14 +160,25 @@ Now all that you need to run a test with LNST is a recipe. An LNST recipe is an 
 Copy it and put it into a file named, for example, **recipe.xml**.
 
 The recipe consists of two parts:
-* **environment description** seen in the contents of the tag **network** specifies two slave machines, each with one network interface connected to the same network, labeled **A**, we also configure these interfaces to have specific IP addresses.
-* the **description of actions** can be seen in the tag **task** which tells LNST to run the test **IcmpPing** on machine **slave1** with the target being the network interface of machine **slave2**.
+* **environment description** seen in the contents of the tag **network**
+  specifies two slave machines, each with one network interface connected to
+  the same network, labeled **A**, we also configure these interfaces to have
+  specific IP addresses.
+* **description of actions** can be seen in the tag **task** which tells
+  LNST to run the test **IcmpPing** on machine **slave1** with the target being
+  the network interface of machine **slave2**. This is the simplest Task
+  description possible, advanced Task descriptions point to a Python script
+  with more complex capabilities.
 
-This is a basic recipe performing a Ping check between two machines, for more information on creating your own recipes you can visit the page [How to structure LNST recipes](How-to-Structure-LNST-Recipes).
+This is a basic recipe performing a Ping check between two machines, for more
+information on creating your own recipes you can visit the page [How to
+structure LNST recipes](How-to-Structure-LNST-Recipes).
 
 ## 4. Run the recipe and get the results
 
-If you followed all the previous steps, you should have everything important prepared and are ready to run the test. First start the lnst-slave service on both slave machines:
+If you followed all the previous steps, you should have everything important
+prepared and are ready to run the test. First start the lnst-slave service on
+both slave machines:
 
 ```bash
 systemctl start lnst-slave.service
@@ -149,7 +191,9 @@ lnst-ctl run recipe.xml
 ```
 For more information on running LNST visit the page [[LNST Invocation]].
 
-If you've done everything correctly you should see the test being executed and get some results about what happened. These results can also be found on the controller in the default location for storing logs which is `~/.lnst/logs/`.
+If you've done everything correctly you should see the test being executed and
+get some results about what happened. These results can also be found on the
+controller in the default location for storing logs which is `~/.lnst/logs/`.
 
 As an example, the results from this test should look something like this:
 
@@ -226,6 +270,10 @@ $ lnst-ctl run recipe.xml
 2013-09-20 12:33:40        (127.0.0.1)     INFO: ===============================================
 ```
 
-If you see something similar to this then congratulations to you, you have just successfully finished your first LNST test. If you want to continue using LNST we suggest you read the rest of the documentation. You can also visit the page [[Quick Guides]] for more simple tests you can quickly try with LNST.
+If you see something similar to this, then congratulations to you, you have
+just successfully finished your first LNST test. If you want to continue using
+LNST we suggest you read the rest of the documentation. You can also visit the
+page [[Quick Guides]] for more simple tests you can quickly try with LNST.
 
-If you encounter any problems you can find us on our IRC channel or mailing list.
+If you encounter any problems you can find us on our IRC channel or mailing
+list.
