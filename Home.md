@@ -42,38 +42,36 @@ The main advantage this tool gives to a developer is an ability to automatically
 
 <a id="#download"/>
 ## Download
-* **RPM** packages for **Fedora 21**
-  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc21/noarch/lnst-10-1.fc21.noarch.rpm)
-  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc21/noarch/lnst-ctl-10-1.fc21.noarch.rpm)
-  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc21/noarch/lnst-slave-10-1.fc21.noarch.rpm)
-  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc21/noarch/lnst-recipes-10-1.fc21.noarch.rpm)
-* **RPM** packages for **Fedora 22**
-  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc22/noarch/lnst-10-1.fc22.noarch.rpm)
-  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc22/noarch/lnst-ctl-10-1.fc22.noarch.rpm)
-  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc22/noarch/lnst-slave-10-1.fc22.noarch.rpm)
-  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc22/noarch/lnst-recipes-10-1.fc22.noarch.rpm)
-* **RPM** packages for **Fedora 23**
-  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-10-1.fc23.noarch.rpm)
-  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-ctl-10-1.fc23.noarch.rpm)
-  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-slave-10-1.fc23.noarch.rpm)
-  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.fc23/noarch/lnst-recipes-10-1.fc23.noarch.rpm)
-* **RPM** packages for **EPEL 6**
-  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el6/noarch/lnst-10-1.el6.noarch.rpm)
-  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el6/noarch/lnst-ctl-10-1.el6.noarch.rpm)
-  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el6/noarch/lnst-slave-10-1.el6.noarch.rpm)
-  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el6/noarch/lnst-recipes-10-1.el6.noarch.rpm)
-* **RPM** packages for **EPEL 7**
-  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el7/noarch/lnst-10-1.el7.noarch.rpm)
-  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el7/noarch/lnst-ctl-10-1.el7.noarch.rpm)
-  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el7/noarch/lnst-slave-10-1.el7.noarch.rpm)
-  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/10/1.el7/noarch/lnst-recipes-10-1.el7.noarch.rpm)
-* **Python Package Index**
+* **RPM** packages for **Fedora 23** version 11
+  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/11/2.fc23/noarch/lnst-11-2.fc23.noarch.rpm)
+  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/11/2.fc23/noarch/lnst-ctl-11-2.fc23.noarch.rpm)
+  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/11/2.fc23/noarch/lnst-slave-11-2.fc23.noarch.rpm)
+  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/11/2.fc23/noarch/lnst-recipes-11-2.fc23.noarch.rpm)
+* **RPM** packages for **Fedora 24** version 12
+  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.fc24/noarch/lnst-12-1.fc24.noarch.rpm)
+  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.fc24/noarch/lnst-ctl-12-1.fc24.noarch.rpm)
+  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.fc24/noarch/lnst-slave-12-1.fc24.noarch.rpm)
+  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.fc24/noarch/lnst-recipes-12-1.fc24.noarch.rpm)
+* **RPM** packages for **EPEL 6** version 12
+  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el6/noarch/lnst-12-1.el6.noarch.rpm)
+  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el6/noarch/lnst-ctl-12-1.el6.noarch.rpm)
+  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el6/noarch/lnst-slave-12-1.el6.noarch.rpm)
+  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el6/noarch/lnst-recipes-12-1.el6.noarch.rpm)
+* **RPM** packages for **EPEL 7** version 12
+  * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el7/noarch/lnst-12-1.el7.noarch.rpm)
+  * [lnst-ctl](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el7/noarch/lnst-ctl-12-1.el7.noarch.rpm)
+  * [lnst-slave](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el7/noarch/lnst-slave-12-1.el7.noarch.rpm)
+  * [lnst-recipes](https://kojipkgs.fedoraproject.org//packages/lnst/12/1.el7/noarch/lnst-recipes-12-1.el7.noarch.rpm)
+* **Python Package Index** **OUTDATED**
   * [lnst-20130717git](https://pypi.python.org/pypi/lnst/git)
+* **Latest tarball**
+  * [lnst-latext.tar.gz](http://lnst-project.org/files/lnst-latest.tar.gz)
 
 # People
 * **Jiří Pírko** (jpirko) – author of the project, kernel developer
-* **Jiří Župka** (jzupka) – contributor,  framework infrastructure implementation, quality engineer
 * **Jan Tluka** (jtluka) – contributor, test development, Beaker integration, quality engineer
-* **Radek Pazdera** (rpazdera) - contributor, framework infrastructure implementation, test development, quality engineer
 * **Ondrej Lichtner** (olichtne) - contributor, framework infrastructure implementation, quality engineer
 * **Jiří Procházka** (jprochaz) - contributor, test development, quality engineer
+* **Kamil Jeřábek** (kjerabek) - contributor, test development, quality engineer
+* **Radek Pazdera** (rpazdera) - contributor, framework infrastructure implementation, test development, quality engineer
+* **Jiří Župka** (jzupka) – contributor,  framework infrastructure implementation, quality engineer
