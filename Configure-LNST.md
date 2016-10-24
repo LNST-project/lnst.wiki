@@ -9,8 +9,7 @@ character.
 Another difference is that we allow the use of `'+='` operator in addition to
 `'='` for options that accept a list of directories. With this you can add new
 values to the list of values that were loaded from previous configuration
-files. However, you still cannot use the same option more than once in the same
-configuration file.
+files.
 
 ## 1. Location of configuration files
 
@@ -31,6 +30,10 @@ The controller application uses these locations:
 * **-c FILE_PATH** additionally you can use the **-c** option when launching
     **lnst-ctl** to make the controller load a third additional file. This file
     will be loaded last, after the standard locations have been read.
+* **-C FILE_PATH** finally you can use the **-C** option when launching
+    **lnst-ctl** to make the controller reset the internal config state to the
+    default and load the specified config file. This is useful when you want
+    to ignore the system-wide or user-specific configuration files.
 
 The slave application uses these two locations:
 * **./lnst-slave.conf** relative to the location of the **lnst-slave** script
@@ -49,21 +52,29 @@ file:
 [environment]
 mac_pool_range = 52:54:01:00:00:01 52:54:01:FF:FF:FF
 rpcport = 9999
-machine_pool_dirs =
 test_tool_dirs = ./test_tools
 test_module_dirs = ./test_modules
 log_dir = ./Logs
 resource_dir =
 allow_virtual = false
 
+[pools]
+
 [perfrepo]
 url =
 username =
 password =
+
+[security]
+identity =
+privkey =
+
+[colour]
 ```
 
-This page will only cover the **[environment]** and **[perfrepo]** sections,
-the **[colour]** section, that configures terminal output colouring, is covered
+This page will only cover sections **[environment]**, **[pools]**,
+**[perfrepo]** and **[security]**, the **[colour]** section, that configures
+terminal output colouring, is covered
 [here](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring).
 
 ### Environment
@@ -76,9 +87,6 @@ The environment section contains these options:
 * **rpcport** accepts a single integer. It is used as the default port on which
     we assume the slaves are accepting RPC connections. This can always be
     overridden by specifying a different port directly in the recipe file.
-* **machine_pool_dirs** accepts a list of directories that are to be searched
-    during the [Machine Pool](Set-up-Your-Machine-Pool) initialization. The
-    directories need to be separated by white-spaces.
 * **test_tool_dirs** accepts a list of directories separated by white-spaces as
     well. These directories will be searched for test tools that you can use in
     your recipes.
@@ -109,6 +117,26 @@ The PerfRepo section contains the following options:
 By default this section is commented out which disables any PerfRepo integration
 in LNST. All recipes with PerfRepo support will just work, ignoring all the
 PerfRepo related commands.
+
+### Pools
+
+The **pools** section accepts any number of options in of the following format:
+* `pool_name = path/to/pool/dir` where `pool_name` is any name you want to give
+  to a pool (can be different from the directory name), this will be used by
+  LNST to refer to the pool in the Logs. And `path/to/pool/dir` is a valid path
+  to a directory containing slave description files. If you specify the same
+  `pool_name` more than once, you will overwrite the previous definition.
+
+### Security
+
+LNST now supports basic authentication and communication over a secure channel.
+To use this functionality you need to configure both the Controller and the
+Slave, and also specify the Slave related security information in a Slave
+Description file in the pool. For the Controller, the configuration options
+are:
+***TODO***
+* **identity**
+* **privkey**
 
 ## 3. Slave configuration
 
