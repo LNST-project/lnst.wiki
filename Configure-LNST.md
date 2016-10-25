@@ -72,10 +72,10 @@ privkey =
 [colour]
 ```
 
-This page will only cover sections **[environment]**, **[pools]**,
-**[perfrepo]** and **[security]**, the **[colour]** section, that configures
-terminal output colouring, is covered
-[here](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring).
+This page will only cover sections **[environment]**, **[pools]** and
+**[perfrepo]**, sections **[security]** and **[colour]** are covered in their
+own web pages: [Security](https://github.com/jpirko/lnst/wiki/Security) and
+[Colouring](https://github.com/jpirko/lnst/wiki/Terminal-Output-Colouring).
 
 ### Environment
 
@@ -104,6 +104,15 @@ The environment section contains these options:
     not the LNST controller is allowed to match against virtual configurations
     where the network topology will be created dynamically through libvirt.
 
+### Pools
+
+The **pools** section accepts any number of options in of the following format:
+* `pool_name = path/to/pool/dir` where `pool_name` is any name you want to give
+  to a pool (can be different from the directory name), this will be used by
+  LNST to refer to the pool in the Logs. And `path/to/pool/dir` is a valid path
+  to a directory containing slave description files. If you specify the same
+  `pool_name` more than once, you will overwrite the previous definition.
+
 ### PerfRepo
 
 The PerfRepo section contains the following options:
@@ -118,37 +127,30 @@ By default this section is commented out which disables any PerfRepo integration
 in LNST. All recipes with PerfRepo support will just work, ignoring all the
 PerfRepo related commands.
 
-### Pools
-
-The **pools** section accepts any number of options in of the following format:
-* `pool_name = path/to/pool/dir` where `pool_name` is any name you want to give
-  to a pool (can be different from the directory name), this will be used by
-  LNST to refer to the pool in the Logs. And `path/to/pool/dir` is a valid path
-  to a directory containing slave description files. If you specify the same
-  `pool_name` more than once, you will overwrite the previous definition.
-
-### Security
-
-LNST now supports basic authentication and communication over a secure channel.
-To use this functionality you need to configure both the Controller and the
-Slave, and also specify the Slave related security information in a Slave
-Description file in the pool. For the Controller, the configuration options
-are:
-***TODO***
-* **identity**
-* **privkey**
-
 ## 3. Slave configuration
 
 The default slave configuration looks something like this:
 ```ini
-[cache]
-cache_dir = ./cache
-expiration_period = 7days
 [environment]
 log_dir = ./Logs
 use_nm = yes
+rpcport = 9999
+
+[cache]
+cache_dir = ./cache
+expiration_period = 7days
+
+[security]
+auth_types =
+auth_password =
+privkey =
+ctl_pubkeys =
+
+[colour]
 ```
+
+The **[security]** section is covered in
+[here](https://github.com/jpirko/lnst/wiki/Security).
 
 The slave application sometimes needs to receive files from the controller.
 These are mostly test modules and test tools that can often change versions.
@@ -162,8 +164,8 @@ configure the cache with options in the **[cache]** section:
     format is: `[Xday[s]] [Xhour[s]] [Xminute[s]] [Xsecond[s]]` where `X` is
     any integer.
 
-The section **[environment]** at the moment contains only two options and these
-are:
+The section **[environment]** at the moment contains only three options and
+these are:
 * **log_dir** accepts a directory path where the logs will be stored. If the
     directory doesn't exist it will be created.
 * **use_nm** if set to `yes` or `true` the slave will use `NetworkManager` for
@@ -171,6 +173,8 @@ are:
     value is `no` or `false` then `lnst` will fallback to command line tools
     like `ip`, `brctl` etc.; if Network Manager is not detected on the slave
     this option is ignored and behaves as it has been set to `no`
+* **rpcport** that tells the server application on which port to listen for
+  connections
 
 Finally slaves also accept colouring of terminal output, that can be configured
 with the **[colour]** section described
