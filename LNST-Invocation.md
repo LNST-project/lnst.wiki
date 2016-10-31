@@ -4,7 +4,7 @@ You have to start the lnst-slave processes first on all machines that are
 defined in the recipe file by yourself. Let's assume there are 2 machines
 participating in the test.
 
-On both of these machines you have to run following command:
+On both of these machines you have to run the following command:
 ```sh
 $ ./lnst-slave [-d]
 ```
@@ -16,14 +16,17 @@ $ systemctl start lnst-slave.service
 ```
 
 If anything goes wrong it is good practice to pass the debug option, **-d**, so
-that you get information about established xmlrpc connections from the
-controller, information about getting the network test interfaces ready, and
-possible problems during the setup.
+that you get information about established RPC connections from the controller,
+information about getting the network test interfaces ready, and possible
+problems during the setup.
 
 After a successful startup you should get the following line on the output:
 ```sh
 $ ./lnst-slave
-21/11 15:46:23|       (127.0.0.1)     lnst-slave:0076| INFO: Started
+Loading config file '/etc/lnst-slave.conf'
+2016-10-31 11:04:59       (localhost)        -    INFO: Started
+2016-10-31 11:04:59       (localhost)        -    INFO: Using RPC port 9999.
+2016-10-31 11:04:59       (localhost)        -    INFO: Waiting for connection.
 ```
 
 ## 2. Starting LNST controller
@@ -63,8 +66,8 @@ $ ./lnst-ctl deconfigure
 ## 4. Checking the match for current recipe
 
 Another way to invoke the controller is to check which machines from the user's
-slave pool would controller match based on provided recipe. The action target is
-**match_setup**.
+slave pool would the controller match based on provided recipe. The action
+target is **match_setup**.
 ```sh
 $ ./lnst-ctl match_setup my_recipe.xml
 ```
@@ -72,9 +75,9 @@ $ ./lnst-ctl match_setup my_recipe.xml
 ## 4.1 Turning off connectivity check to test machines
 
 By default, the controller omits all machines that are not reachable over the
-network during the process of matching the recipe to the user's slave pool. This
-behaviour can be turned off with option **--disable-pool-checks** (or short
-version **-o**) so the connectivity check is skipped and all machines are
+network during the process of matching the recipe to the user's slave pool.
+This behaviour can be turned off with option **--disable-pool-checks** (or
+short version **-o**) so the connectivity check is skipped and all machines are
 considered as available for the matching phase.
 
 ```sh
@@ -100,18 +103,22 @@ $ man lnst-ctl
 $ ./lnst-ctl -h
 Usage: ./lnst-ctl [OPTIONS...] ACTION [RECIPES...]
 
-ACTION = [ run | config_only | deconfigure | match_setup ]
+ACTION = [ run | config_only | deconfigure | match_setup | list_pools]
 
 OPTIONS
   -A, --override-alias name=value define top-level alias that will override any other definitions in the recipe
   -a, --define-alias name=value   define top-level alias
   -c, --config=FILE               load additional config file
+  -C, --config-override=FILE      reset config defaults and load the following config file
   -d, --debug                     emit debugging messages
       --dump-config               dumps the join of all loaded configuration files on stdout and exits
+  -v, --verbose                   verbose version of list_pools command
   -h, --help                      print this message
   -m, --no-colours                disable coloured terminal output
   -o, --disable-pool-checks       don't check the availability of machines in the pool
   -p, --packet-capture            capture and log all ongoing network communication during the test
+      --pools=NAME[,...]          restricts which pools to use for matching, value can be a comma separated list of values or
+      --pools=PATH                a single path to a pool directory
   -r, --reduce-sync               reduces resource synchronization for python tasks, see documentation
   -s, --xslt-url=URL              URL to a XSLT document that will be used when transforming the xml result file, only useful when -t is used as well
   -t, --html=FILE                 generate a formatted result html
@@ -133,14 +140,24 @@ Option **-o** was explained earlier, and the options **-h**, **-m** and
     the lnst-ctl runs which sometimes need different configurations. Read more
     about lnst configuration
     [here](https://github.com/jpirko/lnst/wiki/Configure-LNST)
+* **-C** works the same as **-c**, but before it loads the specified
+    configuration file it resets the internal configuration state to default.
+    This is useful if you want to ignore all the automatically loaded
+    configuration files. Read more about lnst configuration
+    [here](https://github.com/jpirko/lnst/wiki/Configure-LNST)
 * **-d** as was mentioned before will enable debugging messages that will give
     you greater insight into what is LNST doing at the moment, which makes it
     very useful when things go wrong with LNST.
+* **-v** enables verbose output for the **list_pools** action, to also list
+    detailed information about the loaded test machines.
 * **-p** will enable packet capture on all machines via the use of **tcpdump**,
     the captured packets are stored in a file and transmitted to the controller
     machines and you will be able to find them in the log directory for the
     specific test. This is useful when you want to know exactly what happened in
     the network.
+* **--pools** controls which pools should be used by the matching algorithm,
+    you can either restrict the pool selection by their names or you can
+    specify a path to a pool directory
 * **-r** will disable synchronization of module and tool resources to slave
     machines, when **python tasks** are used in the recipe. Instead the user can
     manually synchronize resources from the python task itself. This option has
