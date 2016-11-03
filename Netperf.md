@@ -33,23 +33,33 @@ This test module accepts these options:
         <td><code>threshold</code>
         <td>optional
         <td>in <strong>[kMGT]bits/sec</strong> or
-        <strong>[kMGT]bytes/sec</strong> ( e.g. 1.2 Mbits/sec or 1.2
-        Mbytes/sec) determines the lowest network performance throughput needed
-        for the test to succeed. The default value is <strong>0
-        bits/sec</strong>.
+        <strong>[kMGT]bytes/sec</strong> or <strong>trans/sec</strong> ( e.g.
+        1.2 Mbits/sec or 1.2 Mbytes/sec) determines the lowest network
+        performance throughput needed or transactions per second for the test
+        to succeed. The default value is <strong>0 bits/sec</strong>.
     </tr>
     <tr>
         <td><code>threshold_deviation</code>
         <td>optional
         <td>in <strong>[kMGT]bits/sec</strong> or
-        <strong>[kMGT]bytes/sec</strong> ( e.g. 1.2 Mbits/sec or 1.2
-        Mbytes/sec) represents the deviation of the threshold, this is so that
-        we can compare results against baselines with intervals>
+        <strong>[kMGT]bytes/sec</strong> or <strong>trans/sec</strong>  ( e.g.
+        1.2 Mbits/sec or 1.2 Mbytes/sec) represents the deviation of the
+        threshold, this is so that we can compare results against baselines
+        with intervals.
+    </tr>
+    <tr>
+        <td><code>max_deviation</code>
+        <td>optional
+        <td>in absolute or relative (in percent) units relevant for the
+        executed test (e.g. 10% or 1000 kbits/sec - using the same format as
+        threshold). If the measured results have a deviation greater than
+        defined by this option the result is automatically marked as FAILed
+        even though comparison against the threshold would pass.
     </tr>
     <tr>
         <td><code>netperf_opts</code>
         <td>optional
-        <td> gives you the ability to provide any additional arguments that
+        <td>gives you the ability to provide any additional arguments that
         should be passed to the <strong>netperf</strong> or
         <strong>netserver</strong> command.
     </tr>
@@ -80,7 +90,11 @@ This test module accepts these options:
         <td>optional
         <td>represents the argument <strong>-t</strong> of the
         <strong>netperf</strong> utility. Determines what test will be executed.
-        The default value is <strong>TCP_STREAM</strong>
+        The default value is <strong>TCP_STREAM</strong>. Supported tests are:
+        <strong>TCP_STREAM</strong>, <strong>TCP_RR</strong>,
+        <strong>UDP_STREAM</strong>, <strong>UDP_RR</strong>,
+        <strong>SCTP_STREAM</strong>, <strong>SCTP_STREAM_MANY</strong>,
+        <strong>SCTP_RR</strong>
     </tr>
     <tr>
         <td><code>testoptions</code>
@@ -122,11 +136,27 @@ This test module accepts these options:
         When confidence is used it sets the -i argument. Otherwise it does the
         runs manually and calculates standard deviation on its own.
     </tr>
+    <tr>
+        <td><code>msg_size</code>
+        <td>optional
+        <td>accepts a single integer value, adds the <strong>-m %d</strong>
+        argument to the netperf client.  command. This controls message size
+        used by <strong>*_STREAM</strong> tests.
+    </tr>
+    <tr>
+        <td><code>debug</code>
+        <td>optional
+        <td>accepts a single integer value. This adds a number of
+        <strong>-d</strong> arguments to the netperf command, enabling
+        different levels of dbug messages.
+    </tr>
 </table>
 
 ## 3. Usage Example
 
-As was mentioned earlier, you will need two machines and run two Netperf tests at the same time in order to use this module correctly. To clarify see the following command sequence:
+As was mentioned earlier, you will need two machines and run two Netperf tests
+at the same time in order to use this module correctly. To clarify see the
+following command sequence:
 
 ```xml
     <task>
