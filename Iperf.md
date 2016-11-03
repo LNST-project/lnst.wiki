@@ -1,15 +1,21 @@
 ## 1. Basic description
 
-This test module provides you with an easy way to use the **iperf** utility with LNST. It is **required** that machines where this module will be run have this utility installed. The iperf utility is used to measure the network performance between two separate machines. This test therefore requires the use of at least two machines, and to use it properly you will need to run two commands.
+This test module provides you with an easy way to use the **iperf** utility
+with LNST. It is **required** that machines where this module will be run have
+this utility installed. The iperf utility is used to measure the network
+performance between two separate machines. This test therefore requires the use
+of at least two machines, and to use it properly you will need to run two
+commands.
 
-The purpose of this test module is quite obvious - measuring the network performance.
+The purpose of this test module is quite obvious - measuring the network
+performance.
 
 ## 2. Options
 
 This test module accepts these options:
 
 <table>
-    <tr><td><code>role</code><td>accepted values are: <strong>client</strong> or <strong>server</strong>. This option is <strong>mandatory</strong> and determines the role of the slave machine this test is being run on.</tr>
+ <tr><td><code>role</code><td>accepted values are: <strong>client</strong> or <strong>server</strong>. This option is <strong>mandatory</strong> and determines the role of the slave machine this test is being run on.</tr>
  <tr><td><code>duration</code><td> in seconds, specifies how long will the test be running. By default it is set to 60 seconds for the client, and unlimited for the server.</tr>
  <tr><td><code>threshold</code><td> in <strong>[kMGT]bits/sec</strong> ( e.g. 1.2 Mbits/sec ) determines the lowest network performance throughput needed for the test to succeed. The default value is <strong>0 bits/sec</strong>.</tr>
  <tr><td><code>iperf_opts</code><td> gives you the ability to provide any additional arguments that should be passed to the <strong>iperf</strong> command.</tr>
@@ -19,37 +25,46 @@ This test module accepts these options:
 
 ## 3. Usage Example
 
-As was mentioned earlier, you will need two machines and run two Iperf tests at the same time in order to use this module correctly. To clarify see the following command sequence:
+As was mentioned earlier, you will need two machines and run two Iperf tests at
+the same time in order to use this module correctly. To clarify see the
+following command sequence:
 
 ```xml
-    <task>                                                                      
-        <run module="Iperf" host="testmachine2" bg_id="server">              
-            <options>                                                           
-                <option name="role" value="server"/>                            
-                <option name="bind" value="{ip(testmachine2, testifc2)}"/>      
-            </options>                                                          
-        </run>                                                                  
-        <run module="Iperf" host="testmachine1">                             
-            <options>                                                           
-                <option name="role" value="client"/>                            
+    <task>
+        <run module="Iperf" host="testmachine2" bg_id="server">
+            <options>
+                <option name="role" value="server"/>
+                <option name="bind" value="{ip(testmachine2, testifc2)}"/>
+            </options>
+        </run>
+        <run module="Iperf" host="testmachine1">
+            <options>
+                <option name="role" value="client"/>
                 <option name="iperf_server" value="{ip(testmachine2, testifc2)}"/>
-            </options>                                                          
-        </run>                                                                  
-        <kill host="testmachine2" bg_id="server"/>                        
+            </options>
+        </run>
+        <kill host="testmachine2" bg_id="server"/>
     </task>
 ```
 
-The first command will run the iperf utility in the role of the **server**, we also need to specify that it should bind to our testing interface. Since we want to run two commands at a time this command must be run as a background command (attribute **bg_id**).
+The first command will run the iperf utility in the role of the **server**, we
+also need to specify that it should bind to our testing interface. Since we
+want to run two commands at a time this command must be run as a background
+command (attribute **bg_id**).
 
-Next we run the second command this time on a different machine, in the role of the **client**, and we direct him to where our server is listening.
+Next we run the second command this time on a different machine, in the role of
+the **client**, and we direct him to where our server is listening.
 
-To simplify the example we are not using any optional arguments but adding them should be fairly easy.
+To simplify the example we are not using any optional arguments but adding them
+should be fairly easy.
 
-And finally, since we created a background command we add a corresponding **kill** command to clean-up.
+And finally, since we created a background command we add a corresponding
+**kill** command to clean-up.
 
 ## 4. Results
 
-The command sequence, from the previous section, can be used in a full recipe considering you modify the **id**s to match your environment specification.
+The command sequence, from the previous section, can be used in a full recipe
+considering you modify the **id**s to match your environment specification.
 
 A successful run of these commands will give you results similar to these:
 
