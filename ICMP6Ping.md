@@ -1,6 +1,9 @@
 ## 1. Basic description
 
-This test module implements a simple IPv6 ping test and it provides a basic interface to the **ping6** application. The test module translates provided options and their values into the corresponding **ping6** shell command. It can be used to easily test IPv6 connectivity between two machines.
+This test module implements a simple IPv6 ping test and it provides a basic
+interface to the **ping6** application. The test module translates provided
+options and their values into the corresponding **ping6** shell command. It can
+be used to easily test IPv6 connectivity between two machines.
 
 ## 2. Options
 
@@ -10,12 +13,14 @@ This test module accepts these options:
  <tr><td><code>iface</code><td> specifies the interface from which the Icmp requests will be sent. Represents the parameter <strong>-I</strong> of the ping6 command.</tr>
  <tr><td><code>count</code><td> expects an integer value of how mane Icmp requests should be sent. Represents the parameter <strong>-c</strong> of the ping6 command.</tr>
  <tr><td><code>interval</code><td> specifies the interval between individual requests. Represents the parameter <strong>-i</strong> of the ping6 command.</tr>
+ <tr><td><code>size</code><td> specifies the number of data bytes to be sent. Represents the parameter <strong>-s</strong> of the ping6 command.</tr>
  <tr><td><code>limit_rate</code><td> specifies the percentage of requests that need to receive a response in order for the test to be successful. Default value is 80%.</tr>
 </table>
 
 ## 3. Usage Example
 
-To use this test modify the option values, of the following command, to suit your test environment and add it to your command sequence.
+To use this test modify the option values, of the following command, to suit
+your test environment and add it to your command sequence.
 
 ```xml
 <run module="Icmp6Ping" host="testmachine1">
@@ -29,11 +34,18 @@ To use this test modify the option values, of the following command, to suit you
 
 ## 4. Results
 
-Given the options described in the previous section the test module will execute the constructed **ping6** command on a specified slave machine. The result of the test is determined by the amount of responses received. The limit of how much is considered a success is specified by the option **limit_rate**, if the rate is higher that the limit the test was successful, otherwise it will fail.
+Given the options described in the previous section the test module will
+execute the constructed **ping6** command on a specified slave machine. The
+result of the test is determined by the amount of responses received. The limit
+of how much is considered a success is specified by the option **limit_rate**,
+if the rate is higher that the limit the test was successful, otherwise it will
+fail.
 
-By displaying the **debug** logs you will get the command and its output as well as the information about achieved transmit rate.
+By displaying the **debug** logs you will get the command and its output as
+well as the information about achieved transmit rate.
 
-An example output of this command, with debug logs enabled, will look like this:
+An example output of this command, with debug logs enabled, will look like
+this:
 ```
 2013-09-18 14:59:09        (127.0.0.1)     INFO: Executing command: [type(test), module(Icmp6Ping), machine(1), timeout(30)]
 2013-09-18 14:59:09        (127.0.0.1)    DEBUG: Setting timeout to "30"
