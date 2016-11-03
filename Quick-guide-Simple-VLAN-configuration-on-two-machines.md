@@ -21,7 +21,8 @@
 
 ## Test goal
 
-We want to ping test machine 2 (eth1.10) from test machine 1 (eth1.10). Both NICs are using the same VLAN with ID 10.
+We want to ping test machine 2 (eth1.10) from test machine 1 (eth1.10). Both
+NICs are using the same VLAN with ID 10.
 
 ## LNST recipe
 
@@ -81,22 +82,27 @@ Save the following code into file recipe.xml on controller machine.
 
 ## Running the test
 
-First you need to make sure that the lnst-slave daemon is running on the specified slave machines. To do this you run:
+First you need to make sure that the lnst-slave daemon is running on the
+specified slave machines. To do this you run:
 
 ```bash
 $ systemctl start lnst-slave.service
 ```
 
-on all the slave machines. You can learn more about the LNST invocation in [LNST Invocation](LNST-Invocation).
+on all the slave machines. You can learn more about the LNST invocation in
+[LNST Invocation](LNST-Invocation).
 
-After you've made sure that lnst is running on all the slave machines you just need to run the controller.
-For that you first need to create a pool with the two test machines that you will be using.
+After you've made sure that lnst is running on all the slave machines you just
+need to run the controller. For that you first need to create a pool with the
+two test machines that you will be using.
 
 1. create a new directory for the pool, e.g. ~/.lnst/pool/
 
-2. create two files describing the test machines, **machine1.xml** and **machine2.xml**
+2. create two files describing the test machines, **machine1.xml** and
+   **machine2.xml**
 
-3. use this xml as a template for the previous two files, **REPLACE** the **HOSTNAME** and **HWADDR** in both files with an approriate value.
+3. use this xml as a template for the previous two files, **REPLACE** the
+   **HOSTNAME** and **HWADDR** in both files with an approriate value.
 
 ```xml
 <slavemachine>
@@ -113,7 +119,8 @@ For that you first need to create a pool with the two test machines that you wil
 </slavemachine>
 ```
 
-And after you've created the pool just run the controller (on the controller machine) like this:
+And after you've created the pool just run the controller (on the controller
+machine) like this:
 
 ```bash
 $ lnst-ctl run recipe.xml
