@@ -1,18 +1,41 @@
 ## 1. Basic description
 
-This test module is capable of fast packet generation, with the use of **pktgen** kernel module. The test module provides an easy interface to use this kernel module within your recipes.
+This test module is capable of fast packet generation, with the use of
+**pktgen** kernel module. The test module provides an easy interface to use
+this kernel module within your recipes.
 
-The **pktgen** kernel module creates multiple threads, one for each processor, our test module makes use of these when you specify multiple network devices where you want packets to be generated. Multiple devices are assigned to threads in a round-robin fashion, to spread out the workload.
+The **pktgen** kernel module creates multiple threads, one for each processor,
+our test module makes use of these when you specify multiple network devices
+where you want packets to be generated. Multiple devices are assigned to
+threads in a round-robin fashion, to spread out the workload.
 
-This test module can be used to test the throughput of the network or to test DoS attacks.
+This test module can be used to test the throughput of the network or to test
+DoS attacks.
 
 ## 2. Options
 
-This test module accepts the following two options. Both of these options are **mandatory** and they accept **multiple values**.
-
 <table>
- <tr><td><code>netdev_name</code><td> values are names of network devices on which the module should generate packets. The module will assign new devices to threads in a round-robin fashion.</tr>
- <tr><td><code>pktgen_option</code><td> values are options that will be passed to the pktgen kernel module. These will be merged with a set of defaults. The resulting options will be shared across all the devices.</tr>
+    <tr>
+        <td><code>netdev_name</code>
+        <td>values are names of network devices on which the module should
+        generate packets. The module will assign new devices to threads in a
+        round-robin fashion. This option is <strong>mandatory</strong> and
+        accepts multiple values.
+    </tr>
+    <tr>
+        <td><code>pktgen_option</code>
+        <td>values are options that will be passed to the pktgen kernel module.
+        These will be merged with a set of defaults. The resulting options will
+        be shared across all the devices. This option is
+        <strong>mandatory</strong> and accepts multiple values.
+    </tr>
+    <tr>
+        <td><code>thread_option</code>
+        <td>is <strong>optional</strong>. It accepts a list of options specific
+        for individual pktgen threads. The list needs to be the same length as
+        the number of threads (devices) used by pktgen. Individual values are
+        comma-sepparated options recognized by pktgen.
+    </tr>
 </table>
 
 The default values of `pktgen_option` are:
@@ -22,13 +45,20 @@ The default values of `pktgen_option` are:
   <tr><td><code>pkt_size</code>: 60</tr>
 </table>
 
-These configuration options are passed directly to the devices that were already assigned to a thread.
+These configuration options are passed directly to the devices that were
+already assigned to a thread.
 
-It is also important to add that the option **max_before_softirq 5000** is passed to all the threads that are assigned to at least one device. This is so that pktgen doesn't monopolize kernel resources while running.
+It is also important to add that the option **max_before_softirq 5000** is
+passed to all the threads that are assigned to at least one device. This is so
+that pktgen doesn't monopolize kernel resources while running.
 
 ## 3. Usage Example
 
-The packet generation runs until the packet counter is non-zero or it receives an interrupt signal. The command can therefore be run both in the foreground and in the background. In the following commands I'm capturing the generated packets on the receiving machine with the command **PacketAssert** that uses **tcpdump**.
+The packet generation runs while the packet counter is non-zero or it receives
+an interrupt signal. The command can therefore be run both in the foreground
+and in the background. In the following commands I'm capturing the generated
+packets on the receiving machine with the command **PacketAssert** that uses
+**tcpdump**.
 
 ```xml
 <run module="PacketAssert" host="testmachine2" bg_id="test">
@@ -51,7 +81,12 @@ The packet generation runs until the packet counter is non-zero or it receives a
 
 ## 4. Results
 
-As was mentioned before, packet generation with this module is very quick. This can be seen in the test results of the command sequence from the previous section. However after the **PktgenTx** command is finished the **PacketAssert** is immediately interrupted. But since the **tcpdump** application is slowed down by I/O operations the result is not 1000 received packets as we would expect but much lower.
+As was mentioned before, packet generation with this module is very quick. This
+can be seen in the test results of the command sequence from the previous
+section. However after the **PktgenTx** command is finished the
+**PacketAssert** is immediately interrupted. But since the **tcpdump**
+application is slowed down by I/O operations the result is not 1000 received
+packets as we would expect but much lower.
 
 ```
 07/02 13:16:06|       (127.0.0.1) INFO: Executing command: [type (test), machine_id (testmachine2), value (PacketAssert), bg_id (test)]
