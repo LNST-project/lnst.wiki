@@ -92,6 +92,8 @@ name.
                                                                                     <a href="#ovs_bridge">&lt;ovs_bridge&gt;</a><br>
                                                                                     <a href="#lo">&lt;lo&gt;</a><br>
                                                                                     <a href="#vti">&lt;vti&gt;</a><br>
+                                                                                    <a href="#vti6">&lt;vti6&gt;</a><br>
+                                                                                    <a href="#vxlan">&lt;vxlan&gt;</a><br>
                                                                                 </div>
                                                                             </a>
                                                                         </td>
