@@ -92,7 +92,7 @@ name.
                                                                                     <a href="#ovs_bridge">&lt;ovs_bridge&gt;</a><br>
                                                                                     <a href="#lo">&lt;lo&gt;</a><br>
                                                                                     <a href="#vti">&lt;vti&gt;</a><br>
-                                                                                    <a href="#vti6">&lt;vti6&gt;</a><br>
+                                                                                    <a href="#vti">&lt;vti6&gt;</a><br>
                                                                                     <a href="#vxlan">&lt;vxlan&gt;</a><br>
                                                                                 </div>
                                                                             </a>
@@ -1146,12 +1146,12 @@ will not execute the recipe.
 </lo>
 ```
 
-#### 2.4.9 Virtual Tunnel Interface (VTI)<a name="vti"></a>
+#### 2.4.9 Virtual Tunnel Interface (VTI and VTI6)<a name="vti"></a>
 The virtual tunnel interface can be used to create IPSec tunnels over normal
 connections.
 
 ##### Options
-The vti interface accepts 3 options:
+The vti (vti6) interface accepts 3 options:
 * ***key*** the only ***mandatory*** option that is used to identify the device
     with regards to xfrm IPSec policies
 * ***local*** specifies IP address that is used as the local endpoint for the
@@ -1170,7 +1170,18 @@ The vti interface accepts 3 options:
 </vti>
 ```
 
-#### 2.4.9 Virtual Ethernet (veth)<a name="veth"></a>
+##### VTI6 Example
+```xml
+<vti6 id="vti6">
+    <options>
+        <option name="local" value="2002::1/64"/>
+        <option name="remote" value="2002::2/64"/>
+        <option name="key" value="1"/>
+    </options>
+</vti6>
+```
+
+#### 2.4.10 Virtual Ethernet (veth)<a name="veth"></a>
 The main use case for virtual ethernet interfaces is in combination with network
 namespaces where they can be used to connect two namespaces as two machines
 would be by an ethernet cable. VEth interfaces are always created in pairs which
@@ -1191,6 +1202,10 @@ that you don't specify the ***label*** attribute.
     <veth id="veth2"/>
 </veth_pair>
 ```
+
+#### 2.4.11 VXLAN <a name="vxlan"></a>
+
+#TODO
 
 ## 3. Task
 
