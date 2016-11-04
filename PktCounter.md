@@ -1,22 +1,43 @@
-This page needs reviewing!
-***
 ## 1. Basic description
 
-This test uses **iptables** to count incoming packets on a specified **interface**, **port** and **protocol**. The test can be used to get diagnostic information about specific types of traffic on slave machines.
+This test uses **iptables** to count incoming packets on a specified
+**interface**, **port** and **protocol**. The test can be used to get
+diagnostic information about specific types of traffic on slave machines.
 
 ## 2. Options
 
-This test module accepts the following options. They will be used to create a rule for **iptables** which will count the packets for us.
+This test module accepts the following options. They will be used to create a
+rule for **iptables** which will count the packets for us.
 
 <table>
- <tr><td><code>input_netdev_name</code><td> specifies the name of the device on which we will be listening, represents the option <strong>-i</strong> for iptables.</tr>
- <tr><td><code>dport</code><td> specifies the port on which we will be listening, represents the option <strong>--dport</strong> for iptables.</tr>
- <tr><td><code>proto</code><td> specifies the protocol we are looking for, represents the option <strong>-p</strong> for iptables.</tr>
+    <tr>
+        <td><code>input_netdev_name</code>
+        <td>specifies the name of the device on which we will be listening,
+        represents the option <strong>-i</strong> for iptables.
+    </tr>
+    <tr>
+        <td><code>dport</code>
+        <td>specifies the port on which we will be listening, represents the
+        option <strong>--dport</strong> for iptables.
+    </tr>
+    <tr>
+        <td><code>proto</code>
+        <td>specifies the protocol we are looking for, represents the option
+        <strong>-p</strong> for iptables.
+    </tr>
+    <tr>
+        <td><code>ipv6</code>
+        <td>makes PktCounter use <strong>ip6tables</strong> instead of
+        <strong>iptables</strong>.
+    </tr>
 </table>
 
 ## 3. Usage Example
 
-This test module serves for gathering diagnostic information, therefore it must be run on the background. Other than that usage is very basic, as can be seen in the following recipe snippet. I am also using the **IcmpPing** test module to create some artificial traffic that our **PktCounter** can detect.
+This test module serves for gathering diagnostic information, therefore it must
+be run on the background. Other than that usage is very basic, as can be seen
+in the following recipe snippet. I am also using the **IcmpPing** test module
+to create some artificial traffic that our **PktCounter** can detect.
 
 ```xml
 <run module="PktCounter" host="testmachine2" bg_id="test">
@@ -37,7 +58,9 @@ This test module serves for gathering diagnostic information, therefore it must 
 
 ## 4. Results
 
-Unless there was an error during execution of some shell commands, the test will always result with a **PASS** returning the diagnostic information about the count of the specified packets.
+Unless there was an error during execution of some shell commands, the test
+will always result with a **PASS** returning the diagnostic information about
+the count of the specified packets.
 
 The results of commands in the previous sections will look something like this:
 
