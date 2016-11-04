@@ -1,23 +1,61 @@
 ## 1. Basic description
 
-This test checks whether or not specific packets are being transferred through the specified interface correctly. For this functionality **tcpdump** is used. Packets that should be counted are specified using multiple regular expressions that are used to parse the output from **tcpdump**. For a packet to be counted it needs to pass through every specified filter.
+This test checks whether or not specific packets are being transferred through
+the specified interface correctly. For this functionality **tcpdump** is used.
+Packets that should be counted are specified using multiple regular expressions
+that are used to parse the output from **tcpdump**. For a packet to be counted
+it needs to pass through every specified filter.
 
-This test can be used to look for specific types of communication, or to detect unwanted amounts of certain kinds of traffic.
+This test can be used to look for specific types of communication, or to detect
+unwanted amounts of certain kinds of traffic.
 
 ## 2. Options
 
 This test module accepts these options:
 <table>
- <tr><td><code>interface</code><td> selects the interface on which will the module capture packets. It represents the argument <strong>-i</strong> of the tcpdump command. This option is <strong>mandatory</strong>.</tr>
- <tr><td><code>filter</code><td> is a <strong>pcap-filter</strong> expression that will be used to by <strong>tcpdump</strong> to filter captured packets.</tr>
- <tr><td><code>grep_for</code><td>  is an option that can be used multiple times to specify more values. The values are additional regular expressions that will be used to further filter the captured packets.</tr>
- <tr><td><code>min</code><td> is an integer value used for the final evaluation of the tests result. For the test to be successful at least <strong>min</strong> packets must have been captured. The default value is <strong>1</strong>.</tr>
- <tr><td><code>max</code><td> is an integer value used for the final evaluation of the tests result. For the test to be successful at most <strong>max</strong> packets must have been captured.</tr>
+    <tr>
+        <td><code>interface</code>
+        <td>selects the interface on which will the module capture packets. It
+        represents the argument <strong>-i</strong> of the tcpdump command.
+        This option is <strong>mandatory</strong>.
+    </tr>
+    <tr>
+        <td><code>filter</code>
+        <td>is a <strong>pcap-filter</strong> expression that will be used to
+        by <strong>tcpdump</strong> to filter captured packets.
+    </tr>
+    <tr>
+        <td><code>promiscuous</code>
+        <td>adds the <strong>-p</strong> argument to the tcpdump command, enabling promiscuous
+        mode
+    </tr>
+    <tr>
+        <td><code>grep_for</code>
+        <td>is an option that can be used multiple times to specify more
+        values. The values are additional regular expressions that will be used
+        to further filter the captured packets.
+    </tr>
+    <tr>
+        <td><code>min</code>
+        <td> is an integer value used for the final evaluation of the tests
+        result. For the test to be successful at least <strong>min</strong>
+        packets must have been captured. The default value is
+        <strong>1</strong>.
+    </tr>
+    <tr>
+        <td><code>max</code>
+        <td>is an integer value used for the final evaluation of the tests result.
+        For the test to be successful at most <strong>max</strong> packets must
+        have been captured.
+    </tr>
 </table>
 
 ## 3. Usage Example
 
-This test can only be run as a **background command**. This is because the tcpdump that is used is not restricted to any duration. Executing it as a normal command would therefore stop the rest of the command sequence. You can see an example usage of this module in the following recipe snippet:
+This test can only be run as a **background command**. This is because the
+tcpdump that is used is not restricted to any duration. Executing it as a
+normal command would therefore stop the rest of the command sequence. You can
+see an example usage of this module in the following recipe snippet:
 
 ```xml
 <run module="PacketAssert" host="testmachine2" bg_id="test">
@@ -38,11 +76,16 @@ This test can only be run as a **background command**. This is because the tcpdu
 <intr host="testmachine2" bg_id="test"/>
 ```
 
-For this demonstration I decided to use an additional ping command that will create some traffic for us. The option **filter** of the PacketAssert command is set to filter only **icmp** packets and additionally we are interested in **echo requests** so we added this to the option **grep_for**.
+For this demonstration I decided to use an additional ping command that will
+create some traffic for us. The option **filter** of the PacketAssert command
+is set to filter only **icmp** packets and additionally we are interested in
+**echo requests** so we added this to the option **grep_for**.
 
 ## 4. Results
 
-Given the commands from the previous section we can expect that 20 of packets will be captured due to the options supplied to the **IcmpPing** test module. This can be seen in the following test results:
+Given the commands from the previous section we can expect that 20 of packets
+will be captured due to the options supplied to the **IcmpPing** test module.
+This can be seen in the following test results:
 
 ```
 25/01 10:38:29|       (127.0.0.1) INFO: Executing command: [type (test), machine_id (testmachine2), value (PacketAssert), bg_id (test)]
