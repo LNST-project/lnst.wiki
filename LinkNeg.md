@@ -42,6 +42,7 @@ This test module accepts these options:
 Add the following to your Python Task.
 
 ```python
+m1_if = m1.get_interface("if1")
 linkneg = ctl.get_module("LinkNeg",
                          options={
                              "iface" : m1_if.get_devname(),
