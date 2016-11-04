@@ -519,6 +519,8 @@ tasks.
            <a href="#interface"><code>&lt;ovs_bridge&gt;</code></a><br>
            <a href="#interface"><code>&lt;lo&gt;</code></a><br>
            <a href="#interface"><code>&lt;vti&gt;</code></a><br>
+           <a href="#interface"><code>&lt;vti6&gt;</code></a><br>
+           <a href="#interface"><code>&lt;vxlan&gt;</code></a><br>
            <a href="#veth_pair"><code>&lt;veth_pair&gt;</code></a>
   </tr>
   <tr><td>Optional:<td><i>None</i></td></tr>
@@ -539,7 +541,7 @@ tasks.
 </table>
 
 <table>
-  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code>, <code>&lt;ovs_bridge&gt;</code>, <code>&lt;lo&gt;</code>, <code>&lt;vti&gt;</code>, <code>&lt;veth&gt;</code> <a name="interface"></a></div></tr>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;eth&gt;</code>, <code>&lt;bond&gt;</code>, <code>&lt;team&gt;</code>, <code>&lt;vlan&gt;</code>, <code>&lt;bridge&gt;</code>, <code>&lt;macvlan&gt;</code>, <code>&lt;ovs_bridge&gt;</code>, <code>&lt;lo&gt;</code>, <code>&lt;vti&gt;</code>, <code>&lt;vti6&gt;</code>, <code>&lt;veth&gt;</code>, <code>&lt;vxlan&gt;</code> <a name="interface"></a></div></tr>
   <tr><td colspan=3>Test interface configuration
   <tr><td rowspan=2><strong>Attributes:</strong></td>
       <td>Required:
@@ -557,7 +559,8 @@ tasks.
         <a href='#params_iface'><code>&lt;params&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;eth&gt;</code> only <br>
         <a href='#slaves'><code>&lt;slaves&gt;</code></a> <strong>Note</strong>: applicable to all except <code>&lt;eth&gt;</code>, <code>&lt;lo&gt;</code>, <code>&lt;vti&gt;</code> and <code>&lt;veth&gt;</code><br>
         <a href='#vlan_ovs_bridge'><code>&lt;vlan&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;ovs_bridge&gt;</code> only <br>
-        <a href='#bond_ovs_bridge'><code>&lt;bond&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;ovs_bridge&gt;</code> only
+        <a href='#bond_ovs_bridge'><code>&lt;bond&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;ovs_bridge&gt;</code> only <br>
+        <a href='/jpirko/lnst/wiki/NetEm'><code>&lt;netem&gt;</code></a> <strong>Note</strong>: applicable to <code>&lt;eth&gt;</code> only.
   </tr>
 </table>
 
