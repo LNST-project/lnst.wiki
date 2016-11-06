@@ -1,15 +1,8 @@
-After some time of writing LNST tasks in XML you probably keep repeating:
-
-_"XML is such a bad language to write sequence of commands, it's so limited.
-This should be done differently!!"_
-
-And you're quite right. We got tired of this, too. Therefore we've added a new
-feature that allows you to use **your own python program** that drives the
-**test execution** with ability to access all of the LNST infrastructure -
-machine properties, command execution, template functions, background
-execution - from the program. Besides the LNST infrastructure you can benefit
-from the Python language facilities as loops, conditional executions and
-whatever Python provides in it's library.
+Allows you to drive the **test execution** from a python script with the
+ability to access all of the LNST infrastructure - machine properties, command
+execution, template functions, background execution. Besides the LNST
+infrastructure you can benefit from the Python language facilities as loops,
+conditional executions and whatever Python provides in it's library.
 
 Note that the **machine requirements** description still needs to be provided
 as an XML code in the recipe.
@@ -109,7 +102,7 @@ Let's have a closer look on the API itself.
 The controller handle provides following methods
 
 <table>
-  <tr><td rowspan="9"><strong>ControllerAPI</strong></td></tr>
+  <tr><td rowspan="10"><strong>ControllerAPI</strong></td></tr>
   <tr>
       <td><code>get_host(self, host_id)</code>
       <td>to get a <a href="#host-api">HostAPI handle</a> for the machine from the recipe spec with a specific id</td>
@@ -129,6 +122,10 @@ The controller handle provides following methods
   <tr>
       <td><code>get_alias(self, alias)</code>
       <td>gets the value of a previously defined alias
+  </tr>
+  <tr>
+      <td><code>get_aliases(self)</code>
+      <td>returns a dictionary of all the defined aliases
   </tr>
   <tr>
       <td><code>connect_PerfRepo(self, mapping_file, url, username, password)</code>
@@ -237,7 +234,7 @@ Host API provides following methods
 
 <table>
   <tr>
-      <td rowspan="6"><strong>HostAPI</strong>
+      <td rowspan="10"><strong>HostAPI</strong>
   </tr>
   <tr>
       <td><code>config(self, option, value, persistent=False, netns=None)</code>
@@ -258,6 +255,29 @@ Host API provides following methods
   <tr>
       <td><code>sync_resources(self, modules=[], tools=[])</code>
       <td>to manually synchronize resources to the test machine
+  </tr>
+  <tr>
+      <td><code>create_bond(self, if_id=None, netns=None, ip=None, options=None, slaves=None)</code><br/>
+          <code>create_bridge(self, if_id=None, netns=None, ip=None, options=None, slaves=None)</code><br/>
+          <code>create_team(self, config=None, if_id=None, netns=None, ip=None, slaves=None)</code><br/>
+          <code>create_vlan(self, realdev_iface, vlan_tci, if_id=None, netns=None, ip=None)</code><br/>
+          <code>create_vxlan(self, vxlan_id, realdev_iface=None, group_ip=None, remote_ip=None, if_id=None, netns=None, ip=None, options={})</code>
+      <td>allow you to create new soft interfaces during test execution. The
+      parameters are the equivalent of how you'd define a bond or bridge
+      interface in the XML part of the recipe.
+  </tr>
+  <tr>
+      <td><code>enable_service(self, service)</code><br/>
+      <td>Starts the specified system service. Uses either the <code>systemctl {start, stop} {service}</code>
+      or the <code>service {service} {start, stop}</code> call.
+  </tr>
+  <tr>
+      <td><code>disable_service(self, service)</code><br/>
+      <td>Stops the specified system service.
+  </tr>
+  <tr>
+      <td><code>get_num_cpus(self)</code><br/>
+      <td>Returns the number of CPUs on the host.
   </tr>
 </table>
 
@@ -409,9 +429,10 @@ ProcessAPI provides following methods for handling executed commands on the test
 machines
 
 <table>
-  <tr><td rowspan="6"><strong>ProcessAPI</strong></tr>
+  <tr><td rowspan="7"><strong>ProcessAPI</strong></tr>
   <tr><td><code>passed(self)</code><td>returns a boolean result of the process</tr>
-  <tr><td><code>get_result</code><td>returns the whole command result</tr>
+  <tr><td><code>get_result(self)</code><td>returns the whole command result</tr>
+  <tr><td><code>out(self)</code><td>returns the stdout of the command</tr>
   <tr><td><code>wait(self)</code><td>blocking wait until the command returns</tr>
   <tr><td><code>intr(self)</code><td>interrupt the command sending SIG_INT signal</tr>
   <tr><td><code>kill(self)</code><td>kill the command sending SIG_KILL signal</tr>
@@ -487,15 +508,23 @@ as hardware address or ip addresses. The class supports the following methods:
 
 <table>
   <tr>
-    <td rowspan="12"><strong>InterfaceAPI</strong>
+    <td rowspan="46"><strong>InterfaceAPI</strong>
   </tr>
   <tr>
     <td><code>get_id(self)</code>
     <td>returns the id of the interface that was used in the recipe
   </tr>
   <tr>
+    <td><code>get_type(self)</code>
+    <td>returns the type of the interface
+  </tr>
+  <tr>
     <td><code>get_network(self)</code>
     <td>returns the network label that was used in the recipe
+  </tr>
+  <tr>
+    <td><code>get_driver(self)</code>
+    <td>returns the driver of the interface as returned by ethtool on the slave
   </tr>
   <tr>
     <td><code>get_devname(self)</code>
@@ -503,7 +532,7 @@ as hardware address or ip addresses. The class supports the following methods:
   </tr>
   <tr>
     <td><code>get_hwaddr(self)</code>
-    <td>returns the hardware address of the interfaec
+    <td>returns the hardware address of the interface
   </tr>
   <tr>
     <td><code>get_ip(self, ip_index)</code>
@@ -526,11 +555,169 @@ as hardware address or ip addresses. The class supports the following methods:
     <td>configures the MTU (Maximum Transmission Unit) value of the network device
   </tr>
   <tr>
+    <td><code>link_stats(self)</code>
+    <td>returns the link statistics gathered on the slave by calling <code>ip -s link show</code>
+  </tr>
+  <tr>
     <td><code>set_link_up(self)</code>
     <td>sets the link of the interface up</tr>
   <tr>
     <td><code>set_link_down(self)</code>
     <td>sets the link of the interface down
+  </tr>
+  <tr>
+    <td><code>get_host(self)</code>
+    <td>returns a HostAPI reference to the Host of this interface
+  </tr>
+  <tr>
+    <td><code>get_netns(self)</code>
+    <td>returns the name of the network namespace as specified in the Recipe
+  </tr>
+  <tr>
+    <td><code>reset(self, ip=None, netns=None)</code>
+    <td>reconfigures the interface with new ip addresses and optionally moves
+    it to a different network namespace
+  </tr>
+  <tr>
+    <td><code>set_addresses(self, ips)</code>
+    <td>reconfigures ip addresses of the interface
+  </tr>
+
+  <tr>
+    <td><code>add_route(self, dest, ipv6 = False)</code>
+    <td>adds a route for this interface
+  </tr>
+
+  <tr>
+    <td><code>add_nhs_route(self, dest, nhs, ipv6 = False)</code>
+    <td>adds a route for this interface with a list of next hops
+  </tr>
+
+  <tr>
+    <td><code>del_route(self, dest, ipv6 = False)</code>
+    <td>deletes a route
+  </tr>
+
+  <tr>
+    <td><code>del_nhs_route(self, dest, nhs, ipv6 = False)</code>
+    <td>deletes an nhs route
+  </tr>
+
+  <tr>
+    <td><code>enable_multicast(self)</code>
+    <td>adds a route for <code>224.0.0.0/4</code> to enable multicast on the
+    interface
+  </tr>
+
+  <tr>
+    <td><code>disable_multicast(self)</code>
+    <td>removes the route for <code>224.0.0.0/4</code> to disable multicast on
+    the interface
+  </tr>
+
+  <tr>
+    <td><code>destroy(self)</code>
+    <td>removes this software interface
+  </tr>
+
+  <tr>
+    <td><code>add_br_vlan(_self, vlan_tci, pvid=False, untagged=False, self=False, master=False)</code>
+    <td>calls a BridgeTool command to add a vlan.
+  </tr>
+
+  <tr>
+    <td><code>del_br_vlan(_self, vlan_tci, pvid=False, untagged=False, self=False, master=False)</code>
+    <td>calls a BridgeTool command to remove a vlan.
+  </tr>
+
+  <tr>
+    <td><code>get_br_vlans(self)</code>
+    <td>calls a BridgeTool command to list vlans.
+  </tr>
+
+  <tr>
+    <td><code>add_br_fdb(_self, hwaddr, self=False, master=False, vlan_tci=None)</code>
+    <td>calls a BridgeTool command to add an FDB entry.
+  </tr>
+
+  <tr>
+    <td><code>del_br_fdb(_self, hwaddr, self=False, master=False, vlan_tci=None)</code>
+    <td>calls a BridgeTool command to del an FDB entry.
+  </tr>
+
+  <tr>
+    <td><code>get_br_fdbs(self)</code>
+    <td>calls a BridgeTool command to list current FDB entries.
+  </tr>
+
+  <tr>
+    <td><code>set_br_learning(_self, on=True, self=False, master=False)</code>
+    <td>calls a BridgeTool command to enable learning
+  </tr>
+
+  <tr>
+    <td><code>set_br_learning_sync(_self, on=True, self=False, master=False)</code>
+    <td>calls a BridgeTool command to enable learning sync
+  </tr>
+
+  <tr>
+    <td><code>set_br_flooding(_self, on=True, self=False, master=False)</code>
+    <td>calls a BridgeTool command to enable flooding
+  </tr>
+
+  <tr>
+    <td><code>set_br_state(_self, state, self=False, master=False)</code>
+    <td>calls a BridgeTool command to set it's state
+  </tr>
+
+  <tr>
+    <td><code>set_speed(self, speed)</code>
+    <td>sets the interface speed using ethtool
+  </tr>
+
+  <tr>
+    <td><code>set_autoneg(self)</code>
+    <td>enables autonegotiation for the interface using ethtool
+  </tr>
+
+  <tr>
+    <td><code>slave_add(self, slave_id)</code>
+    <td>enslaves the specified interface
+  </tr>
+
+  <tr>
+    <td><code>slave_del(self, slave_id)</code>
+    <td>removes the specified slave
+  </tr>
+
+  <tr>
+    <td><code>get_devlink_name(self)</code>
+    <td>returns the devlink name of the Interface
+  </tr>
+
+  <tr>
+    <td><code>get_devlink_port_name(self)</code>
+    <td>returns the devlink port name of the Interface
+  </tr>
+
+  <tr>
+    <td><code>get_ethtool_stats(self)</code>
+    <td>returns interface statistics as reported by ethtool
+  </tr>
+
+  <tr>
+    <td><code>enable_lldp(self)</code>
+    <td>enables lldp on the interface using lldptool
+  </tr>
+
+  <tr>
+    <td><code>set_pause_on(self)</code>
+    <td>enables RX and TX pause for the interface, disables autonegotiation
+  </tr>
+
+  <tr>
+    <td><code>set_pause_off(self)</code>
+    <td>disables RX and TX pause for the interface, disables autonegotiation
   </tr>
 </table>
 
