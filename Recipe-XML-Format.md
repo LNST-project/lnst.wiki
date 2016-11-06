@@ -1049,6 +1049,7 @@ In case of the bridge the addresses are configured directly on the interfaces.
 it, this also includes having the databse initialised. To do this refer to the
 official [Open vSwitch website](openvswitch.org) or if you're using a
 Fedora/RHEL distribution, run this command:
+
 ```bash
 $ ovsdb-tool create /etc/openvswitch/conf.db
 ```
@@ -1106,6 +1107,81 @@ VLANs, this device is then configured as a trunk device.
   </tr>
 </table>
 
+##### Tunnels<a name="tunnels_ovs_bridge"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;tunnel&gt;</code></div></tr>
+  <tr><td colspan=3>Tunnel interface on the Open vSwitch Bridge</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>string</u>] <strong>id</strong>: id of the tunnel interface<br>
+          [<u>string</u>] <strong>type</strong>: can be <strong>vxlan</strong>, <strong>gre</strong> or <strong>geneve</strong>
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:</td>
+      <td><i>None</i></td>
+  </tr>
+  <tr>
+      <td>Optional:</td>
+        <td>
+            <a href='#options'><code>&lt;options&gt;</code><br>
+            <a href='#options'><code>&lt;addresses&gt;</code>
+        </td>
+  </tr>
+</table>
+
+Options accepts any options that can be directly set for the tunnel Interface
+through the ***ovs-vsctl set Interface*** command.
+
+##### Internal ports<a name="internal_ovs_bridge"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;internal&gt;</code></div></tr>
+  <tr><td colspan=3>Internal port interface on the Open vSwitch Bridge</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td>[<u>string</u>] <strong>id</strong>: id of the tunnel interface
+  </tr>
+  <tr><td>Optional:<td><i>None</i></td></tr>
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:</td>
+      <td><i>None</i></td>
+  </tr>
+  <tr>
+      <td>Optional:</td>
+      <td>
+      <a href='#options'><code>&lt;options&gt;</code><br>
+      <a href='#options'><code>&lt;addresses&gt;</code>
+      </td>
+  </tr>
+</table>
+
+Options accepts any options that can be directly set for the tunnel Interface
+through the ***ovs-vsctl set Interface*** command.
+
+##### Flow entries<a name="flows_ovs_bridge"></a>
+<table>
+  <tr><td colspan=3><div class="highlight"><strong class="nb">ELEMENT: </strong><code>&lt;flow_entries&gt;</code></div></tr>
+  <tr><td colspan=3>Flow entries for the Open vSwitch Bridge</tr>
+  <tr><td rowspan=2><strong>Attributes:</strong></td>
+      <td>Required:
+      <td><i>None</i></td>
+  </tr>
+  <tr><td>Optional:
+      <td>[<u>string</u>] <strong>value</strong> flow entry value
+  <tr><td rowspan=2><strong>Children:</strong></td>
+      <td>Required:</td>
+      <td><i>None</i></td>
+  </tr>
+  <tr>
+      <td>Optional:</td>
+      <td>Textual value of the flow entry</td>
+  </tr>
+</table>
+
+You can now also specify flow entries for the ovs bridge. These are directly
+passed to the ***ovs-ofctl add-flow*** command. For the specific format of flow
+entries refer to the OvS documentation.
+
 ##### Open vSwitch Bridge Example
 
 ```xml
@@ -1125,6 +1201,28 @@ VLANs, this device is then configured as a trunk device.
             <slave id="if2"/>
         </slaves>
     </vlan>
+    <internal id="int0">
+        <addresses>
+            <address value="{$vxlan_net}.1/24"/>
+            <address value="{$vxlan_net6}::1/64"/>
+        </addresses>
+        <options>
+            <option name="ofport_request" value="5"/>
+            <option name="name" value="int0"/>
+        </options>
+    </internal>
+    <tunnel id="vxlan1" type="vxlan">
+        <options>
+            <option name="option:remote_ip" value="{$net}.2"/>
+            <option name="option:key" value="flow"/>
+            <option name="ofport_request" value="10"/>
+        </options>
+    </tunnel>
+    <flow_entries>
+        <entry>table=0,in_port=5,actions=set_field:100->tun_id,output:10</entry>
+        <entry>table=0,in_port=10,tun_id=100,actions=output:5</entry>
+        <entry>table=0,priority=100,actions=drop</entry>
+    </flow_entries>
 </ovs_bridge>
 ```
 #### 2.4.8 Loopback<a name="lo"></a>
@@ -1204,8 +1302,36 @@ that you don't specify the ***label*** attribute.
 ```
 
 #### 2.4.11 VXLAN <a name="vxlan"></a>
+VXLANs are a type of tunnel interface that allows you to create an L2 network
+over an L3 network. Similar to a VLAN interface it requires precisely one slave
+interface and accepts a couple of options specific for VXLAN configuration.
 
-#TODO
+You can configure the VXLAN interface to either connect to a specific
+***remote_ip*** or to a multicast ***group_ip*** and select a non-default
+destion port.
+
+##### VXLAN example
+```xml
+<host id="testmachine1">
+    <interfaces>
+        <eth id="1" label="net1"/>
+        <vxlan id="testifc1">
+            <options>
+                <option name="id" value="10"/>
+                <option name="remote_ip" value="192.168.0.2"/>
+                <option name="group_ip" value="239.1.1.1"/>
+                <option name="dstport" value="4789"/>
+            </options>
+            <slaves>
+                <slave id="1"/>
+            </slaves>
+            <addresses>
+                <address value="192.168.200.2/24"/>
+            </addresses>
+        </xvlan>
+    </interfaces>
+</host>
+```
 
 ## 3. Task
 
