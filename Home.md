@@ -41,7 +41,7 @@ The main advantage this tool gives to a developer is an ability to automatically
   * [[Guidelines for Test Library Contributions]] - Would you like to contribute your tests upstream?
   * [LNST tests](https://github.com/jpirko/lnst/tree/master/regression-tests) - how to test that LNST works as it should
 
-<a id="#download"/>
+<a id="#download"></a>
 ## Download
 * **RPM** packages for **Fedora 23** version 11
   * [lnst](https://kojipkgs.fedoraproject.org//packages/lnst/11/2.fc23/noarch/lnst-11-2.fc23.noarch.rpm)
