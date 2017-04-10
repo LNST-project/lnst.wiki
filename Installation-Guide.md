@@ -40,6 +40,8 @@ Slave machines also require following packages for deploying test tools:
    configure team devices
  * NetworkManager-team if you want to configure team devices using
    NetworkManager (Fedora 22+)
+ * kernel-modules-extra (for Fedora, or a package that provides netem kernel module)
+   if you want to use netem for simulating WAN behaviour
  * [Open vSwitch](http://openvswitch.org/) if you want support for
    configuration of Open vSwitch bridge devices. If you have Open vSwitch
    installed you also need to have the database initialized otherwise LNST will
